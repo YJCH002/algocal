@@ -1,0 +1,368 @@
+{
+  "updatedAt": "2026-11-29T16:18:51.065687+08:00",
+  "sources": {
+    "Codeforces": {
+      "ok": true,
+      "count": 9
+    },
+    "AtCoder": {
+      "ok": true,
+      "count": 8
+    },
+    "洛谷": {
+      "ok": false,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "牛客": {
+      "ok": true,
+      "count": 14
+    },
+    "力扣": {
+      "ok": true,
+      "count": 2
+    },
+    "ACGO": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://www.acgo.cn/api/v1/contest/list?page=1&pageSize=20"
+    },
+    "GESP/CSP/自定义": {
+      "ok": true,
+      "count": 4
+    }
+  },
+  "contests": [
+    {
+      "id": "nc-141882",
+      "platform": "nowcoder",
+      "name": "牛客小白月赛139",
+      "startTime": "2026-10-30T19:00:00+08:00",
+      "startTimeMs": 1793358000000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/141882"
+    },
+    {
+      "id": "nc-142559",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 168",
+      "startTime": "2026-11-01T19:00:00+08:00",
+      "startTimeMs": 1793530800000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/142559"
+    },
+    {
+      "id": "nc-142560",
+      "platform": "nowcoder",
+      "name": "牛客练习赛159",
+      "startTime": "2026-11-06T19:00:00+08:00",
+      "startTimeMs": 1793962800000,
+      "durationMinutes": 150,
+      "url": "https://ac.nowcoder.com/acm/contest/142560"
+    },
+    {
+      "id": "nc-143199",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 169",
+      "startTime": "2026-11-08T19:00:00+08:00",
+      "startTimeMs": 1794135600000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/143199"
+    },
+    {
+      "id": "nc-143824",
+      "platform": "nowcoder",
+      "name": "牛客交互、通信新题型测试比赛",
+      "startTime": "2026-11-10T19:00:00+08:00",
+      "startTimeMs": 1794308400000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/143824"
+    },
+    {
+      "id": "nc-143195",
+      "platform": "nowcoder",
+      "name": "牛客小白月赛140",
+      "startTime": "2026-11-13T19:00:00+08:00",
+      "startTimeMs": 1794567600000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/143195"
+    },
+    {
+      "id": "nc-143406",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 170",
+      "startTime": "2026-11-15T19:00:00+08:00",
+      "startTimeMs": 1794740400000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/143406"
+    },
+    {
+      "id": "cf-2285",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1135 (Div. 2)",
+      "startTime": "2026-11-15T22:35:00+08:00",
+      "startTimeMs": 1794753300000,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2285"
+    },
+    {
+      "id": "nc-143407",
+      "platform": "nowcoder",
+      "name": "牛客挑战赛94",
+      "startTime": "2026-11-20T19:00:00+08:00",
+      "startTimeMs": 1795172400000,
+      "durationMinutes": 180,
+      "url": "https://ac.nowcoder.com/acm/contest/143407"
+    },
+    {
+      "id": "cf-2287",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1136 (Div. 1)",
+      "startTime": "2026-11-21T22:35:00+08:00",
+      "startTimeMs": 1795271700000,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2287"
+    },
+    {
+      "id": "cf-2288",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1136 (Div. 2)",
+      "startTime": "2026-11-21T22:35:00+08:00",
+      "startTimeMs": 1795271700000,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2288"
+    },
+    {
+      "id": "cf-2289",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1137 (Div. 2)",
+      "startTime": "2026-11-22T17:05:00+08:00",
+      "startTimeMs": 1795338300000,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2289"
+    },
+    {
+      "id": "nc-144189",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 171",
+      "startTime": "2026-11-22T19:00:00+08:00",
+      "startTimeMs": 1795345200000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/144189"
+    },
+    {
+      "id": "nc-143482",
+      "platform": "nowcoder",
+      "name": "牛客练习赛160",
+      "startTime": "2026-11-27T19:00:00+08:00",
+      "startTimeMs": 1795777200000,
+      "durationMinutes": 150,
+      "url": "https://ac.nowcoder.com/acm/contest/143482"
+    },
+    {
+      "id": "cf-2292",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1138 (Div. 3)",
+      "startTime": "2026-11-27T22:35:00+08:00",
+      "startTimeMs": 1795790100000,
+      "durationMinutes": 135,
+      "url": "https://codeforces.com/contest/2292"
+    },
+    {
+      "id": "nc-142934",
+      "platform": "nowcoder",
+      "name": "2026年CCPC新疆维吾尔自治区大学生程序设计竞赛",
+      "startTime": "2026-11-29T12:00:00+08:00",
+      "startTimeMs": 1795924800000,
+      "durationMinutes": 300,
+      "url": "https://ac.nowcoder.com/acm/contest/142934"
+    },
+    {
+      "id": "atc-ahc075",
+      "platform": "atcoder",
+      "name": "AtCoder Heuristic Contest 075",
+      "startTime": "2026-11-29T18:00:00+08:00",
+      "startTimeMs": 1795946400000,
+      "durationMinutes": 240,
+      "url": "https://atcoder.jp/contests/ahc075"
+    },
+    {
+      "id": "nc-144191",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 172",
+      "startTime": "2026-11-29T19:00:00+08:00",
+      "startTimeMs": 1795950000000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/144191"
+    },
+    {
+      "id": "cf-2286",
+      "platform": "codeforces",
+      "name": "Kotlin Heroes: Practice 15",
+      "startTime": "2026-12-01T22:30:00+08:00",
+      "startTimeMs": 1796135400000,
+      "durationMinutes": 10080,
+      "url": "https://codeforces.com/contest/2286"
+    },
+    {
+      "id": "nc-144700",
+      "platform": "nowcoder",
+      "name": "牛客小白月赛141",
+      "startTime": "2026-12-04T19:00:00+08:00",
+      "startTimeMs": 1796382000000,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/144700"
+    },
+    {
+      "id": "atc-abc487",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 487",
+      "startTime": "2026-12-05T20:00:00+08:00",
+      "startTimeMs": 1796472000000,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc487"
+    },
+    {
+      "id": "lc-biweekly-contest-197",
+      "platform": "leetcode",
+      "name": "第 197 场双周赛",
+      "startTime": "2026-12-05T22:30:00+08:00",
+      "startTimeMs": 1796481000000,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/biweekly-contest-197/"
+    },
+    {
+      "id": "lc-weekly-contest-531",
+      "platform": "leetcode",
+      "name": "第 531 场周赛",
+      "startTime": "2026-12-06T10:30:00+08:00",
+      "startTimeMs": 1796524200000,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/weekly-contest-531/"
+    },
+    {
+      "id": "cf-2291",
+      "platform": "codeforces",
+      "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
+      "startTime": "2026-12-08T19:00:00+08:00",
+      "startTimeMs": 1796727600000,
+      "durationMinutes": 20160,
+      "url": "https://codeforces.com/contest/2291"
+    },
+    {
+      "id": "cf-2282",
+      "platform": "codeforces",
+      "name": "Kotlin Heroes: Episode 15",
+      "startTime": "2026-12-08T22:35:00+08:00",
+      "startTimeMs": 1796740500000,
+      "durationMinutes": 150,
+      "url": "https://codeforces.com/contest/2282"
+    },
+    {
+      "id": "atc-abc488",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 488",
+      "startTime": "2026-12-12T20:00:00+08:00",
+      "startTimeMs": 1797076800000,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc488"
+    },
+    {
+      "id": "atc-agc080",
+      "platform": "atcoder",
+      "name": "AtCoder Grand Contest 080",
+      "startTime": "2026-12-13T20:00:00+08:00",
+      "startTimeMs": 1797163200000,
+      "durationMinutes": 180,
+      "url": "https://atcoder.jp/contests/agc080"
+    },
+    {
+      "id": "cf-2293",
+      "platform": "codeforces",
+      "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
+      "startTime": "2026-12-14T22:35:00+08:00",
+      "startTimeMs": 1797258900000,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2293"
+    },
+    {
+      "id": "atc-abc489",
+      "platform": "atcoder",
+      "name": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
+      "startTime": "2026-12-20T20:00:00+08:00",
+      "startTimeMs": 1797768000000,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc489"
+    },
+    {
+      "id": "gesp-2026-12-l14",
+      "platform": "gesp",
+      "name": "CCF GESP 第16次认证（1-4级）",
+      "startTime": "2026-12-26T09:30:00+08:00",
+      "startTimeMs": 1798248600000,
+      "durationMinutes": 120,
+      "url": "https://gesp.ccf.org.cn/"
+    },
+    {
+      "id": "gesp-2026-12-l58",
+      "platform": "gesp",
+      "name": "CCF GESP 第16次认证（5-8级）",
+      "startTime": "2026-12-26T13:30:00+08:00",
+      "startTimeMs": 1798263000000,
+      "durationMinutes": 180,
+      "url": "https://gesp.ccf.org.cn/"
+    },
+    {
+      "id": "atc-agc081",
+      "platform": "atcoder",
+      "name": "AtCoder Grand Contest 081",
+      "startTime": "2026-12-27T20:00:00+08:00",
+      "startTimeMs": 1798372800000,
+      "durationMinutes": 180,
+      "url": "https://atcoder.jp/contests/agc081"
+    },
+    {
+      "id": "atc-agc082",
+      "platform": "atcoder",
+      "name": "AtCoder Grand Contest 082",
+      "startTime": "2027-01-17T20:00:00+08:00",
+      "startTimeMs": 1800187200000,
+      "durationMinutes": 180,
+      "url": "https://atcoder.jp/contests/agc082"
+    },
+    {
+      "id": "atc-agc083",
+      "platform": "atcoder",
+      "name": "AtCoder Grand Contest 083",
+      "startTime": "2027-01-24T20:00:00+08:00",
+      "startTimeMs": 1800792000000,
+      "durationMinutes": 180,
+      "url": "https://atcoder.jp/contests/agc083"
+    },
+    {
+      "id": "nc-143814",
+      "platform": "nowcoder",
+      "name": "2027牛客寒假算法基础集训营1",
+      "startTime": "2027-01-27T14:00:00+08:00",
+      "startTimeMs": 1801029600000,
+      "durationMinutes": 240,
+      "url": "https://ac.nowcoder.com/acm/contest/143814"
+    },
+    {
+      "id": "csp-2027-r1",
+      "platform": "csp",
+      "name": "CSP-J/S 2027 第一轮（初赛·待定）",
+      "startTime": "2027-09-18T09:30:00+08:00",
+      "startTimeMs": 1821231000000,
+      "durationMinutes": 120,
+      "url": "https://cspsjtest.noi.cn/"
+    },
+    {
+      "id": "csp-2027-r2-j",
+      "platform": "csp",
+      "name": "CSP-J 2027 第二轮（复赛·待定）",
+      "startTime": "2027-10-23T08:30:00+08:00",
+      "startTimeMs": 1824251400000,
+      "durationMinutes": 210,
+      "url": "https://cspsjtest.noi.cn/"
+    }
+  ]
+}
