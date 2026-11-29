@@ -12,39 +12,47 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF8F5',
-            paper: '#FFFFFF',
-            sand: '#EAE4DC',
-            sandHover: '#F4EFE8',
-            espresso: '#2C241E',
-            taupe: '#7A6F66',
-            amberAccent: '#D97706',
-            amberSoft: '#FEF3E2',
-            teaGreen: '#2F6F5E',
-            teaSoft: '#ECF6F3',
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          boxShadow: {
-            editorial: '0 1px 2px rgba(44, 36, 30, 0.04), 0 6px 20px rgba(44, 36, 30, 0.04)',
-            editorialHover: '0 4px 12px rgba(44, 36, 30, 0.06), 0 12px 28px rgba(44, 36, 30, 0.07)',
+    try {
+      if (window.tailwind) {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                cream: '#FAF8F5',
+                paper: '#FFFFFF',
+                sand: '#E7E2D9',
+                sandHover: '#F3EFE8',
+                espresso: '#2C2621',
+                taupe: '#78716A',
+                amberAccent: '#D97706',
+                terracotta: '#C2410C',
+                amberSoft: '#FEF3E2',
+                teaGreen: '#3F6212',
+                teaBright: '#4D7C0F',
+                teaSoft: '#F1F6E9',
+              },
+              fontFamily: {
+                sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+                mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+              },
+              boxShadow: {
+                editorial: '0 1px 2px rgba(44, 38, 33, 0.04), 0 6px 20px rgba(44, 38, 33, 0.04)',
+                editorialHover: '0 4px 12px rgba(44, 38, 33, 0.06), 0 12px 28px rgba(44, 38, 33, 0.07)',
+              }
+            }
           }
-        }
+        };
       }
-    };
+    } catch (e) {
+      // 忽略外部样式配置异常
+    }
   </script>
 
   <style>
-    /* 基础温润编辑风排版 */
+    /* 温润编辑风基础样式与兜底变量 */
     body {
       background-color: #FAF8F5;
-      color: #2C241E;
+      color: #2C2621;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -58,11 +66,11 @@
       background: #FAF8F5;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D8CFC4;
+      background: #D6CFC3;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #BFB4A6;
+      background: #BFB6A8;
     }
 
     /* 弹窗平滑入场动画 */
@@ -83,7 +91,7 @@
       animation: livePulse 1.8s ease-in-out infinite;
     }
 
-    /* 移动端横向筛选栏隐藏滚动条 */
+    /* 隐藏移动端横向滚动条 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -93,16 +101,16 @@
     }
   </style>
 </head>
-<body class="font-sans min-h-screen flex flex-col selection:bg-amberSoft selection:text-amberAccent">
+<body class="font-sans min-h-screen flex flex-col selection:bg-amberSoft selection:text-terracotta">
 
   <!-- ==================== 顶部导航栏 ==================== -->
-  <header class="sticky top-0 z-30 bg-cream/92 backdrop-blur-md border-b border-sand">
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E2D9]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- 左侧品牌标识 -->
+        <!-- 左侧 Logo 与标题 -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-espresso text-cream flex items-center justify-center shadow-sm shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-[#2C2621] text-[#FAF8F5] flex items-center justify-center shadow-sm shrink-0">
               <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="3" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
@@ -110,76 +118,73 @@
               </svg>
             </div>
             <div>
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-espresso leading-tight">
-                AlgoCal <span class="font-normal text-taupe mx-1">·</span> 算法竞赛日历
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#2C2621] leading-tight">
+                AlgoCal <span class="font-normal text-[#78716A] mx-1">·</span> 算法竞赛日历
               </h1>
-              <p class="text-xs text-taupe hidden sm:block">
-                洛谷 · AtCoder · Codeforces · 牛客 · 力扣 · GESP · CSP-J/S
+              <p class="text-xs text-[#78716A] hidden sm:block">
+                各大 OJ 月度赛程与备考日历
               </p>
             </div>
           </div>
 
-          <!-- 移动端数据状态按钮 -->
+          <!-- 移动端参赛指南按钮 -->
           <button
-            id="mobileSyncBtn"
+            id="mobileGuideBtn"
             type="button"
-            class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper border border-sand text-xs font-medium text-espresso hover:bg-sandHover transition"
+            class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E7E2D9] text-xs font-semibold text-[#2C2621] hover:bg-[#F3EFE8] transition shadow-sm"
           >
-            <span id="mobileSyncDot" class="w-2 h-2 rounded-full bg-amberAccent"></span>
-            <span id="mobileSyncText">同步状态</span>
+            <span>📘</span>
+            <span>参赛指南</span>
           </button>
         </div>
 
-        <!-- 中央月份切换 + 右侧状态按钮 -->
+        <!-- 中间月份切换器 + 右侧参赛指南按钮 -->
         <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5">
-          <!-- 月份选择器 -->
-          <div class="inline-flex items-center bg-paper border border-sand rounded-xl p-1 shadow-sm">
+          <!-- 月份切换器 -->
+          <div class="inline-flex items-center bg-white border border-[#E7E2D9] rounded-xl p-1 shadow-sm">
             <button
               id="prevMonthBtn"
               type="button"
               title="上个月"
-              class="p-2 rounded-lg text-taupe hover:text-espresso hover:bg-sandHover transition"
+              class="p-2 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition"
               aria-label="上个月"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <div id="currentMonthLabel" class="px-3 sm:px-4 text-sm sm:text-base font-semibold text-espresso min-w-[116px] text-center select-none">
+            <div id="currentMonthLabel" class="px-3 sm:px-4 text-sm sm:text-base font-semibold text-[#2C2621] min-w-[116px] text-center select-none">
               2026年11月
             </div>
             <button
               id="nextMonthBtn"
               type="button"
               title="下个月"
-              class="p-2 rounded-lg text-taupe hover:text-espresso hover:bg-sandHover transition"
+              class="p-2 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition"
               aria-label="下个月"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
-            <div class="h-5 w-px bg-sand mx-1"></div>
+            <div class="h-5 w-px bg-[#E7E2D9] mx-1"></div>
             <button
               id="todayBtn"
               type="button"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-amberAccent hover:bg-amberSoft transition"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#C2410C] hover:bg-[#FEF3E2] transition"
             >
               回到本月
             </button>
           </div>
 
-          <!-- 桌面端状态与刷新按钮 -->
+          <!-- 桌面端参赛指南按钮（替代原数据源设置入口） -->
           <button
-            id="syncModalBtn"
+            id="guideModalBtn"
             type="button"
-            class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-paper border border-sand text-sm font-medium text-espresso hover:bg-sandHover hover:border-[#D6CCC0] transition shadow-sm"
+            class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E2D9] text-sm font-semibold text-[#2C2621] hover:bg-[#F3EFE8] hover:border-[#D4CCC0] transition shadow-sm"
           >
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amberAccent"></span>
-            <span id="syncStatusText">正在同步...</span>
-            <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+            <span>📘</span>
+            <span>参赛指南</span>
           </button>
         </div>
       </div>
@@ -189,43 +194,47 @@
   <!-- ==================== 主内容区域 ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
 
-    <!-- 1. 下一场比赛倒计时横幅 -->
-    <section id="nextContestSection" class="bg-paper border border-sand rounded-2xl p-5 sm:p-6 shadow-editorial relative overflow-hidden">
-      <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amberSoft/75 blur-2xl"></div>
-      <div class="pointer-events-none absolute -left-10 -bottom-16 w-44 h-44 rounded-full bg-teaSoft/70 blur-2xl"></div>
+    <!-- 1. 顶部独立双卡大考倒计时条（GESP & CSP-J/S，移动端也保持紧凑双列） -->
+    <section id="majorExamBar" class="grid grid-cols-2 gap-2.5 sm:gap-3.5" aria-label="重大考级与竞赛倒计时">
+      <!-- 由 JS 动态渲染 -->
+    </section>
+
+    <!-- 2. 下一场日常比赛 Hero 卡片（排除 GESP & CSP） -->
+    <section id="nextContestSection" class="bg-white border border-[#E7E2D9] rounded-2xl p-5 sm:p-6 shadow-editorial relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#FEF3E2]/80 blur-2xl"></div>
+      <div class="pointer-events-none absolute -left-10 -bottom-16 w-44 h-44 rounded-full bg-[#F1F6E9]/80 blur-2xl"></div>
 
       <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-2.5 max-w-2xl">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="heroBadgeLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amberSoft text-amberAccent">
-              <span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span>
-              下一场比赛倒计时
+            <span id="heroBadgeLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEF3E2] text-[#C2410C]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C]"></span>
+              下一场日常比赛倒计时
             </span>
             <span id="heroPlatformBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border">
               加载中...
             </span>
-            <span id="heroNightBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F2EFFA] text-[#5B4B8A] border border-[#D7CEED]">
+            <span id="heroNightBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F3F0FA] text-[#5B4B8A] border border-[#DDD5F0]">
               🌙 深夜场 · 建议次日 VP
             </span>
-            <span class="text-xs text-taupe">
-              北京时间 (UTC+8)
-            </span>
+            <span id="heroTiersInline" class="flex flex-wrap items-center gap-1.5"></span>
+            <span class="text-xs text-[#78716A]">北京时间 (UTC+8)</span>
           </div>
 
-          <h2 id="heroContestTitle" class="text-xl sm:text-2xl font-bold text-espresso tracking-tight leading-snug cursor-pointer hover:text-amberAccent transition">
-            正在检索最近一场算法竞赛...
+          <h2 id="heroContestTitle" class="text-xl sm:text-2xl font-bold text-[#2C2621] tracking-tight leading-snug cursor-pointer hover:text-[#C2410C] transition">
+            正在检索最近一场日常算法比赛...
           </h2>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-taupe">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-[#78716A]">
             <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-amberAccent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#D97706] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path stroke-linecap="round" d="M12 7v5l3 2" />
               </svg>
-              <span id="heroContestTime" class="font-mono text-espresso/90">--</span>
+              <span id="heroContestTime" class="font-mono text-[#2C2621]/90">--</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-teaGreen shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#4D7C0F] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               时长：<span id="heroContestDuration">--</span>
@@ -233,13 +242,13 @@
           </div>
         </div>
 
-        <!-- 右侧倒计时与操作按钮 -->
+        <!-- 右侧实时倒计时与操作按钮 -->
         <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-end xl:items-center gap-3.5">
-          <div class="bg-cream border border-sand rounded-2xl px-4 py-3 text-center min-w-[215px] w-full sm:w-auto">
-            <div class="text-[11px] uppercase tracking-wider text-taupe font-medium mb-0.5" id="heroCountdownCaption">
+          <div class="bg-[#FAF8F5] border border-[#E7E2D9] rounded-2xl px-4 py-3 text-center min-w-[215px] w-full sm:w-auto">
+            <div class="text-[11px] uppercase tracking-wider text-[#78716A] font-medium mb-0.5" id="heroCountdownCaption">
               距离开赛还有
             </div>
-            <div id="heroCountdown" class="font-mono tabular-nums text-2xl sm:text-[26px] font-bold text-espresso tracking-tight">
+            <div id="heroCountdown" class="font-mono tabular-nums text-2xl sm:text-[26px] font-bold text-[#2C2621] tracking-tight">
               00天 00:00:00
             </div>
           </div>
@@ -248,19 +257,19 @@
             <button
               id="heroIcsBtn"
               type="button"
-              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-sand bg-paper text-sm font-medium text-espresso hover:bg-sandHover transition"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#E7E2D9] bg-white text-sm font-medium text-[#2C2621] hover:bg-[#F3EFE8] transition"
             >
-              <svg class="w-4 h-4 text-teaGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#4D7C0F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              .ics 日历提醒
+              .ics 提醒
             </button>
             <a
               id="heroLinkBtn"
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-espresso text-cream text-sm font-medium hover:bg-[#3E332B] transition shadow-sm"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-sm font-medium hover:bg-[#413831] transition shadow-sm"
             >
               前往赛场
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -272,37 +281,35 @@
       </div>
     </section>
 
-    <!-- 2. 五档备考梯度筛选 + 平台筛选 + 搜索与视图工具栏 -->
-    <section class="bg-paper border border-sand rounded-2xl p-4 sm:p-5 shadow-editorial space-y-4">
+    <!-- 3. 五档备考梯度筛选 + 日常 OJ 平台筛选 + 搜索与视图工具栏 -->
+    <section class="bg-white border border-[#E7E2D9] rounded-2xl p-4 sm:p-5 shadow-editorial space-y-4">
 
-      <!-- 2A. 五档备考梯度快捷筛选栏 -->
+      <!-- 3A. 五档备考梯度快捷筛选栏 -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-espresso tracking-wide">按备考目标筛选</span>
-            <span class="text-[11px] text-taupe hidden sm:inline">选择所在组别即可一键过滤推荐赛程，「全部」保留完整赛事</span>
+            <span class="text-xs font-bold text-[#2C2621] tracking-wide">按备考目标筛选</span>
+            <span class="text-[11px] text-[#78716A] hidden sm:inline">学生可按所在组别一键过滤，「全部」保留完整高阶赛事</span>
           </div>
-          <span id="tierActiveHint" class="text-[11px] font-medium text-teaGreen hidden sm:inline"></span>
+          <span id="tierActiveHint" class="text-[11px] font-medium text-[#3F6212] hidden sm:inline"></span>
         </div>
         <div id="tierFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- 由 JS 动态渲染 6 个梯度按钮 -->
+          <!-- 由 JS 动态渲染 -->
         </div>
       </div>
 
-      <div class="border-t border-sand/70"></div>
+      <div class="border-t border-[#E7E2D9]/80"></div>
 
-      <!-- 2B. 平台筛选 + 搜索 + 视图切换 + 一键复制 -->
+      <!-- 3B. 5 个日常 OJ 平台筛选 + 搜索 + 视图切换 + 一键复制 -->
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
-        <!-- 7 大平台筛选胶囊 -->
         <div id="platformFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <!-- 由 JS 动态渲染 -->
         </div>
 
-        <!-- 搜索 + 视图切换 + 一键复制 -->
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
           <!-- 搜索框 -->
           <div class="relative flex-1 sm:w-52">
-            <svg class="w-4 h-4 text-taupe absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#78716A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="7" />
               <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
             </svg>
@@ -310,12 +317,12 @@
               id="searchInput"
               type="text"
               placeholder="搜索比赛名称、Div、GESP..."
-              class="w-full pl-9 pr-8 py-2 rounded-xl bg-cream border border-sand text-sm text-espresso placeholder:text-taupe/75 focus:outline-none focus:ring-2 focus:ring-amberAccent/30 focus:border-amberAccent transition"
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-[#FAF8F5] border border-[#E7E2D9] text-sm text-[#2C2621] placeholder:text-[#78716A]/75 focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 focus:border-[#D97706] transition"
             />
             <button
               id="clearSearchBtn"
               type="button"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-taupe hover:text-espresso p-0.5"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#78716A] hover:text-[#2C2621] p-0.5"
               aria-label="清除搜索"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -325,7 +332,7 @@
           </div>
 
           <!-- 视图切换 -->
-          <div class="inline-flex items-center bg-cream border border-sand rounded-xl p-1 shrink-0">
+          <div class="inline-flex items-center bg-[#FAF8F5] border border-[#E7E2D9] rounded-xl p-1 shrink-0">
             <button
               id="calendarViewBtn"
               type="button"
@@ -335,7 +342,7 @@
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
               </svg>
-              月历
+              月历视图
             </button>
             <button
               id="listViewBtn"
@@ -345,7 +352,7 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              列表
+              列表视图
             </button>
           </div>
 
@@ -353,7 +360,7 @@
           <button
             id="copyScheduleBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teaSoft text-teaGreen border border-[#C3E2D9] text-xs font-semibold hover:bg-[#DFEFEA] transition shrink-0"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F1F6E9] text-[#3F6212] border border-[#D4E4BC] text-xs font-semibold hover:bg-[#E4EED4] transition shrink-0"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -364,62 +371,181 @@
         </div>
       </div>
 
-      <!-- 2C. 同步状态摘要条 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sand/70 text-xs text-taupe">
+      <!-- 3C. 摘要状态栏 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E7E2D9]/80 text-xs text-[#78716A]">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span id="monthSummaryText" class="font-medium text-espresso">本月共 0 场比赛</span>
-          <span class="hidden sm:inline text-sand">|</span>
-          <span id="syncSummaryBanner" class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amberAccent animate-pulse"></span>
-            正在加载赛程数据...
-          </span>
+          <span id="monthSummaryText" class="font-medium text-[#2C2621]">本月共 0 场比赛</span>
         </div>
-        <div class="text-[11px] text-taupe/90">
-          🌙 22:00 后开赛的比赛建议次日或周末 VP 补打
+        <div class="text-[11px] text-[#78716A]">
+          🌙 北京时间 22:00 后开赛的比赛建议次日 VP 补打
         </div>
       </div>
     </section>
 
-    <!-- 3. 主视图容器：月历视图 -->
-    <section id="calendarViewContainer" class="bg-paper border border-sand rounded-2xl shadow-editorial overflow-hidden">
-      <div class="grid grid-cols-7 bg-cream/90 border-b border-sand text-center">
-        <div class="py-2.5 text-xs font-semibold text-taupe">周一</div>
-        <div class="py-2.5 text-xs font-semibold text-taupe">周二</div>
-        <div class="py-2.5 text-xs font-semibold text-taupe">周三</div>
-        <div class="py-2.5 text-xs font-semibold text-taupe">周四</div>
-        <div class="py-2.5 text-xs font-semibold text-taupe">周五</div>
-        <div class="py-2.5 text-xs font-semibold text-amberAccent">周六</div>
-        <div class="py-2.5 text-xs font-semibold text-amberAccent">周日</div>
+    <!-- 4. 月历视图容器 -->
+    <section id="calendarViewContainer" class="bg-white border border-[#E7E2D9] rounded-2xl shadow-editorial overflow-hidden">
+      <div class="grid grid-cols-7 bg-[#FAF8F5] border-b border-[#E7E2D9] text-center">
+        <div class="py-2.5 text-xs font-semibold text-[#78716A]">周一</div>
+        <div class="py-2.5 text-xs font-semibold text-[#78716A]">周二</div>
+        <div class="py-2.5 text-xs font-semibold text-[#78716A]">周三</div>
+        <div class="py-2.5 text-xs font-semibold text-[#78716A]">周四</div>
+        <div class="py-2.5 text-xs font-semibold text-[#78716A]">周五</div>
+        <div class="py-2.5 text-xs font-semibold text-[#C2410C]">周六</div>
+        <div class="py-2.5 text-xs font-semibold text-[#C2410C]">周日</div>
       </div>
-      <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-sand/75"></div>
+      <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-[#E7E2D9]/80"></div>
     </section>
 
-    <!-- 4. 列表视图容器 -->
+    <!-- 5. 列表视图容器 -->
     <section id="listViewContainer" class="hidden space-y-6"></section>
 
   </main>
 
-  <!-- ==================== 页脚 ==================== -->
-  <footer class="mt-10 border-t border-sand bg-paper/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-taupe">
+  <!-- ==================== 页脚（轻量化刷新 + 隐藏教师诊断入口） ==================== -->
+  <footer class="mt-10 border-t border-[#E7E2D9] bg-white/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#78716A]">
       <div>
-        <strong class="text-espresso font-semibold">AlgoCal · 算法竞赛日历</strong> — 面向信息学竞赛师生的一站式月度赛程看板
+        <strong class="text-[#2C2621] font-semibold">AlgoCal · 算法竞赛日历</strong>
+        <span class="mx-1.5 text-[#D6CFC3]">·</span>
+        所有时间均为北京时间 (UTC+8)
       </div>
-      <div>
-        所有时间均以北京时间 (UTC+8) 展示 · 赛后记得及时补题
+      <div class="flex items-center gap-3">
+        <!-- 双击更新时间可呼出教师专属的维护者诊断与数据源状态弹窗 -->
+        <span
+          id="footerUpdatedText"
+          class="font-mono text-[11px] text-[#78716A] select-none cursor-default hover:text-[#2C2621] transition"
+        >
+          数据更新于 --/-- --:--
+        </span>
+        <span class="text-[#D6CFC3]">·</span>
+        <button
+          id="footerRefreshBtn"
+          type="button"
+          class="inline-flex items-center gap-1 text-xs font-medium text-[#78716A] hover:text-[#C2410C] transition"
+        >
+          <span id="footerRefreshIcon" class="inline-block">↻</span>
+          <span>刷新</span>
+        </button>
       </div>
     </div>
   </footer>
 
+  <!-- ==================== 📘 参赛指南弹窗 ==================== -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C2621]/45 backdrop-blur-[2px]">
+    <div class="modal-animate bg-white border border-[#E7E2D9] rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E7E2D9] flex items-center justify-between bg-[#FAF8F5]">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📘</span>
+          <h3 class="text-base sm:text-lg font-bold text-[#2C2621]">信息学竞赛参赛指南</h3>
+        </div>
+        <button id="closeGuideModal" type="button" class="p-1.5 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition" aria-label="关闭">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto text-sm text-[#2C2621]">
+        <!-- 板块 1：五档梯度选赛对照表 -->
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-bold text-[#2C2621] flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-[#3F6212]"></span>
+            1. 五档梯度选赛对照表
+          </h4>
+          <div class="overflow-x-auto rounded-xl border border-[#E7E2D9]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#FAF8F5] text-[#78716A] border-b border-[#E7E2D9]">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">备考档位</th>
+                  <th class="py-2.5 px-3 font-semibold">优先推荐赛事</th>
+                  <th class="py-2.5 px-3 font-semibold">实战目标题数 / 策略</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7E2D9]/80">
+                <tr class="bg-white">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md font-bold bg-[#F1F6E9] text-[#365314] border border-[#D4E4BC]">CSP-J</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[#2C2621]">洛谷入门赛、AtCoder ABC、牛客小白月赛/周赛、力扣周赛、CF Div.4 / Div.3</td>
+                  <td class="py-2.5 px-3 text-[#78716A]">ABC 稳拿前 3–4 题，牛客/力扣前 2–3 题；重点练读题、模拟与边界处理，零低级失误。</td>
+                </tr>
+                <tr class="bg-[#FAF8F5]/50">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md font-bold bg-[#EAF4FB] text-[#175B88] border border-[#C2DFF2]">J高分/S组</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[#2C2621]">AtCoder ABC、CF Div.3 / Div.4、洛谷月赛 Div.2、牛客周赛/小白月赛</td>
+                  <td class="py-2.5 px-3 text-[#78716A]">ABC 冲刺 E 题，CF Div.3 稳拿前 4 题，洛谷月赛 Div.2 拿下前 2–3 题；强化贪心、DP 与搜索。</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md font-bold bg-[#FEF4E4] text-[#B45D04] border border-[#F7DBA7]">S组高分</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[#2C2621]">CF Div.2 / Div.3、AtCoder ABC &amp; ARC、洛谷月赛 Div.2/Div.1、牛客练习赛</td>
+                  <td class="py-2.5 px-3 text-[#78716A]">ABC 冲刺 F 题，CF Div.2 稳拿 A–C 题并冲击 D 题，ARC 拿前 2 题；强化图论、数据结构与思维转化。</td>
+                </tr>
+                <tr class="bg-[#FAF8F5]/50">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md font-bold bg-[#FFF1EB] text-[#9A3412] border border-[#F5CBB9]">NOIP</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[#2C2621]">CF Div.2 / Div.1+2、AtCoder ARC、洛谷月赛 Div.1/Div.2、牛客挑战赛/练习赛</td>
+                  <td class="py-2.5 px-3 text-[#78716A]">CF Div.2 冲刺 D/E 题，ARC 稳拿前 2–3 题；注重综合建模、复杂度优化与暴力对拍拿满部分分。</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-md font-bold bg-[#F3F0FA] text-[#493B73] border border-[#DDD5F0]">NOI</span>
+                  </td>
+                  <td class="py-2.5 px-3 text-[#2C2621]">CF Div.1 / Div.1+2、AtCoder ARC &amp; AGC、ICPC/CCPC/省选重现、洛谷 Div.1</td>
+                  <td class="py-2.5 px-3 text-[#78716A]">高阶思维与难题攻坚，训练长时思考、高难度构造与复杂数据结构综合运用。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 板块 2：深夜场 VP 补打说明 -->
+        <div class="p-4 rounded-xl bg-[#F5F2FB] border border-[#DFD7F2] space-y-1.5">
+          <h4 class="text-sm font-bold text-[#493B73] flex items-center gap-1.5">
+            <span>🌙</span>
+            2. 深夜场 VP（虚拟参赛）补打说明
+          </h4>
+          <p class="text-xs text-[#4C3D75] leading-relaxed">
+            Codeforces 等国际赛事经常在北京时间 <strong>22:35</strong> 以后开赛，中小学生<strong>切勿熬夜打比赛</strong>，保证充足睡眠比一场 Rating 更重要。建议在周末白天打开对应比赛页面，点击 <strong>Virtual Participation（虚拟参赛）</strong>，同样可以严格限时、实时看榜，完整还原考场节奏。
+          </p>
+        </div>
+
+        <!-- 板块 3：赛后补题黄金法则 -->
+        <div class="p-4 rounded-xl bg-[#F1F6E9] border border-[#D4E4BC] space-y-1.5">
+          <h4 class="text-sm font-bold text-[#365314] flex items-center gap-1.5">
+            <span>✨</span>
+            3. 赛后补题黄金法则
+          </h4>
+          <p class="text-xs text-[#2C2621]/90 leading-relaxed">
+            <strong>一场比赛真正的提升，是从赛后补题开始的。</strong>只打不补相当于只做了“体检”却没“治病”。每次比赛结束后，请务必在 3 天内把<strong>赛场上卡住的那 1–2 道题</strong>独立补完：先看官方题解理清思路，再亲手写出 AC 代码并沉淀关键模板与易错点。
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-[#E7E2D9] bg-[#FAF8F5] flex justify-end">
+        <button
+          id="closeGuideModalFooterBtn"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-xs font-semibold hover:bg-[#413831] transition"
+        >
+          我知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 比赛详情弹窗 ==================== -->
-  <div id="contestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-[2px]">
-    <div class="modal-animate bg-paper border border-sand rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-sand flex items-center justify-between bg-cream/70">
+  <div id="contestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C2621]/45 backdrop-blur-[2px]">
+    <div class="modal-animate bg-white border border-[#E7E2D9] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E7E2D9] flex items-center justify-between bg-[#FAF8F5]">
         <div class="flex flex-wrap items-center gap-2">
           <span id="modalPlatformBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"></span>
           <span id="modalStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium"></span>
         </div>
-        <button id="closeContestModal" type="button" class="p-1.5 rounded-lg text-taupe hover:text-espresso hover:bg-sandHover transition" aria-label="关闭">
+        <button id="closeContestModal" type="button" class="p-1.5 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition" aria-label="关闭">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -428,47 +554,46 @@
 
       <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
         <div>
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-espresso leading-snug"></h3>
-          <!-- 备考梯度徽章 -->
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-[#2C2621] leading-snug"></h3>
           <div id="modalTiers" class="flex flex-wrap gap-1.5 mt-2.5"></div>
         </div>
 
-        <!-- 深夜场 VP 提示框（仅深夜场显示） -->
-        <div id="modalNightNotice" class="hidden p-3.5 rounded-xl bg-[#F4F1FA] border border-[#DBD3EE] text-xs text-[#4C3D75] leading-relaxed flex items-start gap-2.5">
+        <!-- 深夜场 VP 提示 -->
+        <div id="modalNightNotice" class="hidden p-3.5 rounded-xl bg-[#F5F2FB] border border-[#DFD7F2] text-xs text-[#4C3D75] leading-relaxed flex items-start gap-2.5">
           <span class="text-base leading-none shrink-0 mt-0.5">🌙</span>
           <div>
-            <strong class="font-semibold">深夜场温馨提示：</strong>本场比赛在北京时间 22:00 后（或凌晨）开始。中小学生请优先保证充足睡眠，建议次日白天或周末使用平台的 <strong>Virtual Participation（虚拟参赛 / VP）</strong> 功能独立限时补打。
+            <strong class="font-semibold">深夜场提醒：</strong>开赛时间较晚，中小学生不建议熬夜参赛，推荐周末白天使用 Virtual Participation (VP) 模拟补打。
           </div>
         </div>
 
-        <!-- 备考实战建议卡片 -->
-        <div id="modalAdviceBox" class="p-3.5 rounded-xl bg-teaSoft/70 border border-[#C8E4DC] text-xs text-espresso leading-relaxed">
-          <div class="font-semibold text-teaGreen mb-1 flex items-center gap-1.5">
+        <!-- 实战做题建议 -->
+        <div class="p-3.5 rounded-xl bg-[#F1F6E9] border border-[#D4E4BC] text-xs text-[#2C2621] leading-relaxed">
+          <div class="font-semibold text-[#3F6212] mb-1 flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
             实战做题建议
           </div>
-          <p id="modalAdviceText" class="text-espresso/90"></p>
+          <p id="modalAdviceText" class="text-[#2C2621]/90"></p>
         </div>
 
-        <!-- 时间与时长详情 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cream border border-sand rounded-xl p-4 text-sm">
+        <!-- 时间与来源 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FAF8F5] border border-[#E7E2D9] rounded-xl p-4 text-sm">
           <div>
-            <div class="text-xs text-taupe mb-0.5">开始时间 (北京时间)</div>
-            <div id="modalStartTime" class="font-mono font-semibold text-espresso"></div>
+            <div class="text-xs text-[#78716A] mb-0.5">开始时间 (北京时间)</div>
+            <div id="modalStartTime" class="font-mono font-semibold text-[#2C2621]"></div>
           </div>
           <div>
-            <div class="text-xs text-taupe mb-0.5">结束时间 (北京时间)</div>
-            <div id="modalEndTime" class="font-mono font-semibold text-espresso"></div>
+            <div class="text-xs text-[#78716A] mb-0.5">结束时间 (北京时间)</div>
+            <div id="modalEndTime" class="font-mono font-semibold text-[#2C2621]"></div>
           </div>
           <div>
-            <div class="text-xs text-taupe mb-0.5">比赛时长</div>
-            <div id="modalDuration" class="font-medium text-espresso"></div>
+            <div class="text-xs text-[#78716A] mb-0.5">比赛时长</div>
+            <div id="modalDuration" class="font-medium text-[#2C2621]"></div>
           </div>
           <div>
-            <div class="text-xs text-taupe mb-0.5">数据来源</div>
-            <div id="modalSource" class="font-medium text-espresso"></div>
+            <div class="text-xs text-[#78716A] mb-0.5">数据来源</div>
+            <div id="modalSource" class="font-medium text-[#2C2621]"></div>
           </div>
         </div>
 
@@ -476,9 +601,9 @@
           <button
             id="modalIcsBtn"
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-sand bg-paper text-sm font-medium text-espresso hover:bg-sandHover transition"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E7E2D9] bg-white text-sm font-medium text-[#2C2621] hover:bg-[#F3EFE8] transition"
           >
-            <svg class="w-4 h-4 text-teaGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#4D7C0F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
             导出日历 (.ics)
@@ -488,9 +613,57 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-espresso text-cream text-sm font-medium hover:bg-[#3E332B] transition"
+            class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-sm font-medium hover:bg-[#413831] transition"
           >
-            前往比赛页面
+            直达赛场
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 大考详情弹窗（GESP / CSP-J/S 同日多场次） ==================== -->
+  <div id="majorExamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C2621]/45 backdrop-blur-[2px]">
+    <div class="modal-animate bg-white border border-[#E7E2D9] rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E7E2D9] flex items-center justify-between bg-[#FAF8F5]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="examModalPlatformBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"></span>
+          <span id="examModalCountdownBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+        </div>
+        <button id="closeMajorExamModal" type="button" class="p-1.5 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition" aria-label="关闭">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <h3 id="examModalTitle" class="text-lg sm:text-xl font-bold text-[#2C2621] leading-snug"></h3>
+          <p id="examModalDateDesc" class="text-xs sm:text-sm text-[#78716A] mt-1"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#78716A]">当天场次安排（北京时间 UTC+8）</div>
+          <div id="examModalSessions" class="space-y-2.5"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#F1F6E9] border border-[#D4E4BC] text-xs text-[#2C2621] leading-relaxed">
+          <strong class="text-[#3F6212]">备考提示：</strong><span id="examModalAdvice"></span>
+        </div>
+
+        <div class="flex items-center justify-end pt-1">
+          <a
+            id="examModalOfficialLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-sm font-medium hover:bg-[#413831] transition"
+          >
+            前往官方网站
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
@@ -501,11 +674,11 @@
   </div>
 
   <!-- ==================== 单日全部比赛弹窗 ==================== -->
-  <div id="dayModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-[2px]">
-    <div class="modal-animate bg-paper border border-sand rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-sand flex items-center justify-between bg-cream/70">
-        <h3 id="dayModalTitle" class="text-base font-bold text-espresso">当日赛程</h3>
-        <button id="closeDayModal" type="button" class="p-1.5 rounded-lg text-taupe hover:text-espresso hover:bg-sandHover transition" aria-label="关闭">
+  <div id="dayModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#2C2621]/45 backdrop-blur-[2px]">
+    <div class="modal-animate bg-white border border-[#E7E2D9] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#E7E2D9] flex items-center justify-between bg-[#FAF8F5]">
+        <h3 id="dayModalTitle" class="text-base font-bold text-[#2C2621]">当日赛程</h3>
+        <button id="closeDayModal" type="button" class="p-1.5 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition" aria-label="关闭">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -515,17 +688,17 @@
     </div>
   </div>
 
-  <!-- ==================== 同步状态与高级设置弹窗 ==================== -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-[2px]">
-    <div class="modal-animate bg-paper border border-sand rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-sand flex items-center justify-between bg-cream/70">
+  <!-- ==================== 隐藏的维护者诊断与数据源状态弹窗 ==================== -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C2621]/45 backdrop-blur-[2px]">
+    <div class="modal-animate bg-white border border-[#E7E2D9] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#E7E2D9] flex items-center justify-between bg-[#FAF8F5]">
         <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-amberAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          <svg class="w-5 h-5 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0 2.21 3.582 4 8-4s8 1.79 8 4" />
           </svg>
-          <h3 class="text-base font-bold text-espresso">赛程同步状态</h3>
+          <h3 class="text-base font-bold text-[#2C2621]">维护者诊断与数据源状态</h3>
         </div>
-        <button id="closeSyncModal" type="button" class="p-1.5 rounded-lg text-taupe hover:text-espresso hover:bg-sandHover transition" aria-label="关闭">
+        <button id="closeSyncModal" type="button" class="p-1.5 rounded-lg text-[#78716A] hover:text-[#2C2621] hover:bg-[#F3EFE8] transition" aria-label="关闭">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -533,51 +706,50 @@
       </div>
 
       <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
-        <!-- 主数据源状态 -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-taupe">数据连接概览</span>
-            <span id="jsonUpdatedAtPill" class="text-[11px] font-mono text-taupe"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#78716A]">当前数据连接</span>
+            <span id="jsonUpdatedAtPill" class="text-[11px] font-mono text-[#78716A]"></span>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-cream border border-sand space-y-1.5">
+          <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D9] space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-espresso">当前聚合数据源</span>
-              <span id="primarySourceStatusPill" class="px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent">检测中...</span>
+              <span class="font-semibold text-[#2C2621]">主聚合数据源</span>
+              <span id="primarySourceStatusPill" class="px-2 py-0.5 rounded-full font-medium bg-[#FEF3E2] text-[#C2410C]">检测中...</span>
             </div>
-            <div id="activeSourceUrlText" class="font-mono text-[11px] text-taupe break-all">
+            <div id="activeSourceUrlText" class="font-mono text-[11px] text-[#78716A] break-all">
               ./data/contests.json
             </div>
           </div>
 
-          <!-- 各平台同步状态网格（从 JSON sources 渲染，自动排除 ACGO） -->
+          <!-- 各平台最近一次同步结果 -->
           <div id="perSourceStatusWrap" class="hidden space-y-2">
-            <div class="text-xs font-semibold text-taupe">各平台最近一次同步结果</div>
+            <div class="text-xs font-semibold text-[#78716A]">各平台最近一次同步结果</div>
             <div id="perSourceStatusGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
           </div>
         </div>
 
-        <!-- 折叠收纳的高级设置，避免学生误点误改 -->
-        <details class="rounded-xl border border-sand bg-cream/60 p-3.5">
-          <summary class="cursor-pointer text-xs font-semibold text-taupe hover:text-espresso select-none flex items-center justify-between">
-            <span>高级设置：自定义数据源 URL</span>
-            <span class="text-[11px] font-normal text-taupe/80">仅管理员/老师使用</span>
+        <!-- 折叠收纳的高级设置，防止学生误改 -->
+        <details class="rounded-xl border border-[#E7E2D9] bg-[#FAF8F5]/80 p-3.5">
+          <summary class="cursor-pointer text-xs font-semibold text-[#78716A] hover:text-[#2C2621] select-none flex items-center justify-between">
+            <span>高级设置：自定义数据源</span>
+            <span class="text-[11px] font-normal text-[#78716A]/80">仅管理员/老师使用</span>
           </summary>
-          <div class="mt-3 pt-3 border-t border-sand/80 space-y-2.5">
-            <p class="text-xs text-taupe leading-relaxed">
-              默认自动读取同仓库的 <code class="font-mono text-[11px] bg-paper px-1 py-0.5 rounded border border-sand">./data/contests.json</code>。如需切换外部聚合接口，请粘贴 JSON 地址（兼容对象格式 <code class="font-mono text-[11px]">{ updatedAt, sources, contests }</code> 与纯数组格式）：
+          <div class="mt-3 pt-3 border-t border-[#E7E2D9] space-y-2.5">
+            <p class="text-xs text-[#78716A] leading-relaxed">
+              默认自动拉取同仓库的 <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-[#E7E2D9]">./data/contests.json</code>。如需切换外部聚合接口，请粘贴 JSON 地址（同时兼容对象格式与纯数组格式）：
             </p>
             <div class="flex flex-col sm:flex-row gap-2">
               <input
                 id="customJsonUrlInput"
                 type="url"
                 placeholder="./data/contests.json 或 https://.../contests.json"
-                class="flex-1 px-3 py-2 rounded-xl bg-paper border border-sand text-xs text-espresso placeholder:text-taupe/70 focus:outline-none focus:ring-2 focus:ring-amberAccent/30 focus:border-amberAccent"
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#E7E2D9] text-xs text-[#2C2621] placeholder:text-[#78716A]/70 focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 focus:border-[#D97706]"
               />
               <button
                 id="saveCustomUrlBtn"
                 type="button"
-                class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-[#3E332B] transition shrink-0"
+                class="px-4 py-2 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-xs font-semibold hover:bg-[#413831] transition shrink-0"
               >
                 保存并拉取
               </button>
@@ -586,7 +758,7 @@
               <button
                 id="resetDefaultUrlBtn"
                 type="button"
-                class="text-xs font-medium text-amberAccent hover:underline"
+                class="text-xs font-medium text-[#C2410C] hover:underline"
               >
                 恢复默认（自动加载 ./data/contests.json）
               </button>
@@ -594,13 +766,12 @@
           </div>
         </details>
 
-        <!-- 底部刷新操作 -->
-        <div class="flex items-center justify-between pt-2 border-t border-sand">
-          <span id="lastSyncTimeText" class="text-xs text-taupe">上次检测：--</span>
+        <div class="flex items-center justify-between pt-2 border-t border-[#E7E2D9]">
+          <span id="lastSyncTimeText" class="text-xs text-[#78716A]">上次检测：--</span>
           <button
             id="triggerLiveSyncBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amberAccent text-white text-sm font-medium hover:bg-[#B86305] transition shadow-sm"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D97706] text-white text-sm font-medium hover:bg-[#B45309] transition shadow-sm"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -621,17 +792,52 @@
       'use strict';
 
       // ============================================================
-      // 1. 7 大平台配色与元数据（严格不包含 ACGO）
+      // 0. 沙盒安全工具（localStorage 读写 + DOM 安全查找）
+      // ============================================================
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) || '' : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (e) {
+          // 沙盒 iframe 中忽略存储异常
+        }
+      }
+
+      function safeRemoveStorage(key) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (e) {
+          // 沙盒 iframe 中忽略存储异常
+        }
+      }
+
+      // ============================================================
+      // 1. 平台元数据配置（5 大日常 OJ + GESP / CSP-J/S，彻底不含 ACGO）
       // ============================================================
       const PLATFORMS = {
         all: {
           id: 'all',
-          name: '全部平台',
-          dot: '#2C241E',
-          badgeBg: '#F4EFE8',
-          badgeText: '#2C241E',
-          badgeBorder: '#DED6CA',
-          pillBg: '#2C241E',
+          name: '全部',
+          dot: '#2C2621',
+          badgeBg: '#F3EFE8',
+          badgeText: '#2C2621',
+          badgeBorder: '#DDD6CA',
+          pillBg: '#2C2621',
           pillText: '#FAF8F5',
         },
         luogu: {
@@ -667,11 +873,11 @@
         nowcoder: {
           id: 'nowcoder',
           name: '牛客',
-          dot: '#2F6F5E',
-          badgeBg: '#ECF6F3',
-          badgeText: '#24594B',
-          badgeBorder: '#C3E2D9',
-          pillBg: '#2F6F5E',
+          dot: '#3F6212',
+          badgeBg: '#F1F6E9',
+          badgeText: '#365314',
+          badgeBorder: '#D4E4BC',
+          pillBg: '#3F6212',
           pillText: '#FFFFFF',
         },
         leetcode: {
@@ -688,9 +894,9 @@
           id: 'gesp',
           name: 'GESP',
           dot: '#5B4B8A',
-          badgeBg: '#F2EFFA',
+          badgeBg: '#F3F0FA',
           badgeText: '#493B73',
-          badgeBorder: '#D7CEED',
+          badgeBorder: '#DDD5F0',
           pillBg: '#5B4B8A',
           pillText: '#FFFFFF',
         },
@@ -706,7 +912,8 @@
         },
       };
 
-      const PLATFORM_ORDER = ['all', 'luogu', 'atcoder', 'codeforces', 'nowcoder', 'leetcode', 'gesp', 'csp'];
+      // 平台筛选栏仅保留 5 个日常 OJ
+      const PLATFORM_ORDER = ['all', 'luogu', 'atcoder', 'codeforces', 'nowcoder', 'leetcode'];
 
       // ============================================================
       // 2. 五档备考梯度配置
@@ -715,22 +922,22 @@
         all: {
           id: 'all',
           label: '全部',
-          hint: '展示全部平台赛事（含高阶竞赛）',
-          bg: '#2C241E',
+          hint: '展示全量赛程（包含 ICPC/CCPC、CF Div.1、ARC/AGC 等高阶比赛）',
+          bg: '#2C2621',
           text: '#FAF8F5',
-          badgeBg: '#F4EFE8',
-          badgeText: '#2C241E',
-          badgeBorder: '#DED6CA',
+          badgeBg: '#F3EFE8',
+          badgeText: '#2C2621',
+          badgeBorder: '#DDD6CA',
         },
         'csp-j': {
           id: 'csp-j',
           label: 'CSP-J',
-          hint: '适合 GESP 1-6级 / 普及组入门与夯实基础',
-          bg: '#2F6F5E',
+          hint: '适合 GESP 1–6级与普及组入门夯实基础',
+          bg: '#3F6212',
           text: '#FFFFFF',
-          badgeBg: '#ECF6F3',
-          badgeText: '#24594B',
-          badgeBorder: '#C3E2D9',
+          badgeBg: '#F1F6E9',
+          badgeText: '#365314',
+          badgeBorder: '#D4E4BC',
         },
         'j-high-s': {
           id: 'j-high-s',
@@ -755,12 +962,12 @@
         noip: {
           id: 'noip',
           label: 'NOIP',
-          hint: '面向 NOIP 省一冲刺，重点训练综合建模与优化',
-          bg: '#9B2242',
+          hint: '面向 NOIP 省一冲刺，综合建模与优化训练',
+          bg: '#C2410C',
           text: '#FFFFFF',
-          badgeBg: '#FBECF0',
-          badgeText: '#841B37',
-          badgeBorder: '#EFC2CE',
+          badgeBg: '#FFF1EB',
+          badgeText: '#9A3412',
+          badgeBorder: '#F5CBB9',
         },
         noi: {
           id: 'noi',
@@ -768,9 +975,9 @@
           hint: '面向省选 / NOI 高阶思维与高难度综合竞赛',
           bg: '#5B4B8A',
           text: '#FFFFFF',
-          badgeBg: '#F2EFFA',
+          badgeBg: '#F3F0FA',
           badgeText: '#493B73',
-          badgeBorder: '#D7CEED',
+          badgeBorder: '#DDD5F0',
         },
       };
 
@@ -778,10 +985,10 @@
       const DEFAULT_JSON_URL = './data/contests.json';
 
       // ============================================================
-      // 3. 内置高精度兜底赛程（当 ./data/contests.json 不可达时启用）
+      // 3. 内置高精度兜底赛程（含 2026-12-26 GESP 与 2027 CSP-J/S）
       // ============================================================
       const FALLBACK_CONTESTS = [
-        // --- GESP 2026年12月26日 第16次认证 ---
+        // --- GESP 第16次认证（2026-12-26） ---
         {
           id: 'gesp-2026-12-l14',
           platform: 'gesp',
@@ -800,6 +1007,27 @@
           startTime: '2026-12-26T13:30:00+08:00',
           durationMinutes: 180,
           url: 'https://gesp.ccf.org.cn/',
+          source: '内置兜底源',
+        },
+        // --- CSP-J/S 2027 ---
+        {
+          id: 'csp-2027-r1',
+          platform: 'csp',
+          name: 'CSP-J/S 2027 第一轮（初赛·待定）',
+          shortTitle: 'CSP-J/S 第一轮',
+          startTime: '2027-09-18T09:30:00+08:00',
+          durationMinutes: 120,
+          url: 'https://cspsjtest.noi.cn/',
+          source: '内置兜底源',
+        },
+        {
+          id: 'csp-2027-r2-j',
+          platform: 'csp',
+          name: 'CSP-J 2027 第二轮（复赛·待定）',
+          shortTitle: 'CSP-J 第二轮',
+          startTime: '2027-10-23T08:30:00+08:00',
+          durationMinutes: 210,
+          url: 'https://cspsjtest.noi.cn/',
           source: '内置兜底源',
         },
         // --- 洛谷 ---
@@ -1007,31 +1235,97 @@
           url: 'https://leetcode.cn/contest/',
           source: '内置兜底源',
         },
-        // --- CSP-J/S ---
-        {
-          id: 'csp-2027-r1',
-          platform: 'csp',
-          name: 'CSP-J/S 2027 第一轮（初赛·参考）',
-          shortTitle: 'CSP-J/S 第一轮',
-          startTime: '2027-09-18T09:30:00+08:00',
-          durationMinutes: 120,
-          url: 'https://cspsjtest.noi.cn/',
-          source: '内置兜底源',
-        },
       ];
 
       // ============================================================
-      // 4. 全局应用状态（移动端自动默认列表视图，桌面端默认月历视图）
+      // 4. 北京时间 (UTC+8) 纯数值计算与格式化（不依赖 Intl）
       // ============================================================
-      const nowCST = getCSTDateParts(new Date());
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function getCSTDateParts(date) {
+        const ms = date instanceof Date ? date.getTime() : Number(date);
+        const cst = new Date(ms + 8 * 3600000);
+        return {
+          year: cst.getUTCFullYear(),
+          month: cst.getUTCMonth() + 1,
+          day: cst.getUTCDate(),
+          hour: cst.getUTCHours(),
+          minute: cst.getUTCMinutes(),
+          second: cst.getUTCSeconds(),
+          weekday: cst.getUTCDay(), // 0=周日 .. 6=周六
+        };
+      }
+
+      function formatCSTDateTime(ms) {
+        const p = getCSTDateParts(ms);
+        const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        return `${p.year}-${pad2(p.month)}-${pad2(p.day)} (${weekNames[p.weekday]}) ${pad2(p.hour)}:${pad2(p.minute)}`;
+      }
+
+      function formatCSTShortDate(ms) {
+        const p = getCSTDateParts(ms);
+        return `${pad2(p.month)}月${pad2(p.day)}日 ${pad2(p.hour)}:${pad2(p.minute)}`;
+      }
+
+      function formatCSTTime(ms) {
+        const p = getCSTDateParts(ms);
+        return `${pad2(p.hour)}:${pad2(p.minute)}`;
+      }
+
+      function formatDuration(minutes) {
+        const mins = Number(minutes) || 0;
+        if (mins <= 0) return '未知';
+        if (mins >= 1440) {
+          const days = Math.floor(mins / 1440);
+          const remHours = Math.floor((mins % 1440) / 60);
+          return remHours > 0 ? `${days}天 ${remHours}小时` : `${days}天`;
+        }
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        if (h === 0) return `${m} 分钟`;
+        if (m === 0) return `${h} 小时`;
+        return `${h} 小时 ${m} 分钟`;
+      }
+
+      function getContestStatus(contest, nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        if (now < contest.startMs) return 'upcoming';
+        if (now >= contest.startMs && now <= contest.endMs) return 'live';
+        return 'ended';
+      }
+
+      function isLateNightCST(ms) {
+        const p = getCSTDateParts(ms);
+        return p.hour >= 22 || p.hour < 5;
+      }
+
+      function getCSTCalendarDaysDiff(targetMs, nowMs) {
+        const now = typeof nowMs === 'number' ? nowMs : Date.now();
+        const t = getCSTDateParts(targetMs);
+        const n = getCSTDateParts(now);
+        const targetDayUtc = Date.UTC(t.year, t.month - 1, t.day);
+        const nowDayUtc = Date.UTC(n.year, n.month - 1, n.day);
+        return Math.round((targetDayUtc - nowDayUtc) / 86400000);
+      }
+
+      function getDaysInMonth(year, month) {
+        return new Date(Date.UTC(year, month, 0)).getUTCDate();
+      }
+
+      // ============================================================
+      // 5. 全局状态初始化
+      // ============================================================
+      const nowCST = getCSTDateParts(Date.now());
       const state = {
         year: nowCST.year,
         month: nowCST.month,
         selectedTier: 'all',
         selectedPlatform: 'all',
-        viewMode: window.innerWidth < 768 ? 'list' : 'calendar',
+        viewMode: (typeof window !== 'undefined' && window.innerWidth < 768) ? 'list' : 'calendar',
         searchQuery: '',
-        customJsonUrl: localStorage.getItem('algocal_custom_json_url') || '',
+        customJsonUrl: safeGetStorage('algocal_custom_json_url'),
         primaryMode: 'loading', // 'loading' | 'json' | 'fallback'
         jsonContests: [],
         jsonUpdatedAt: null,
@@ -1043,310 +1337,170 @@
       };
 
       // ============================================================
-      // 5. 北京时间 (UTC+8) 工具函数
+      // 6. 平台标准化、五档备考梯度分类器与实战做题建议
       // ============================================================
-      function pad2(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      function getCSTDateParts(date) {
-        const utcMs = date.getTime() + date.getTimezoneOffset() * 60000;
-        const cstDate = new Date(utcMs + 8 * 3600000);
-        return {
-          year: cstDate.getFullYear(),
-          month: cstDate.getMonth() + 1,
-          day: cstDate.getDate(),
-          hour: cstDate.getHours(),
-          minute: cstDate.getMinutes(),
-          second: cstDate.getSeconds(),
-          weekday: cstDate.getDay(),
-        };
-      }
-
-      function formatCSTDateTime(ms) {
-        const p = getCSTDateParts(new Date(ms));
-        const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-        return `${p.year}-${pad2(p.month)}-${pad2(p.day)} (${weekNames[p.weekday]}) ${pad2(p.hour)}:${pad2(p.minute)}`;
-      }
-
-      function formatCSTShortDate(ms) {
-        const p = getCSTDateParts(new Date(ms));
-        return `${pad2(p.month)}月${pad2(p.day)}日 ${pad2(p.hour)}:${pad2(p.minute)}`;
-      }
-
-      function formatCSTTime(ms) {
-        const p = getCSTDateParts(new Date(ms));
-        return `${pad2(p.hour)}:${pad2(p.minute)}`;
-      }
-
-      function formatDuration(minutes) {
-        if (!minutes || minutes <= 0) return '未知';
-        if (minutes >= 1440) {
-          const days = Math.floor(minutes / 1440);
-          const remHours = Math.floor((minutes % 1440) / 60);
-          return remHours > 0 ? `${days}天 ${remHours}小时` : `${days}天`;
-        }
-        const h = Math.floor(minutes / 60);
-        const m = minutes % 60;
-        if (h === 0) return `${m} 分钟`;
-        if (m === 0) return `${h} 小时`;
-        return `${h} 小时 ${m} 分钟`;
-      }
-
-      function getContestStatus(contest, nowMs = Date.now()) {
-        if (nowMs < contest.startMs) return 'upcoming';
-        if (nowMs >= contest.startMs && nowMs <= contest.endMs) return 'live';
-        return 'ended';
-      }
-
-      function isLateNightCST(ms) {
-        const p = getCSTDateParts(new Date(ms));
-        return p.hour >= 22 || p.hour < 6;
-      }
-
-      // ============================================================
-      // 6. 自动规则分类器（分配五档备考梯度 + 实战建议）
-      // ============================================================
-      function classifyContest(platform, rawName) {
-        const name = String(rawName || '');
-        const lower = name.toLowerCase();
-        const tierSet = new Set();
-        let advice = '根据自身水平限时完成前几道力所能及的题目，赛后重点补掉卡住的那一道题。';
-
-        // 1. GESP
-        if (platform === 'gesp' || lower.includes('gesp')) {
-          tierSet.add('csp-j');
-          if (/5\s*[-~—至]\s*8|5级|6级|7级|8级/.test(name)) {
-            tierSet.add('j-high-s');
-            advice = 'GESP 5–8 级覆盖递归、二分、贪心、DP 与基础图论，非常适合衔接 CSP-J 高分与 CSP-S 初阶。';
-          } else {
-            advice = 'GESP 1–4 级注重语法熟练度、循环嵌套与基础模拟，考前注意检查输入输出格式与边界条件。';
-          }
-        }
-
-        // 2. CSP-J/S & NOIP
-        if (platform === 'csp' || lower.includes('csp') || lower.includes('noip')) {
-          if (lower.includes('csp-j') || lower.includes('入门') || lower.includes('普及') || lower.includes('csp-j/s')) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-          }
-          if (lower.includes('csp-s') || lower.includes('提高') || lower.includes('csp-j/s')) {
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            tierSet.add('noip');
-          }
-          if (lower.includes('noip')) {
-            tierSet.add('noip');
-          }
-          advice = 'CCF 官方核心赛事，考前务必严格按考试时间模拟，优先确保前两题稳定拿满，后两题积极骗部分分。';
-        }
-
-        // 3. AtCoder
-        if (platform === 'atcoder') {
-          if (/\babc\b|beginner/i.test(name)) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            advice = '最贴近 CSP/NOIP 题风的周赛：CSP-J 组建议冲刺 A–D 题；J高分/S组 重点攻克 D–E 题；S高分/NOIP 冲刺 E–F 题并赛后补题。';
-          } else if (/\barc\b|regular/i.test(name)) {
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            tierSet.add('noi');
-            advice = '思维密度极高的思维场：S高分/NOIP 选手建议稳拿 A–B 题并尝试 C 题；NOI 选手重点冲刺后题。';
-          } else if (/\bagc\b|grand/i.test(name) || /\bahc\b|heuristic/i.test(name)) {
-            tierSet.add('noi');
-            advice = '高难度思维/启发式竞赛，非常适合省选与 NOI 阶段开拓思路，不强求场上全部切出，重在赛后精读题解。';
-          }
-        }
-
-        // 4. Codeforces
-        if (platform === 'codeforces') {
-          const isDiv1Only = /div\.\s*1\b/i.test(name) && !/div\.\s*2/i.test(name);
-          const isDiv12 = /div\.\s*1\s*\+\s*div\.\s*2/i.test(name) || /global/i.test(name);
-          const isDiv2 = /div\.\s*2\b/i.test(name) && !isDiv12;
-          const isEdu = /educational/i.test(name);
-          const isDiv3 = /div\.\s*3\b/i.test(name);
-          const isDiv4 = /div\.\s*4\b/i.test(name);
-
-          if (isDiv4) {
-            tierSet.add('csp-j');
-            advice = 'Div. 4 难度友好，非常适合 CSP-J 同学练手速与读题，建议目标做出前 4–5 题。';
-          } else if (isDiv3) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-            advice = 'Div. 3 梯度平缓：CSP-J 同学目标前 3–4 题；J高分/S组 同学争取做出前 5 题并补掉卡壳的思维题。';
-          } else if (isEdu || isDiv2) {
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            advice = '标准 CF 思维与算法场：J高分/S组 建议稳拿 A–B 冲 C 题；S高分/NOIP 选手目标做出 A–D 题并及时复盘。';
-          } else if (isDiv12) {
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            tierSet.add('noi');
-            advice = 'Div.1+Div.2 综合场，前 3 题适合 S高分/NOIP 练手，中后题非常适合 NOI 阶段强化高阶思维。';
-          } else if (isDiv1Only) {
-            tierSet.add('noi');
-            advice = 'CF Div. 1 高难度思维场，适合省选及 NOI 选手训练难题突破能力，赛后建议精补 1–2 道高分题。';
-          } else {
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            advice = 'Codeforces 综合场，建议按自身水平切入前几题，注重代码一次性通过率与边界特判。';
-          }
-        }
-
-        // 5. 洛谷
-        if (platform === 'luogu') {
-          if (/入门|新手/.test(name)) {
-            tierSet.add('csp-j');
-            advice = '洛谷入门赛专为初学者设计，重点练习语法、模拟与细心度，CSP-J 同学建议争取前 5–6 题。';
-          } else if (/基础|普及/.test(name)) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-            advice = '贴合普及组考纲，CSP-J 同学建议稳拿前 2–3 题，J高分同学争取冲击全题。';
-          } else if (/省选|noi/i.test(name)) {
-            tierSet.add('noi');
-            advice = '高难度省选/NOI 模拟赛，重点练习部分分策略与高阶算法建模。';
-          } else if (/月赛|lgr/i.test(name)) {
-            if (/div\.?\s*1/i.test(name) && !/div\.?\s*2/i.test(name)) {
-              tierSet.add('s-high');
-              tierSet.add('noip');
-              tierSet.add('noi');
-              advice = '洛谷月赛 Div. 1 难度较高，适合 S组高分、NOIP 及 NOI 选手强化综合算法与 OI 赛制得分策略。';
-            } else if (/div\.?\s*2/i.test(name) && !/div\.?\s*1/i.test(name)) {
-              tierSet.add('j-high-s');
-              tierSet.add('s-high');
-              tierSet.add('noip');
-              advice = '洛谷月赛 Div. 2 非常贴合 CSP-S / NOIP 难度，建议按 OI 赛制策略先保前两题再冲后题部分分。';
-            } else {
-              // 同时含 Div.1/Div.2 或未标明分场的 LGR 月赛
-              tierSet.add('j-high-s');
-              tierSet.add('s-high');
-              tierSet.add('noip');
-              tierSet.add('noi');
-              advice = '洛谷月赛分 Div.2（适合 J高分/S组/NOIP）与 Div.1（适合 S高分/NOI），请根据自身组别选择对应分场参赛。';
-            }
-          } else if (/提高|noip/i.test(name)) {
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            advice = '提高组/NOIP 导向公开赛，建议限时模拟考场节奏，赛后及时补题总结。';
-          } else {
-            // 其他普通公开赛
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            advice = '洛谷公开赛，建议先浏览全卷挑出最稳妥的签到题和基础题，注重部分分拿取。';
-          }
-        }
-
-        // 6. 牛客
-        if (platform === 'nowcoder') {
-          if (/小白/.test(name)) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-            advice = '牛客小白月赛题面清晰、梯度友好：CSP-J 建议做出前 3 题；J高分/S组 建议冲刺 4–5 题。';
-          } else if (/周赛/.test(name)) {
-            tierSet.add('csp-j');
-            tierSet.add('j-high-s');
-            advice = '牛客周赛节奏明快（2小时）：CSP-J 目标前 3 题，J高分/S组 目标前 4–5 题并关注复杂度优化。';
-          } else if (/练习赛/.test(name)) {
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            advice = '牛客练习赛偏向算法与思维进阶，适合 S组与 NOIP 选手强化中档题切题速度。';
-          } else if (/挑战赛/.test(name)) {
-            tierSet.add('s-high');
-            tierSet.add('noip');
-            tierSet.add('noi');
-            advice = '牛客挑战赛难度较高，适合 S组高分、NOIP 及 NOI 阶段挑战综合难题。';
-          } else if (/ccpc|icpc|邀请赛|省赛|校赛|蓝桥|区域赛/i.test(name)) {
-            tierSet.add('noi');
-            advice = '高校 ICPC/CCPC 赛制竞赛，题量大、思维广，适合高阶选手与老师拓展视野、练习团队/长时实战。';
-          } else {
-            tierSet.add('j-high-s');
-            tierSet.add('s-high');
-            advice = '牛客算法竞赛，建议先快速过掉签到题，再集中精力攻克中档算法题。';
-          }
-        }
-
-        // 7. 力扣
-        if (platform === 'leetcode') {
-          tierSet.add('csp-j');
-          if (!/双周赛/.test(name)) {
-            tierSet.add('j-high-s');
-          }
-          advice = '力扣周赛/双周赛共 4 题（90分钟），非常锻炼代码实现速度与常见算法模板：CSP-J 目标前 2 题，J高分/S组 冲刺前 3 题。';
-        }
-
-        // 按固定顺序输出梯度
-        const tiers = TIER_ORDER.filter((t) => t !== 'all' && tierSet.has(t));
-        return { tiers, advice };
-      }
-
-      // ============================================================
-      // 7. 数据标准化与 JSON 解析（兼容对象与数组，严格过滤 ACGO）
-      // ============================================================
-      function normalizePlatformKey(rawPlatform) {
+      function normalizePlatform(rawPlatform) {
         const key = String(rawPlatform || '').trim().toLowerCase();
-        if (key === 'acgo') return null; // 严格过滤 ACGO
+        if (key === 'acgo') return null; // 彻底过滤 ACGO
         if (key === 'cf' || key === 'codeforces') return 'codeforces';
-        if (key === 'atc' || key === 'atcoder') return 'atcoder';
         if (key === 'lg' || key === 'luogu') return 'luogu';
+        if (key === 'atc' || key === 'atcoder') return 'atcoder';
         if (key === 'nc' || key === 'nowcoder') return 'nowcoder';
         if (key === 'lc' || key === 'leetcode') return 'leetcode';
         if (key === 'gesp') return 'gesp';
         if (key === 'csp' || key === 'csp-j' || key === 'csp-s' || key === 'csp-j/s') return 'csp';
-        return PLATFORMS[key] && key !== 'all' ? key : null;
+        return PLATFORMS[key] ? key : null;
+      }
+
+      function classifyContest(platform, title) {
+        const lower = String(title || '').toLowerCase();
+        const tiers = [];
+        let advice = '按时独立完赛，赛后优先补掉赛中卡住的那 1–2 道题，整理错题笔记。';
+
+        if (platform === 'gesp') {
+          if (/1-4|1～4|一至四|入门/.test(lower)) {
+            tiers.push('csp-j');
+            advice = 'GESP 1–4 级侧重 C++ 语法、模拟与基础算法，建议赛前限时做 2 套历年真题，注意客观题细节。';
+          } else {
+            tiers.push('csp-j', 'j-high-s');
+            advice = 'GESP 5–8 级覆盖数论、搜索、DP 与基础图论，与 CSP-J/S 考点高度重合，适合作为阶段检测。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'csp') {
+          if (/csp-j\b|入门|普及/.test(lower) && !/csp-s|csp-j\/s/.test(lower)) {
+            tiers.push('csp-j', 'j-high-s');
+            advice = 'CSP-J 复赛建议前两题稳拿满分，T3/T4 善用部分分与暴力对拍，确保零低级失误。';
+          } else {
+            tiers.push('csp-j', 'j-high-s', 's-high');
+            advice = 'CSP-J/S 官方认证：初赛注重阅读程序与完善程序细节，复赛注意时间分配与文件读写规范。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'atcoder') {
+          if (/\babc\b|beginner/i.test(lower)) {
+            tiers.push('csp-j', 'j-high-s', 's-high');
+            advice = 'AtCoder ABC 节奏极佳：CSP-J 同学重点稳拿 A–D 题；J高分/S组冲刺 E 题；S组高分冲刺 F 题。';
+          } else if (/\barc\b|regular/i.test(lower)) {
+            tiers.push('s-high', 'noip', 'noi');
+            advice = 'AtCoder ARC 偏重数学与思维构造：S组高分与 NOIP 选手建议稳拿前 2 题并深度复盘题解。';
+          } else if (/\bagc\b|grand/i.test(lower)) {
+            tiers.push('noip', 'noi');
+            advice = 'AtCoder AGC 属于高难度思维场，适合 NOIP 高分与省选/NOI 选手锻炼深度思考。';
+          } else {
+            tiers.push('s-high', 'noip');
+            advice = 'AtCoder 专项/启发式比赛，适合锻炼搜索、贪心与建模能力。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'codeforces') {
+          if (/div\.?\s*4/i.test(lower)) {
+            tiers.push('csp-j', 'j-high-s');
+            advice = 'CF Div.4 题面简洁友好，非常适合 CSP-J 选手练手速、模拟与思维题，目标前 5–6 题。';
+          } else if (/div\.?\s*3/i.test(lower)) {
+            tiers.push('csp-j', 'j-high-s', 's-high');
+            advice = 'CF Div.3 难度梯度平滑：CSP-J 目标前 3–4 题，J高分/S组冲刺前 5 题，重点训练思维转化。';
+          } else if (/div\.?\s*1\s*\+\s*div\.?\s*2|global/i.test(lower)) {
+            tiers.push('s-high', 'noip', 'noi');
+            advice = 'CF Div.1+2 / Global 综合场后题难度较高，S组高分/NOIP 稳拿 A–C 题，NOI 冲刺后题。';
+          } else if (/div\.?\s*1/i.test(lower)) {
+            tiers.push('noip', 'noi');
+            advice = 'CF Div.1 面向高阶选手，重点训练高难度构造、数据结构与思维转化。';
+          } else if (/div\.?\s*2|educational|edu/i.test(lower)) {
+            tiers.push('j-high-s', 's-high', 'noip');
+            advice = 'CF Div.2 / Edu 场最贴近提高组思维：J高分/S组目标 A–C 题，S组高分与 NOIP 冲刺 D/E 题。';
+          } else {
+            tiers.push('s-high', 'noip');
+            advice = 'Codeforces 综合赛，建议赛后重点补题并查看高分代码实现。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'luogu') {
+          if (/入门|基础|普及/.test(lower)) {
+            tiers.push('csp-j', 'j-high-s');
+            advice = '洛谷入门/基础赛贴近普及组考纲，非常适合 CSP-J 选手检验基础语法、模拟与贪心掌握度。';
+          } else if (/div\.?\s*1|省选|noi/i.test(lower) && !/div\.?\s*2/i.test(lower)) {
+            tiers.push('noip', 'noi');
+            advice = '洛谷高阶/Div.1 场次难度较大，适合 NOIP 冲刺与省选/NOI 选手实战演练。';
+          } else if (/月赛|lgr/i.test(lower)) {
+            tiers.push('j-high-s', 's-high', 'noip');
+            advice = '洛谷月赛（LGR）含金量高：J高分/S组优先打 Div.2 前 2–3 题，S组高分与 NOIP 可挑战 Div.1。';
+          } else {
+            tiers.push('j-high-s', 's-high');
+            advice = '洛谷公开赛，建议根据题目难度标签挑选前两题稳拿，再尝试突破中等题。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'nowcoder') {
+          if (/小白|周赛/.test(lower)) {
+            tiers.push('csp-j', 'j-high-s');
+            advice = '牛客小白月赛 / 周赛中文题面友好，CSP-J 目标前 3 题，J高分/S组冲刺前 5 题甚至 AK。';
+          } else if (/练习赛/.test(lower)) {
+            tiers.push('j-high-s', 's-high', 'noip');
+            advice = '牛客练习赛思维与代码量适中，适合 S组与 NOIP 选手保持实战手感。';
+          } else if (/挑战赛|icpc|ccpc|邀请赛|省赛|校赛/.test(lower)) {
+            tiers.push('noip', 'noi');
+            advice = '高校 ICPC/CCPC 或高阶挑战赛题量较大、覆盖算法面广，适合 NOIP 高分与 NOI 选手挑题训练。';
+          } else {
+            tiers.push('j-high-s', 's-high');
+            advice = '牛客算法竞赛，建议限时独立思考并注重赛后补题。';
+          }
+          return { tiers, advice };
+        }
+
+        if (platform === 'leetcode') {
+          tiers.push('csp-j', 'j-high-s');
+          advice = '力扣周赛/双周赛共 4 题、时长 90 分钟：CSP-J 稳拿前 2–3 题，J高分/S组冲刺 T3/T4 提升代码熟练度。';
+          return { tiers, advice };
+        }
+
+        return { tiers, advice };
       }
 
       function shortenContestTitle(title, platform) {
+        const str = String(title || '比赛');
         if (platform === 'codeforces') {
-          const m = title.match(/Round\s+#?(\d+).*(Div\.\s*\d(?:\s*\+\s*Div\.\s*\d)?)/i);
+          const m = str.match(/Round\s+#?(\d+).*(Div\.\s*\d(?:\s*\+\s*Div\.\s*\d)?)/i);
           if (m) return `CF #${m[1]} (${m[2].replace(/\s+/g, '')})`;
-          const edu = title.match(/Educational Codeforces Round\s+(\d+)/i);
+          const edu = str.match(/Educational Codeforces Round\s+(\d+)/i);
           if (edu) return `Edu CF #${edu[1]}`;
         }
         if (platform === 'atcoder') {
-          const abc = title.match(/Beginner Contest\s+(\d+)/i);
-          if (abc) return `ABC ${abc[1]}`;
-          const arc = title.match(/Regular Contest\s+(\d+)/i);
-          if (arc) return `ARC ${arc[1]}`;
-          const agc = title.match(/Grand Contest\s+(\d+)/i);
-          if (agc) return `AGC ${agc[1]}`;
-          const ahc = title.match(/Heuristic Contest\s+(\d+)/i);
-          if (ahc) return `AHC ${ahc[1]}`;
+          const abc = str.match(/AtCoder\s+(Beginner|Regular|Grand|Heuristic)\s+Contest\s+(\d+)/i);
+          if (abc) {
+            const map = { beginner: 'ABC', regular: 'ARC', grand: 'AGC', heuristic: 'AHC' };
+            return `${map[abc[1].toLowerCase()] || 'ATC'} ${abc[2]}`;
+          }
         }
-        if (title.length > 15) {
-          return title.slice(0, 14) + '…';
-        }
-        return title;
+        if (str.length > 15) return str.slice(0, 14) + '…';
+        return str;
       }
 
-      function normalizeContest(raw, defaultSource = '聚合数据源') {
+      function normalizeContest(raw) {
         if (!raw || typeof raw !== 'object') return null;
-
-        const platform = normalizePlatformKey(raw.platform);
-        if (!platform) return null; // 自动忽略 ACGO 或不支持的平台
+        const platform = normalizePlatform(raw.platform);
+        if (!platform) return null; // 自动忽略 acgo 或未知无效平台
 
         let startMs = NaN;
-        if (typeof raw.startTimeMs === 'number' && !isNaN(raw.startTimeMs)) {
+        if (typeof raw.startTimeMs === 'number' && isFinite(raw.startTimeMs)) {
           startMs = raw.startTimeMs;
-        } else if (typeof raw.startTime === 'number' && !isNaN(raw.startTime)) {
+        } else if (typeof raw.startTime === 'number' && isFinite(raw.startTime)) {
           startMs = raw.startTime > 1e12 ? raw.startTime : raw.startTime * 1000;
         } else if (typeof raw.startTime === 'string') {
           startMs = Date.parse(raw.startTime);
         }
-        if (isNaN(startMs)) return null;
+        if (!isFinite(startMs)) return null;
 
-        const title = String(raw.name || raw.title || '未命名比赛').trim();
-        const durationMinutes =
-          raw.durationMinutes != null
-            ? Number(raw.durationMinutes)
-            : Math.round(Number(raw.durationSeconds || raw.duration || 7200) / 60);
-
+        const durationMinutes = Math.max(1, Number(raw.durationMinutes) || 120);
         const endMs = startMs + durationMinutes * 60000;
-        const p = getCSTDateParts(new Date(startMs));
-        const classification = classifyContest(platform, title);
+        const title = String(raw.name || raw.title || '未命名比赛').trim();
+        const p = getCSTDateParts(startMs);
+        const classified = classifyContest(platform, title);
 
         return {
           id: String(raw.id || `${platform}-${startMs}`),
@@ -1360,172 +1514,82 @@
           cstMonth: p.month,
           cstDay: p.day,
           isLateNight: isLateNightCST(startMs),
-          tiers: classification.tiers,
-          advice: classification.advice,
-          url: raw.url || '',
-          source: raw.source || defaultSource,
+          tiers: classified.tiers,
+          advice: classified.advice,
+          url: String(raw.url || '#'),
+          source: String(raw.source || '聚合数据源'),
         };
       }
 
-      function parseContestsPayload(payload, sourceLabel) {
-        let rawList = null;
-        let updatedAt = null;
-        let sources = null;
-
-        if (Array.isArray(payload)) {
-          rawList = payload;
-        } else if (payload && typeof payload === 'object' && Array.isArray(payload.contests)) {
-          rawList = payload.contests;
-          updatedAt = payload.updatedAt || null;
-          sources = payload.sources || null;
-        } else {
-          throw new Error('JSON 格式不受支持：需要数组或包含 contests 数组的对象');
-        }
-
-        const contests = rawList
-          .map((item) => normalizeContest(item, sourceLabel))
-          .filter(Boolean);
-
-        return { contests, updatedAt, sources };
-      }
-
       // ============================================================
-      // 8. 数据加载与优雅降级
-      // ============================================================
-      function buildCacheBustedUrl(url) {
-        const sep = url.includes('?') ? '&' : '?';
-        return `${url}${sep}t=${Date.now()}`;
-      }
-
-      async function syncAllDataSources(showToastOnComplete = false) {
-        state.primaryMode = 'loading';
-        updateSyncUI();
-
-        const targetUrl = state.customJsonUrl || DEFAULT_JSON_URL;
-        const sourceLabel = state.customJsonUrl ? '自定义 JSON 源' : '仓库自动同步源';
-
-        // 1. 优先尝试读取 ./data/contests.json（或自定义 URL）
-        try {
-          const res = await fetch(buildCacheBustedUrl(targetUrl), { cache: 'no-store' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const payload = await res.json();
-          const parsed = parseContestsPayload(payload, sourceLabel);
-
-          state.jsonContests = parsed.contests;
-          state.jsonUpdatedAt = parsed.updatedAt;
-          state.jsonSources = parsed.sources;
-          state.primaryMode = 'json';
-          state.lastSyncTime = new Date();
-
-          if (showToastOnComplete) {
-            showToast(`同步成功，已加载 ${parsed.contests.length} 场赛程`, 'success');
-          }
-
-          updateSyncUI();
-          renderAll();
-          return;
-        } catch (err) {
-          if (state.customJsonUrl && showToastOnComplete) {
-            showToast(`自定义源拉取失败（${err.message}），已切换至兜底模式`, 'error');
-          }
-        }
-
-        // 2. 降级模式：拉取 Codeforces 官方实时 API + 合并内置七大平台兜底数据
-        state.primaryMode = 'fallback';
-        state.jsonContests = [];
-        state.jsonUpdatedAt = null;
-        state.jsonSources = null;
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 7000);
-        try {
-          const res = await fetch('https://codeforces.com/api/contest.list?gym=false', {
-            signal: controller.signal,
-          });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            const data = await res.json();
-            if (data.status === 'OK' && Array.isArray(data.result)) {
-              const nowSec = Math.floor(Date.now() / 1000);
-              state.cfLiveContests = data.result
-                .filter(
-                  (c) =>
-                    c.phase === 'BEFORE' ||
-                    c.phase === 'CODING' ||
-                    (c.startTimeSeconds && nowSec - c.startTimeSeconds < 45 * 86400)
-                )
-                .map((c) =>
-                  normalizeContest(
-                    {
-                      id: `cf-live-${c.id}`,
-                      platform: 'codeforces',
-                      name: c.name,
-                      startTimeMs: c.startTimeSeconds * 1000,
-                      durationSeconds: c.durationSeconds || 7200,
-                      url: `https://codeforces.com/contest/${c.id}`,
-                    },
-                    'Codeforces 官方实时 API'
-                  )
-                )
-                .filter(Boolean);
-            }
-          }
-        } catch (e) {
-          clearTimeout(timeoutId);
-        }
-
-        state.lastSyncTime = new Date();
-        if (showToastOnComplete && !state.customJsonUrl) {
-          showToast('当前为预览/兜底模式，已同步 CF 实时接口与内置赛程', 'info');
-        }
-
-        updateSyncUI();
-        renderAll();
-      }
-
-      // ============================================================
-      // 9. 赛程集合与多维筛选
+      // 7. 赛程聚合与过滤逻辑
       // ============================================================
       function getAllContests() {
-        let list = [];
+        const map = new Map();
+
         if (state.primaryMode === 'json' && state.jsonContests.length > 0) {
-          list = [...state.jsonContests];
+          for (const c of state.jsonContests) {
+            map.set(c.id, c);
+          }
+          // 确保至少保留内置的大考（若外部 JSON 未配置 GESP/CSP 时提供兜底）
+          const hasGesp = state.jsonContests.some((c) => c.platform === 'gesp');
+          const hasCsp = state.jsonContests.some((c) => c.platform === 'csp');
+          if (!hasGesp || !hasCsp) {
+            for (const raw of FALLBACK_CONTESTS) {
+              if ((raw.platform === 'gesp' && !hasGesp) || (raw.platform === 'csp' && !hasCsp)) {
+                const norm = normalizeContest(raw);
+                if (norm && !map.has(norm.id)) map.set(norm.id, norm);
+              }
+            }
+          }
         } else {
-          list = FALLBACK_CONTESTS.map((c) => normalizeContest(c, '内置兜底源')).filter(Boolean);
+          // 降级模式：内置兜底数据 + 实时 Codeforces API 合并去重
+          for (const raw of FALLBACK_CONTESTS) {
+            const norm = normalizeContest(raw);
+            if (norm) map.set(norm.id, norm);
+          }
           for (const liveCf of state.cfLiveContests) {
-            const dupIdx = list.findIndex(
-              (item) =>
-                item.platform === 'codeforces' &&
-                (item.title.toLowerCase() === liveCf.title.toLowerCase() ||
-                  Math.abs(item.startMs - liveCf.startMs) < 3600000 * 3)
-            );
-            if (dupIdx !== -1) list[dupIdx] = liveCf;
-            else list.push(liveCf);
+            // 若同时间段已有兜底 CF 赛程则替换
+            for (const [key, existing] of map.entries()) {
+              if (
+                existing.platform === 'codeforces' &&
+                existing.source === '内置兜底源' &&
+                (existing.title.toLowerCase() === liveCf.title.toLowerCase() ||
+                  Math.abs(existing.startMs - liveCf.startMs) < 3 * 3600000)
+              ) {
+                map.delete(key);
+              }
+            }
+            map.set(liveCf.id, liveCf);
           }
         }
 
-        const map = new Map();
-        for (const item of list) {
-          map.set(item.id, item);
-        }
-        return Array.from(map.values()).sort((a, b) => a.startMs - b.startMs);
+        const list = Array.from(map.values());
+        list.sort((a, b) => a.startMs - b.startMs);
+        return list;
       }
 
       function matchesTier(contest, tierKey) {
-        if (tierKey === 'all') return true;
-        return contest.tiers.includes(tierKey);
+        if (!tierKey || tierKey === 'all') return true;
+        return Array.isArray(contest.tiers) && contest.tiers.includes(tierKey);
       }
 
       function getFilteredMonthContests() {
         const all = getAllContests();
         const q = state.searchQuery.trim().toLowerCase();
+
         return all.filter((c) => {
           if (c.cstYear !== state.year || c.cstMonth !== state.month) return false;
           if (!matchesTier(c, state.selectedTier)) return false;
-          if (state.selectedPlatform !== 'all' && c.platform !== state.selectedPlatform) return false;
+
+          // 若用户选中了特定日常 OJ 平台，则仅展示该平台；选「全部」时保留全部日常 OJ 以及当月 GESP/CSP
+          if (state.selectedPlatform !== 'all' && c.platform !== state.selectedPlatform) {
+            return false;
+          }
+
           if (q) {
-            const platName = PLATFORMS[c.platform]?.name || '';
-            const tierLabels = c.tiers.map((t) => TIERS[t]?.label || '').join(' ');
+            const platName = PLATFORMS[c.platform] ? PLATFORMS[c.platform].name : '';
+            const tierLabels = c.tiers.map((tk) => (TIERS[tk] ? TIERS[tk].label : '')).join(' ');
             const hay = `${c.title} ${c.shortTitle} ${platName} ${tierLabels}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
@@ -1534,152 +1598,540 @@
       }
 
       // ============================================================
-      // 10. 同步状态 UI 更新
+      // 8. 数据同步引擎（严格 try/catch，失败静默降级）
       // ============================================================
-      function updateSyncUI() {
-        const dot = document.getElementById('syncStatusDot');
-        const mobileDot = document.getElementById('mobileSyncDot');
-        const text = document.getElementById('syncStatusText');
-        const mobileText = document.getElementById('mobileSyncText');
-        const summary = document.getElementById('syncSummaryBanner');
-        const primaryPill = document.getElementById('primarySourceStatusPill');
-        const activeUrlText = document.getElementById('activeSourceUrlText');
-        const updatedAtPill = document.getElementById('jsonUpdatedAtPill');
-        const perSourceWrap = document.getElementById('perSourceStatusWrap');
-        const perSourceGrid = document.getElementById('perSourceStatusGrid');
-        const lastSyncEl = document.getElementById('lastSyncTimeText');
+      function parseJsonPayload(payload, sourceLabel) {
+        let rawList = [];
+        let updatedAt = null;
+        let sources = null;
 
-        const activeUrl = state.customJsonUrl || DEFAULT_JSON_URL;
-        activeUrlText.textContent = activeUrl;
+        if (Array.isArray(payload)) {
+          rawList = payload;
+        } else if (payload && typeof payload === 'object' && Array.isArray(payload.contests)) {
+          rawList = payload.contests;
+          updatedAt = payload.updatedAt || null;
+          sources = payload.sources && typeof payload.sources === 'object' ? payload.sources : null;
+        } else {
+          return null;
+        }
+
+        const contests = [];
+        for (const item of rawList) {
+          const norm = normalizeContest({ ...item, source: item.source || sourceLabel });
+          if (norm) contests.push(norm);
+        }
+
+        return { contests, updatedAt, sources };
+      }
+
+      async function fetchCodeforcesLive() {
+        try {
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 7000) : null;
+
+          const res = await fetch('https://codeforces.com/api/contest.list?gym=false', {
+            signal: controller ? controller.signal : undefined,
+          });
+          if (timer) clearTimeout(timer);
+          if (!res || !res.ok) return [];
+
+          const data = await res.json();
+          if (!data || data.status !== 'OK' || !Array.isArray(data.result)) return [];
+
+          const nowSec = Math.floor(Date.now() / 1000);
+          const list = [];
+          for (const c of data.result) {
+            if (
+              c.phase === 'BEFORE' ||
+              c.phase === 'CODING' ||
+              (c.startTimeSeconds && nowSec - c.startTimeSeconds < 35 * 86400)
+            ) {
+              const norm = normalizeContest({
+                id: `cf-${c.id}`,
+                platform: 'codeforces',
+                name: c.name,
+                startTimeMs: c.startTimeSeconds * 1000,
+                durationMinutes: Math.round((c.durationSeconds || 7200) / 60),
+                url: `https://codeforces.com/contest/${c.id}`,
+                source: 'Codeforces 官方实时接口',
+              });
+              if (norm) list.push(norm);
+            }
+          }
+          return list;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function syncAllDataSources(showToastOnComplete) {
+        state.primaryMode = 'loading';
+        updateSyncUI();
+
+        const targetUrl = state.customJsonUrl || DEFAULT_JSON_URL;
+        let jsonLoaded = false;
+
+        try {
+          const cacheBuster = targetUrl.includes('?') ? `&_t=${Date.now()}` : `?_t=${Date.now()}`;
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 7500) : null;
+
+          const res = await fetch(targetUrl + cacheBuster, {
+            signal: controller ? controller.signal : undefined,
+          });
+          if (timer) clearTimeout(timer);
+
+          if (res && res.ok) {
+            const text = await res.text();
+            const parsedJson = JSON.parse(text);
+            const result = parseJsonPayload(parsedJson, state.customJsonUrl ? '自定义 JSON 源' : '仓库自动同步源');
+            if (result && result.contests.length > 0) {
+              state.jsonContests = result.contests;
+              state.jsonUpdatedAt = result.updatedAt;
+              state.jsonSources = result.sources;
+              state.primaryMode = 'json';
+              state.lastSyncTime = Date.now();
+              jsonLoaded = true;
+              if (showToastOnComplete) {
+                showToast(`赛程同步成功，共加载 ${result.contests.length} 场比赛`, 'success');
+              }
+            }
+          }
+        } catch (e) {
+          // 静默降级，绝不抛出未捕获异常
+          jsonLoaded = false;
+        }
+
+        if (!jsonLoaded) {
+          state.primaryMode = 'fallback';
+          state.jsonContests = [];
+          state.jsonUpdatedAt = null;
+          state.jsonSources = null;
+          state.cfLiveContests = await fetchCodeforcesLive();
+          state.lastSyncTime = Date.now();
+
+          if (showToastOnComplete) {
+            if (state.cfLiveContests.length > 0) {
+              showToast(`已切换内置赛程 + Codeforces 实时接口（${state.cfLiveContests.length} 场）`, 'info');
+            } else {
+              showToast('当前使用内置兜底赛程数据', 'info');
+            }
+          }
+        }
+
+        updateSyncUI();
+        renderAll();
+      }
+
+      function updateSyncUI() {
+        const pill = $('primarySourceStatusPill');
+        const activeUrlEl = $('activeSourceUrlText');
+        const updatedAtEl = $('jsonUpdatedAtPill');
+        const perWrap = $('perSourceStatusWrap');
+        const perGrid = $('perSourceStatusGrid');
+        const lastSyncEl = $('lastSyncTimeText');
+        const footerUpdatedEl = $('footerUpdatedText');
+        const footerRefreshIcon = $('footerRefreshIcon');
+
+        const displayUrl = state.customJsonUrl || DEFAULT_JSON_URL;
+        if (activeUrlEl) activeUrlEl.textContent = displayUrl;
 
         if (state.primaryMode === 'loading') {
-          dot.className = 'w-2 h-2 rounded-full bg-amberAccent animate-pulse';
-          mobileDot.className = 'w-2 h-2 rounded-full bg-amberAccent animate-pulse';
-          text.textContent = '正在同步...';
-          mobileText.textContent = '同步中';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent animate-pulse"></span> 正在读取最新赛程...`;
-          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
-          primaryPill.textContent = '加载中...';
-          perSourceWrap.classList.add('hidden');
+          if (footerRefreshIcon) footerRefreshIcon.classList.add('animate-spin');
+          if (footerUpdatedEl) footerUpdatedEl.textContent = '正在同步赛程...';
+          if (pill) {
+            pill.className = 'px-2 py-0.5 rounded-full font-medium bg-[#FEF3E2] text-[#C2410C]';
+            pill.textContent = '同步中...';
+          }
         } else if (state.primaryMode === 'json') {
-          dot.className = 'w-2 h-2 rounded-full bg-teaGreen';
-          mobileDot.className = 'w-2 h-2 rounded-full bg-teaGreen';
-          text.textContent = `已同步 (${state.jsonContests.length}场)`;
-          mobileText.textContent = `${state.jsonContests.length}场`;
-          const updStr = state.jsonUpdatedAt ? ` · 更新于 ${formatCSTShortDate(Date.parse(state.jsonUpdatedAt))}` : '';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teaGreen"></span> 自动同步正常${updStr}`;
-          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-teaSoft text-teaGreen';
-          primaryPill.textContent = `已连接 (${state.jsonContests.length}场)`;
+          const count = state.jsonContests.length;
+          if (footerRefreshIcon) footerRefreshIcon.classList.remove('animate-spin');
+          if (pill) {
+            pill.className = 'px-2 py-0.5 rounded-full font-medium bg-[#F1F6E9] text-[#3F6212]';
+            pill.textContent = `已连接 (${count}场)`;
+          }
+        } else {
+          const cfCount = state.cfLiveContests.length;
+          if (footerRefreshIcon) footerRefreshIcon.classList.remove('animate-spin');
+          if (pill) {
+            pill.className = 'px-2 py-0.5 rounded-full font-medium bg-[#FEF3E2] text-[#C2410C]';
+            pill.textContent = cfCount > 0 ? '降级：CF实时 + 内置' : '内置兜底模式';
+          }
+        }
 
-          updatedAtPill.textContent = state.jsonUpdatedAt
-            ? `更新于 ${formatCSTDateTime(Date.parse(state.jsonUpdatedAt))}`
-            : '';
+        // 更新页脚轻量更新时间（优先显示 JSON updatedAt，其次本地检测时间）
+        if (footerUpdatedEl && state.primaryMode !== 'loading') {
+          const parsedUpdated = state.jsonUpdatedAt ? Date.parse(state.jsonUpdatedAt) : NaN;
+          const ts = isFinite(parsedUpdated) ? parsedUpdated : (state.lastSyncTime || Date.now());
+          const p = getCSTDateParts(ts);
+          footerUpdatedEl.textContent = `数据更新于 ${pad2(p.month)}/${pad2(p.day)} ${pad2(p.hour)}:${pad2(p.minute)}`;
+        }
 
-          if (state.jsonSources && typeof state.jsonSources === 'object') {
+        if (updatedAtEl) {
+          if (state.jsonUpdatedAt) {
+            const parsed = Date.parse(state.jsonUpdatedAt);
+            updatedAtEl.textContent = isFinite(parsed)
+              ? `JSON 更新于 ${formatCSTDateTime(parsed)}`
+              : `更新于 ${state.jsonUpdatedAt}`;
+          } else {
+            updatedAtEl.textContent = '';
+          }
+        }
+
+        if (perWrap && perGrid) {
+          if (state.jsonSources && Object.keys(state.jsonSources).length > 0) {
             const entries = Object.entries(state.jsonSources).filter(
-              ([name]) => name.trim().toLowerCase() !== 'acgo'
+              ([name]) => !/acgo/i.test(String(name))
             );
             if (entries.length > 0) {
-              perSourceWrap.classList.remove('hidden');
-              perSourceGrid.innerHTML = entries
+              perWrap.classList.remove('hidden');
+              perGrid.innerHTML = entries
                 .map(([name, info]) => {
                   const ok = info && info.ok;
-                  const badgeClass = ok
-                    ? 'bg-teaSoft text-teaGreen border-[#C3E2D9]'
-                    : 'bg-[#FCEEEB] text-[#9E3024] border-[#F2C8C2]';
-                  const label = ok ? `${info.count} 场` : '抓取异常';
+                  const badge = ok
+                    ? `<span class="px-1.5 py-0.5 rounded bg-[#F1F6E9] text-[#3F6212] font-mono">${info.count || 0} 场</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-[#FCEEEB] text-[#9E3024]">抓取异常</span>`;
                   return `
-                    <div class="p-2.5 rounded-xl bg-paper border border-sand flex items-center justify-between gap-2">
-                      <span class="font-medium text-espresso truncate">${escapeHtml(name)}</span>
-                      <span class="px-1.5 py-0.5 rounded-md border text-[11px] font-mono shrink-0 ${badgeClass}">${label}</span>
+                    <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D9] flex items-center justify-between gap-2">
+                      <span class="font-medium text-[#2C2621] truncate">${escapeHtml(name)}</span>
+                      ${badge}
                     </div>
                   `;
                 })
                 .join('');
             } else {
-              perSourceWrap.classList.add('hidden');
+              perWrap.classList.add('hidden');
             }
           } else {
-            perSourceWrap.classList.add('hidden');
+            perWrap.classList.add('hidden');
           }
-        } else {
-          dot.className = 'w-2 h-2 rounded-full bg-amberAccent';
-          mobileDot.className = 'w-2 h-2 rounded-full bg-amberAccent';
-          const count = getAllContests().length;
-          text.textContent = `预览模式 (${count}场)`;
-          mobileText.textContent = `${count}场`;
-          const cfHint = state.cfLiveContests.length > 0 ? `CF 实时 (${state.cfLiveContests.length}场) + ` : '';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span> ${cfHint}内置七大平台赛程`;
-          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
-          primaryPill.textContent = '本地预览 / 兜底模式';
-          updatedAtPill.textContent = '';
-          perSourceWrap.classList.add('hidden');
         }
 
-        if (state.lastSyncTime) {
-          const t = getCSTDateParts(state.lastSyncTime);
-          lastSyncEl.textContent = `上次检测：${pad2(t.hour)}:${pad2(t.minute)}:${pad2(t.second)}`;
+        if (lastSyncEl && state.lastSyncTime) {
+          const p = getCSTDateParts(state.lastSyncTime);
+          lastSyncEl.textContent = `上次检测：${pad2(p.hour)}:${pad2(p.minute)}:${pad2(p.second)}`;
         }
       }
 
       // ============================================================
-      // 11. Hero 下一场比赛倒计时横幅
+      // 9. 顶部独立双卡大考倒计时条（GESP & CSP-J/S）
+      // ============================================================
+      function getNearestExamGroup(platformKey) {
+        const all = getAllContests();
+        const nowMs = Date.now();
+        // 自动提取当前时间之后最近的一场（考完自动顺延下一场）
+        const candidates = all.filter(
+          (c) =>
+            c.platform === platformKey &&
+            (c.endMs >= nowMs || getCSTCalendarDaysDiff(c.startMs, nowMs) >= 0)
+        );
+        if (candidates.length === 0) return null;
+
+        const first = candidates[0];
+        const dateKey = `${first.cstYear}-${pad2(first.cstMonth)}-${pad2(first.cstDay)}`;
+        // 自动合并同日多场次（如 GESP 1-4 级上午场和 5-8 级下午场）
+        const sameDaySessions = candidates.filter(
+          (c) => `${c.cstYear}-${pad2(c.cstMonth)}-${pad2(c.cstDay)}` === dateKey
+        );
+
+        const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        const weekdayStr = weekNames[getCSTDateParts(first.startMs).weekday];
+        const daysLeft = getCSTCalendarDaysDiff(first.startMs, nowMs);
+        const isRunning = sameDaySessions.some((s) => nowMs >= s.startMs && nowMs <= s.endMs);
+
+        let unifiedTitle = first.title;
+        let subDesc = `${dateKey} ${weekdayStr}`;
+
+        if (platformKey === 'gesp' && sameDaySessions.length > 1) {
+          unifiedTitle = first.title.replace(/[（(][^）)]*[）)]\s*$/, '').trim();
+          const sessionLabels = sameDaySessions
+            .map((s) => {
+              const m = s.title.match(/[（(]([^）)]+)[）)]/);
+              return m ? m[1] : s.shortTitle;
+            })
+            .join(' / ');
+          subDesc = `${dateKey} ${weekdayStr} · ${sessionLabels}`;
+        } else {
+          subDesc = `${dateKey} ${weekdayStr} · ${formatCSTTime(first.startMs)} 开考`;
+        }
+
+        return {
+          platform: platformKey,
+          title: unifiedTitle,
+          dateKey,
+          subDesc,
+          daysLeft,
+          isRunning,
+          sessions: sameDaySessions,
+          url: first.url || (platformKey === 'gesp' ? 'https://gesp.ccf.org.cn/' : 'https://cspsjtest.noi.cn/'),
+        };
+      }
+
+      function renderMajorExamBar() {
+        const container = $('majorExamBar');
+        if (!container) return;
+
+        const specs = [
+          { key: 'gesp', badge: 'GESP' },
+          { key: 'csp', badge: 'CSP-J/S' },
+        ];
+
+        container.innerHTML = specs
+          .map((spec) => {
+            const group = getNearestExamGroup(spec.key);
+            if (!group) {
+              return `
+                <div class="bg-white border border-[#E7E2D9] rounded-2xl px-4 py-3.5 shadow-editorial flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="text-xs font-bold text-[#78716A]">${spec.badge}</span>
+                    <div class="text-sm font-semibold text-[#2C2621] mt-0.5">暂无近期排期</div>
+                  </div>
+                  <span class="text-xs text-[#78716A]">待官网公布</span>
+                </div>
+              `;
+            }
+
+            const isUrgent = group.daysLeft <= 30;
+            // <= 30天使用暖琥珀/赤陶红高亮；> 30天使用沉稳茶绿色
+            const cardStyle = isUrgent
+              ? 'bg-[#FFF9F2] border-[#F0C8A0] hover:border-[#C2410C]/70'
+              : 'bg-[#F5F9EE] border-[#D4E4BC] hover:border-[#4D7C0F]/70';
+            const accentHex = isUrgent ? '#C2410C' : '#3F6212';
+            const badgeBgHex = isUrgent ? '#FFEDD5' : '#E5F0D4';
+
+            const statusBadge = group.isRunning
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F1F6E9] text-[#3F6212]"><span class="w-1.5 h-1.5 rounded-full bg-[#4D7C0F] live-dot"></span>进行中</span>`
+              : isUrgent
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FFEDD5] text-[#C2410C]">🔥 冲刺期</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E5F0D4] text-[#3F6212]">备考倒计时</span>`;
+
+            let rightMetric = '';
+            if (group.isRunning) {
+              rightMetric = `<div class="text-base sm:text-lg font-bold text-[#3F6212]">考试中</div>`;
+            } else if (group.daysLeft <= 0) {
+              rightMetric = `<div class="text-base sm:text-lg font-bold" style="color: ${accentHex};">今天开考</div>`;
+            } else {
+              rightMetric = `
+                <div class="flex items-baseline sm:justify-end gap-1">
+                  <span class="font-mono tabular-nums text-xl sm:text-3xl font-bold leading-none" style="color: ${accentHex};">${group.daysLeft}</span>
+                  <span class="text-xs font-semibold text-[#78716A]">天</span>
+                </div>
+              `;
+            }
+
+            return `
+              <button
+                type="button"
+                data-major-exam="${spec.key}"
+                class="major-exam-card w-full text-left rounded-2xl border px-3 sm:px-5 py-3 sm:py-3.5 shadow-editorial hover:shadow-editorialHover transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 group ${cardStyle}"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold tracking-wide" style="background-color: ${badgeBgHex}; color: ${accentHex};">${spec.badge}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-xs sm:text-base font-bold text-[#2C2621] truncate group-hover:text-[#C2410C] transition">
+                    ${escapeHtml(group.title)}
+                  </div>
+                  <div class="text-[11px] sm:text-xs text-[#78716A] font-mono truncate">
+                    ${escapeHtml(group.subDesc)}
+                  </div>
+                </div>
+
+                <div class="shrink-0 flex sm:block items-baseline justify-between sm:text-right sm:pl-2 pt-1 sm:pt-0 border-t sm:border-t-0 border-black/5">
+                  ${rightMetric}
+                  <div class="text-[11px] text-[#78716A] sm:mt-1 inline-flex items-center gap-0.5">
+                    查看场次
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.major-exam-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const group = getNearestExamGroup(btn.dataset.majorExam);
+            if (group) openMajorExamModal(group);
+          });
+        });
+      }
+
+      function openMajorExamModal(group) {
+        const plat = PLATFORMS[group.platform] || PLATFORMS.gesp;
+        const isUrgent = group.daysLeft <= 30;
+
+        const platBadge = $('examModalPlatformBadge');
+        if (platBadge) {
+          platBadge.textContent = plat.name;
+          platBadge.style.backgroundColor = plat.badgeBg;
+          platBadge.style.color = plat.badgeText;
+          platBadge.style.borderColor = plat.badgeBorder;
+        }
+
+        const cdBadge = $('examModalCountdownBadge');
+        if (cdBadge) {
+          if (group.isRunning) {
+            cdBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F1F6E9] text-[#3F6212]';
+            cdBadge.textContent = '考试进行中';
+          } else if (group.daysLeft <= 0) {
+            cdBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFEDD5] text-[#C2410C]';
+            cdBadge.textContent = '今天开考';
+          } else {
+            cdBadge.className = isUrgent
+              ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFEDD5] text-[#C2410C]'
+              : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E5F0D4] text-[#3F6212]';
+            cdBadge.textContent = `距离开考还有 ${group.daysLeft} 天`;
+          }
+        }
+
+        const titleEl = $('examModalTitle');
+        const descEl = $('examModalDateDesc');
+        const linkEl = $('examModalOfficialLink');
+        const adviceEl = $('examModalAdvice');
+        const sessionsEl = $('examModalSessions');
+
+        if (titleEl) titleEl.textContent = group.title;
+        if (descEl) descEl.textContent = group.subDesc;
+        if (linkEl) linkEl.href = group.url;
+        if (adviceEl) {
+          adviceEl.textContent =
+            group.platform === 'gesp'
+              ? 'GESP 认证分为 1–4 级（上午）与 5–8 级（下午），考前一周建议按对应级别考纲限时刷 2 套历年真题，熟悉客观题细节与编程题边界条件。'
+              : 'CSP-J/S 分为第一轮（笔试初赛）与第二轮（上机复赛），建议结合下方日常 OJ 赛程（如 AtCoder ABC、洛谷月赛、CF Div.2/3）保持每周定时实战手感。';
+        }
+
+        if (sessionsEl) {
+          sessionsEl.innerHTML = group.sessions
+            .map(
+              (s) => `
+              <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <div class="text-sm font-bold text-[#2C2621] leading-snug">${escapeHtml(s.title)}</div>
+                  <div class="text-xs text-[#78716A] font-mono">
+                    ${formatCSTDateTime(s.startMs)} ～ ${formatCSTTime(s.endMs)}（${formatDuration(s.durationMinutes)}）
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-exam-ics="${escapeHtml(s.id)}"
+                  class="exam-session-ics-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#E7E2D9] bg-white text-xs font-semibold text-[#2C2621] hover:bg-[#F3EFE8] transition shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5 text-[#4D7C0F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  导出 .ics
+                </button>
+              </div>
+            `
+            )
+            .join('');
+
+          sessionsEl.querySelectorAll('.exam-session-ics-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = group.sessions.find((s) => s.id === btn.dataset.examIcs);
+              if (found) downloadICS(found);
+            });
+          });
+        }
+
+        const modal = $('majorExamModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeMajorExamModal() {
+        const modal = $('majorExamModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      // ============================================================
+      // 10. 下一场日常比赛 Hero 卡片（排除 GESP 和 CSP）
       // ============================================================
       function updateNextContestBanner() {
-        const all = getAllContests();
-        const scoped = all.filter(
+        const allDaily = getAllContests().filter(
+          (c) => c.platform !== 'gesp' && c.platform !== 'csp'
+        );
+        const scoped = allDaily.filter(
           (c) =>
             matchesTier(c, state.selectedTier) &&
             (state.selectedPlatform === 'all' || c.platform === state.selectedPlatform)
         );
-        const pool = scoped.length > 0 ? scoped : all;
+        const pool = scoped.length > 0 ? scoped : allDaily;
         const nowMs = Date.now();
 
         const live = pool.find((c) => nowMs >= c.startMs && nowMs <= c.endMs);
         const upcoming = pool.find((c) => c.startMs > nowMs);
-        const target = live || upcoming || pool[pool.length - 1];
+        const target = live || upcoming || pool[pool.length - 1] || null;
 
         state.heroContest = target;
         if (!target) return;
 
         const plat = PLATFORMS[target.platform] || PLATFORMS.codeforces;
-        const heroBadgeLabel = document.getElementById('heroBadgeLabel');
-        const heroPlatformBadge = document.getElementById('heroPlatformBadge');
-        const heroNightBadge = document.getElementById('heroNightBadge');
-        const heroTitle = document.getElementById('heroContestTitle');
-        const heroTime = document.getElementById('heroContestTime');
-        const heroDuration = document.getElementById('heroContestDuration');
-        const heroLinkBtn = document.getElementById('heroLinkBtn');
-        const heroCaption = document.getElementById('heroCountdownCaption');
+        const badgeLabel = $('heroBadgeLabel');
+        const platBadge = $('heroPlatformBadge');
+        const nightBadge = $('heroNightBadge');
+        const tiersInline = $('heroTiersInline');
+        const titleEl = $('heroContestTitle');
+        const timeEl = $('heroContestTime');
+        const durEl = $('heroContestDuration');
+        const linkBtn = $('heroLinkBtn');
+        const captionEl = $('heroCountdownCaption');
 
-        if (live) {
-          heroBadgeLabel.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teaSoft text-teaGreen';
-          heroBadgeLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-teaGreen live-dot"></span> 正在进行中`;
-          heroCaption.textContent = '距离比赛结束还有';
-        } else {
-          heroBadgeLabel.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amberSoft text-amberAccent';
-          heroBadgeLabel.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span> 下一场比赛倒计时`;
-          heroCaption.textContent = '距离开赛还有';
+        if (badgeLabel && captionEl) {
+          if (live) {
+            badgeLabel.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F1F6E9] text-[#3F6212]';
+            badgeLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#4D7C0F] live-dot"></span> 正在进行中`;
+            captionEl.textContent = '距离比赛结束还有';
+          } else {
+            badgeLabel.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEF3E2] text-[#C2410C]';
+            badgeLabel.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#C2410C]"></span> 下一场日常比赛倒计时`;
+            captionEl.textContent = '距离开赛还有';
+          }
         }
 
-        heroPlatformBadge.textContent = plat.name;
-        heroPlatformBadge.style.backgroundColor = plat.badgeBg;
-        heroPlatformBadge.style.color = plat.badgeText;
-        heroPlatformBadge.style.borderColor = plat.badgeBorder;
+        if (platBadge) {
+          platBadge.textContent = plat.name;
+          platBadge.style.backgroundColor = plat.badgeBg;
+          platBadge.style.color = plat.badgeText;
+          platBadge.style.borderColor = plat.badgeBorder;
+        }
 
-        heroNightBadge.classList.toggle('hidden', !target.isLateNight);
+        if (nightBadge) {
+          nightBadge.classList.toggle('hidden', !target.isLateNight);
+        }
 
-        heroTitle.textContent = target.title;
-        heroTime.textContent = formatCSTDateTime(target.startMs);
-        heroDuration.textContent = formatDuration(target.durationMinutes);
-        heroLinkBtn.href = target.url || '#';
+        if (tiersInline) {
+          tiersInline.innerHTML = target.tiers
+            .slice(0, 3)
+            .map((tk) => {
+              const t = TIERS[tk];
+              return t
+                ? `<span style="background-color: ${t.badgeBg}; color: ${t.badgeText}; border-color: ${t.badgeBorder};" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold">${t.label}</span>`
+                : '';
+            })
+            .join('');
+        }
+
+        if (titleEl) titleEl.textContent = target.title;
+        if (timeEl) timeEl.textContent = formatCSTDateTime(target.startMs);
+        if (durEl) durEl.textContent = formatDuration(target.durationMinutes);
+        if (linkBtn) linkBtn.href = target.url || '#';
 
         tickHeroCountdown();
       }
 
       function tickHeroCountdown() {
         const target = state.heroContest;
-        const el = document.getElementById('heroCountdown');
+        const el = $('heroCountdown');
         if (!target || !el) return;
 
         const nowMs = Date.now();
@@ -1704,16 +2156,20 @@
       }
 
       // ============================================================
-      // 12. 梯度筛选栏、平台筛选栏、月历视图与列表视图渲染
+      // 11. 梯度筛选栏、平台筛选栏、月历视图与列表视图渲染
       // ============================================================
       function renderTierFilterBar() {
-        const container = document.getElementById('tierFilterBar');
-        const hintEl = document.getElementById('tierActiveHint');
+        const container = $('tierFilterBar');
+        const hintEl = $('tierActiveHint');
+        if (!container) return;
+
         const monthAll = getAllContests().filter(
           (c) => c.cstYear === state.year && c.cstMonth === state.month
         );
 
-        hintEl.textContent = TIERS[state.selectedTier]?.hint || '';
+        if (hintEl && TIERS[state.selectedTier]) {
+          hintEl.textContent = TIERS[state.selectedTier].hint;
+        }
 
         container.innerHTML = TIER_ORDER.map((key) => {
           const t = TIERS[key];
@@ -1721,8 +2177,8 @@
           const count = monthAll.filter((c) => matchesTier(c, key)).length;
           const styleAttr = active
             ? `background-color: ${t.bg}; color: ${t.text}; border-color: ${t.bg};`
-            : `background-color: #FAF8F5; color: #2C241E; border-color: #EAE4DC;`;
-          const countClass = active ? 'bg-white/20 text-white' : 'bg-paper text-taupe border border-sand/80';
+            : `background-color: #FAF8F5; color: #2C2621; border-color: #E7E2D9;`;
+          const countClass = active ? 'bg-white/20 text-white' : 'bg-white text-[#78716A] border border-[#E7E2D9]';
 
           return `
             <button
@@ -1739,14 +2195,16 @@
 
         container.querySelectorAll('.tier-pill').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.selectedTier = btn.dataset.tier;
+            state.selectedTier = btn.dataset.tier || 'all';
             renderAll();
           });
         });
       }
 
       function renderPlatformFilterBar() {
-        const container = document.getElementById('platformFilterBar');
+        const container = $('platformFilterBar');
+        if (!container) return;
+
         const monthByTier = getAllContests().filter(
           (c) => c.cstYear === state.year && c.cstMonth === state.month && matchesTier(c, state.selectedTier)
         );
@@ -1763,8 +2221,8 @@
           const active = state.selectedPlatform === key;
           const styleAttr = active
             ? `background-color: ${p.pillBg}; color: ${p.pillText}; border-color: ${p.pillBg};`
-            : `background-color: #FFFFFF; color: #2C241E; border-color: #EAE4DC;`;
-          const countBg = active ? 'bg-white/20 text-white' : 'bg-cream text-taupe';
+            : `background-color: #FFFFFF; color: #2C2621; border-color: #E7E2D9;`;
+          const countBg = active ? 'bg-white/20 text-white' : 'bg-[#FAF8F5] text-[#78716A]';
 
           return `
             <button
@@ -1775,26 +2233,29 @@
             >
               ${key !== 'all' ? `<span class="w-2 h-2 rounded-full" style="background-color: ${active ? '#FFFFFF' : p.dot};"></span>` : ''}
               <span>${p.name}</span>
-              <span class="px-1.5 py-0.2 rounded-full text-[11px] font-mono ${countBg}">${counts[key]}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[11px] font-mono leading-none ${countBg}">${counts[key]}</span>
             </button>
           `;
         }).join('');
 
         container.querySelectorAll('.platform-pill').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.selectedPlatform = btn.dataset.platform;
+            state.selectedPlatform = btn.dataset.platform || 'all';
             renderAll();
           });
         });
       }
 
       function renderCalendarView(contests) {
-        const grid = document.getElementById('calendarGrid');
-        const firstDayOfMonth = new Date(`${state.year}-${pad2(state.month)}-01T12:00:00+08:00`);
-        const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
-        const daysInMonth = new Date(state.year, state.month, 0).getDate();
+        const grid = $('calendarGrid');
+        if (!grid) return;
+
+        // 计算当月1日是周几（周一=0 ... 周日=6）
+        const firstDayUtc = Date.UTC(state.year, state.month - 1, 1);
+        const startOffset = (new Date(firstDayUtc).getUTCDay() + 6) % 7;
+        const daysInMonth = getDaysInMonth(state.year, state.month);
         const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
-        const todayParts = getCSTDateParts(new Date());
+        const todayParts = getCSTDateParts(Date.now());
 
         const byDay = {};
         for (const c of contests) {
@@ -1808,7 +2269,7 @@
           const isValidDay = dayNum >= 1 && dayNum <= daysInMonth;
 
           if (!isValidDay) {
-            html += `<div class="min-h-[96px] sm:min-h-[126px] bg-cream/55 p-1.5 sm:p-2"></div>`;
+            html += `<div class="min-h-[96px] sm:min-h-[126px] bg-[#FAF8F5]/60 p-1.5 sm:p-2"></div>`;
             continue;
           }
 
@@ -1828,12 +2289,14 @@
               const status = getContestStatus(c);
               const opacityClass = status === 'ended' ? 'opacity-65 hover:opacity-100' : '';
               const nightPrefix = c.isLateNight ? '🌙 ' : '';
+              const isMajor = c.platform === 'gesp' || c.platform === 'csp';
+              const majorRing = isMajor ? 'font-bold ring-1 ring-inset ring-black/10' : 'font-medium';
               return `
                 <button
                   type="button"
-                  data-contest-id="${c.id}"
+                  data-contest-id="${escapeHtml(c.id)}"
                   style="background-color: ${p.badgeBg}; color: ${p.badgeText}; border-color: ${p.badgeBorder};"
-                  class="contest-pill-btn w-full text-left px-1.5 py-1 rounded-lg border text-[11px] leading-tight font-medium truncate transition hover:brightness-95 ${opacityClass}"
+                  class="contest-pill-btn w-full text-left px-1.5 py-1 rounded-lg border text-[11px] leading-tight truncate transition hover:brightness-95 ${majorRing} ${opacityClass}"
                   title="${escapeHtml(c.title)} (${formatCSTTime(c.startMs)})${c.isLateNight ? ' · 深夜场' : ''}"
                 >
                   <span class="font-mono text-[10px] opacity-80 hidden sm:inline">${formatCSTTime(c.startMs)}</span>
@@ -1848,29 +2311,29 @@
               ? `<button
                   type="button"
                   data-day-more="${dayNum}"
-                  class="day-more-btn w-full text-left px-1.5 py-0.5 rounded text-[11px] font-semibold text-amberAccent hover:bg-amberSoft transition"
+                  class="day-more-btn w-full text-left px-1.5 py-0.5 rounded text-[11px] font-semibold text-[#C2410C] hover:bg-[#FEF3E2] transition"
                 >
                   +${overflowCount} 场更多
                 </button>`
               : '';
 
           html += `
-            <div class="min-h-[96px] sm:min-h-[126px] p-1.5 sm:p-2 flex flex-col gap-1 transition ${isToday ? 'bg-amberSoft/40' : 'bg-paper hover:bg-cream/40'}">
+            <div class="min-h-[96px] sm:min-h-[126px] p-1.5 sm:p-2 flex flex-col gap-1 transition ${isToday ? 'bg-[#FEF3E2]/45' : 'bg-white hover:bg-[#FAF8F5]/50'}">
               <div class="flex items-center justify-between mb-0.5">
                 <button
                   type="button"
                   data-day-more="${dayNum}"
                   class="day-more-btn inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold transition ${
-                    isToday ? 'bg-amberAccent text-white shadow-sm' : 'text-espresso hover:bg-sandHover'
+                    isToday ? 'bg-[#C2410C] text-white shadow-sm' : 'text-[#2C2621] hover:bg-[#F3EFE8]'
                   }"
                 >
                   ${dayNum}
                 </button>
                 ${
                   isToday
-                    ? `<span class="text-[10px] font-semibold text-amberAccent hidden sm:inline">今天</span>`
+                    ? `<span class="text-[10px] font-semibold text-[#C2410C] hidden sm:inline">今天</span>`
                     : dayContests.length > 0
-                      ? `<span class="text-[10px] text-taupe/80 font-mono hidden sm:inline">${dayContests.length}场</span>`
+                      ? `<span class="text-[10px] text-[#78716A] font-mono hidden sm:inline">${dayContests.length}场</span>`
                       : ''
                 }
               </div>
@@ -1887,8 +2350,8 @@
         grid.querySelectorAll('.contest-pill-btn').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const c = contests.find((item) => item.id === btn.dataset.contestId);
-            if (c) openContestModal(c);
+            const found = contests.find((item) => item.id === btn.dataset.contestId);
+            if (found) openContestModal(found);
           });
         });
 
@@ -1902,12 +2365,14 @@
       }
 
       function renderListView(contests) {
-        const container = document.getElementById('listViewContainer');
+        const container = $('listViewContainer');
+        if (!container) return;
+
         if (contests.length === 0) {
           container.innerHTML = `
-            <div class="bg-paper border border-sand rounded-2xl p-12 text-center space-y-2 shadow-editorial">
-              <div class="text-base font-semibold text-espresso">本月暂无符合当前筛选条件的比赛</div>
-              <p class="text-xs text-taupe">可以尝试切换备考档位、选择「全部平台」或翻阅下个月</p>
+            <div class="bg-white border border-[#E7E2D9] rounded-2xl p-12 text-center space-y-2 shadow-editorial">
+              <div class="text-base font-semibold text-[#2C2621]">本月暂无符合当前筛选条件的比赛</div>
+              <p class="text-xs text-[#78716A]">尝试切换备考档位、选择「全部」平台或翻阅下个月</p>
             </div>
           `;
           return;
@@ -1918,19 +2383,19 @@
           {
             key: 'live',
             title: '正在进行中',
-            badgeClass: 'bg-teaSoft text-teaGreen',
+            badgeClass: 'bg-[#F1F6E9] text-[#3F6212]',
             items: contests.filter((c) => getContestStatus(c, nowMs) === 'live'),
           },
           {
             key: 'upcoming',
             title: '即将开始',
-            badgeClass: 'bg-amberSoft text-amberAccent',
+            badgeClass: 'bg-[#FEF3E2] text-[#C2410C]',
             items: contests.filter((c) => getContestStatus(c, nowMs) === 'upcoming'),
           },
           {
             key: 'ended',
             title: '本月已结束',
-            badgeClass: 'bg-sandHover text-taupe',
+            badgeClass: 'bg-[#F3EFE8] text-[#78716A]',
             items: contests.filter((c) => getContestStatus(c, nowMs) === 'ended').reverse(),
           },
         ].filter((g) => g.items.length > 0);
@@ -1941,15 +2406,17 @@
               .map((c) => {
                 const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
                 const status = getContestStatus(c, nowMs);
+                const isMajor = c.platform === 'gesp' || c.platform === 'csp';
+
                 const statusPill =
                   status === 'live'
-                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teaSoft text-teaGreen"><span class="w-1.5 h-1.5 rounded-full bg-teaGreen live-dot"></span>进行中</span>`
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-[#F1F6E9] text-[#3F6212]"><span class="w-1.5 h-1.5 rounded-full bg-[#4D7C0F] live-dot"></span>进行中</span>`
                     : status === 'upcoming'
-                      ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amberSoft text-amberAccent">未开始</span>`
-                      : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sandHover text-taupe">已结束</span>`;
+                      ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3E2] text-[#C2410C]">未开始</span>`
+                      : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#F3EFE8] text-[#78716A]">已结束</span>`;
 
                 const nightPill = c.isLateNight
-                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2EFFA] text-[#5B4B8A] border border-[#D7CEED]">🌙 深夜场</span>`
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3F0FA] text-[#5B4B8A] border border-[#DDD5F0]">🌙 深夜场</span>`
                   : '';
 
                 const tierPills = c.tiers
@@ -1960,8 +2427,10 @@
                   })
                   .join('');
 
+                const cardBorder = isMajor ? 'border-[#D97706]/50 bg-[#FFFDF9]' : 'border-[#E7E2D9] bg-white';
+
                 return `
-                  <div class="bg-paper border border-sand rounded-2xl p-4 sm:p-5 shadow-editorial hover:shadow-editorialHover transition flex flex-col md:flex-row md:items-center justify-between gap-4 ${status === 'ended' ? 'opacity-80' : ''}">
+                  <div class="${cardBorder} border rounded-2xl p-4 sm:p-5 shadow-editorial hover:shadow-editorialHover transition flex flex-col md:flex-row md:items-center justify-between gap-4 ${status === 'ended' ? 'opacity-80' : ''}">
                     <div class="space-y-2 flex-1 min-w-0">
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span style="background-color: ${p.badgeBg}; color: ${p.badgeText}; border-color: ${p.badgeBorder};" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border">
@@ -1973,32 +2442,32 @@
                         ${tierPills}
                       </div>
 
-                      <h3 data-open-detail="${c.id}" class="list-detail-trigger text-base sm:text-lg font-bold text-espresso hover:text-amberAccent cursor-pointer transition leading-snug">
+                      <h3 data-open-detail="${escapeHtml(c.id)}" class="list-detail-trigger text-base sm:text-lg font-bold text-[#2C2621] hover:text-[#C2410C] cursor-pointer transition leading-snug">
                         ${escapeHtml(c.title)}
                       </h3>
 
-                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-taupe">
-                        <span class="font-mono text-espresso/90">${formatCSTDateTime(c.startMs)}</span>
+                      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#78716A]">
+                        <span class="font-mono text-[#2C2621]/90">${formatCSTDateTime(c.startMs)}</span>
                         <span>时长：${formatDuration(c.durationMinutes)}</span>
                       </div>
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-sand/60">
+                    <div class="flex items-center gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-[#E7E2D9]/60">
                       <button
                         type="button"
-                        data-ics-id="${c.id}"
-                        class="list-ics-btn flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-sand bg-cream text-xs font-semibold text-espresso hover:bg-sandHover transition"
+                        data-ics-id="${escapeHtml(c.id)}"
+                        class="list-ics-btn flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#E7E2D9] bg-[#FAF8F5] text-xs font-semibold text-[#2C2621] hover:bg-[#F3EFE8] transition"
                       >
-                        <svg class="w-3.5 h-3.5 text-teaGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 text-[#4D7C0F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                         导出 .ics
                       </button>
                       <a
-                        href="${c.url || '#'}"
+                        href="${escapeHtml(c.url || '#')}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-[#3E332B] transition"
+                        class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2C2621] text-[#FAF8F5] text-xs font-semibold hover:bg-[#413831] transition"
                       >
                         前往比赛
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -2015,7 +2484,7 @@
               <div class="space-y-3">
                 <div class="flex items-center gap-2.5 px-1">
                   <span class="px-2.5 py-1 rounded-full text-xs font-bold ${g.badgeClass}">${g.title}</span>
-                  <span class="text-xs text-taupe font-mono">${g.items.length} 场</span>
+                  <span class="text-xs text-[#78716A] font-mono">${g.items.length} 场</span>
                 </div>
                 <div class="space-y-3">${cardsHtml}</div>
               </div>
@@ -2025,47 +2494,53 @@
 
         container.querySelectorAll('.list-detail-trigger').forEach((el) => {
           el.addEventListener('click', () => {
-            const c = contests.find((item) => item.id === el.dataset.openDetail);
-            if (c) openContestModal(c);
+            const found = contests.find((item) => item.id === el.dataset.openDetail);
+            if (found) openContestModal(found);
           });
         });
 
         container.querySelectorAll('.list-ics-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const c = contests.find((item) => item.id === btn.dataset.icsId);
-            if (c) downloadICS(c);
+            const found = contests.find((item) => item.id === btn.dataset.icsId);
+            if (found) downloadICS(found);
           });
         });
       }
 
       function renderAll() {
-        document.getElementById('currentMonthLabel').textContent = `${state.year}年${state.month}月`;
+        const monthLabel = $('currentMonthLabel');
+        if (monthLabel) monthLabel.textContent = `${state.year}年${state.month}月`;
 
-        const calBtn = document.getElementById('calendarViewBtn');
-        const listBtn = document.getElementById('listViewBtn');
-        const calContainer = document.getElementById('calendarViewContainer');
-        const listContainer = document.getElementById('listViewContainer');
+        const calBtn = $('calendarViewBtn');
+        const listBtn = $('listViewBtn');
+        const calContainer = $('calendarViewContainer');
+        const listContainer = $('listViewContainer');
 
-        if (state.viewMode === 'calendar') {
-          calBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper text-espresso shadow-sm transition';
-          listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-taupe hover:text-espresso transition';
-          calContainer.classList.remove('hidden');
-          listContainer.classList.add('hidden');
-        } else {
-          listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper text-espresso shadow-sm transition';
-          calBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-taupe hover:text-espresso transition';
-          calContainer.classList.add('hidden');
-          listContainer.classList.remove('hidden');
+        if (calBtn && listBtn && calContainer && listContainer) {
+          if (state.viewMode === 'calendar') {
+            calBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#2C2621] shadow-sm transition';
+            listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#78716A] hover:text-[#2C2621] transition';
+            calContainer.classList.remove('hidden');
+            listContainer.classList.add('hidden');
+          } else {
+            listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#2C2621] shadow-sm transition';
+            calBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#78716A] hover:text-[#2C2621] transition';
+            calContainer.classList.add('hidden');
+            listContainer.classList.remove('hidden');
+          }
         }
 
+        renderMajorExamBar();
         renderTierFilterBar();
         renderPlatformFilterBar();
 
         const filtered = getFilteredMonthContests();
-        const tierLabel = state.selectedTier === 'all' ? '全梯度' : TIERS[state.selectedTier].label;
-        const platLabel = state.selectedPlatform === 'all' ? '全部平台' : PLATFORMS[state.selectedPlatform].name;
-        document.getElementById('monthSummaryText').textContent =
-          `${state.year}年${state.month}月 · ${tierLabel} · ${platLabel} · 共 ${filtered.length} 场`;
+        const summaryEl = $('monthSummaryText');
+        if (summaryEl) {
+          const tierLabel = state.selectedTier === 'all' ? '全梯度' : (TIERS[state.selectedTier] ? TIERS[state.selectedTier].label : '');
+          const platLabel = state.selectedPlatform === 'all' ? '全部平台' : (PLATFORMS[state.selectedPlatform] ? PLATFORMS[state.selectedPlatform].name : '');
+          summaryEl.textContent = `${state.year}年${state.month}月 · ${tierLabel} · ${platLabel} · 共 ${filtered.length} 场`;
+        }
 
         if (state.viewMode === 'calendar') {
           renderCalendarView(filtered);
@@ -2077,197 +2552,160 @@
       }
 
       // ============================================================
-      // 13. 弹窗、.ics 导出、一键复制群聊赛程与 Toast 轻提示
+      // 12. 弹窗、.ics 导出、一键复制与 Toast 提示
       // ============================================================
       function openContestModal(contest) {
         state.activeModalContest = contest;
         const p = PLATFORMS[contest.platform] || PLATFORMS.codeforces;
         const status = getContestStatus(contest);
 
-        const platBadge = document.getElementById('modalPlatformBadge');
-        platBadge.textContent = p.name;
-        platBadge.style.backgroundColor = p.badgeBg;
-        platBadge.style.color = p.badgeText;
-        platBadge.style.borderColor = p.badgeBorder;
-
-        const statusBadge = document.getElementById('modalStatusBadge');
-        if (status === 'live') {
-          statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teaSoft text-teaGreen';
-          statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teaGreen live-dot"></span> 正在进行中`;
-        } else if (status === 'upcoming') {
-          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amberSoft text-amberAccent';
-          statusBadge.textContent = '即将开始';
-        } else {
-          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sandHover text-taupe';
-          statusBadge.textContent = '已结束';
+        const platBadge = $('modalPlatformBadge');
+        if (platBadge) {
+          platBadge.textContent = p.name;
+          platBadge.style.backgroundColor = p.badgeBg;
+          platBadge.style.color = p.badgeText;
+          platBadge.style.borderColor = p.badgeBorder;
         }
 
-        document.getElementById('modalTitle').textContent = contest.title;
+        const statusBadge = $('modalStatusBadge');
+        if (statusBadge) {
+          if (status === 'live') {
+            statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F1F6E9] text-[#3F6212]';
+            statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#4D7C0F] live-dot"></span> 正在进行中`;
+          } else if (status === 'upcoming') {
+            statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3E2] text-[#C2410C]';
+            statusBadge.textContent = '即将开始';
+          } else {
+            statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F3EFE8] text-[#78716A]';
+            statusBadge.textContent = '已结束';
+          }
+        }
 
-        // 渲染匹配到的备考梯度标签
-        const tiersWrap = document.getElementById('modalTiers');
-        if (contest.tiers.length > 0) {
+        if ($('modalTitle')) $('modalTitle').textContent = contest.title;
+
+        const tiersWrap = $('modalTiers');
+        if (tiersWrap) {
           tiersWrap.innerHTML = contest.tiers
             .map((tk) => {
               const t = TIERS[tk];
-              return `<span style="background-color: ${t.badgeBg}; color: ${t.badgeText}; border-color: ${t.badgeBorder};" class="px-2.5 py-0.5 rounded-lg border text-xs font-semibold">推荐：${t.label}</span>`;
+              return t
+                ? `<span style="background-color: ${t.badgeBg}; color: ${t.badgeText}; border-color: ${t.badgeBorder};" class="px-2.5 py-0.5 rounded-lg border text-xs font-semibold">推荐：${t.label}</span>`
+                : '';
             })
             .join('');
-        } else {
-          tiersWrap.innerHTML = '';
         }
 
-        // 深夜场 VP 提示
-        document.getElementById('modalNightNotice').classList.toggle('hidden', !contest.isLateNight);
+        if ($('modalNightNotice')) $('modalNightNotice').classList.toggle('hidden', !contest.isLateNight);
+        if ($('modalAdviceText')) $('modalAdviceText').textContent = contest.advice;
+        if ($('modalStartTime')) $('modalStartTime').textContent = formatCSTDateTime(contest.startMs);
+        if ($('modalEndTime')) $('modalEndTime').textContent = formatCSTDateTime(contest.endMs);
+        if ($('modalDuration')) $('modalDuration').textContent = formatDuration(contest.durationMinutes);
+        if ($('modalSource')) $('modalSource').textContent = contest.source;
+        if ($('modalLinkBtn')) $('modalLinkBtn').href = contest.url || '#';
 
-        // 实战建议
-        document.getElementById('modalAdviceText').textContent = contest.advice;
-
-        document.getElementById('modalStartTime').textContent = formatCSTDateTime(contest.startMs);
-        document.getElementById('modalEndTime').textContent = formatCSTDateTime(contest.endMs);
-        document.getElementById('modalDuration').textContent = formatDuration(contest.durationMinutes);
-        document.getElementById('modalSource').textContent = contest.source;
-        document.getElementById('modalLinkBtn').href = contest.url || '#';
-
-        const modal = document.getElementById('contestModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        const modal = $('contestModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       }
 
       function closeContestModal() {
-        const modal = document.getElementById('contestModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const modal = $('contestModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
       }
 
       function openDayModal(dayNum, contests) {
-        document.getElementById('dayModalTitle').textContent = `${state.year}年${state.month}月${dayNum}日 赛程（${contests.length} 场）`;
-        const listEl = document.getElementById('dayModalList');
-
-        listEl.innerHTML = contests
-          .map((c) => {
-            const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
-            return `
-              <button
-                type="button"
-                data-day-contest="${c.id}"
-                class="day-contest-item w-full text-left p-3.5 rounded-xl bg-cream border border-sand hover:border-amberAccent/60 transition flex items-start justify-between gap-3"
-              >
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span style="background-color: ${p.badgeBg}; color: ${p.badgeText}; border-color: ${p.badgeBorder};" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border">${p.name}</span>
-                    ${c.isLateNight ? `<span class="text-[11px] text-[#5B4B8A] font-medium">🌙 深夜场</span>` : ''}
-                    <span class="font-mono text-xs text-taupe">${formatCSTTime(c.startMs)} · ${formatDuration(c.durationMinutes)}</span>
+        if ($('dayModalTitle')) {
+          $('dayModalTitle').textContent = `${state.year}年${state.month}月${dayNum}日 赛程（${contests.length} 场）`;
+        }
+        const listEl = $('dayModalList');
+        if (listEl) {
+          listEl.innerHTML = contests
+            .map((c) => {
+              const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
+              return `
+                <button
+                  type="button"
+                  data-day-contest="${escapeHtml(c.id)}"
+                  class="day-contest-item w-full text-left p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D9] hover:border-[#D97706]/60 transition flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span style="background-color: ${p.badgeBg}; color: ${p.badgeText}; border-color: ${p.badgeBorder};" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border">${p.name}</span>
+                      ${c.isLateNight ? `<span class="text-[11px] text-[#5B4B8A] font-medium">🌙 深夜场</span>` : ''}
+                      <span class="font-mono text-xs text-[#78716A]">${formatCSTTime(c.startMs)} · ${formatDuration(c.durationMinutes)}</span>
+                    </div>
+                    <div class="text-sm font-semibold text-[#2C2621] leading-snug">${escapeHtml(c.title)}</div>
                   </div>
-                  <div class="text-sm font-semibold text-espresso leading-snug">${escapeHtml(c.title)}</div>
-                </div>
-                <svg class="w-4 h-4 text-taupe shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            `;
-          })
-          .join('');
+                  <svg class="w-4 h-4 text-[#78716A] shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              `;
+            })
+            .join('');
 
-        listEl.querySelectorAll('.day-contest-item').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const c = contests.find((item) => item.id === btn.dataset.dayContest);
-            closeDayModal();
-            if (c) openContestModal(c);
+          listEl.querySelectorAll('.day-contest-item').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = contests.find((item) => item.id === btn.dataset.dayContest);
+              closeDayModal();
+              if (found) openContestModal(found);
+            });
           });
-        });
+        }
 
-        const modal = document.getElementById('dayModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        const modal = $('dayModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       }
 
       function closeDayModal() {
-        const modal = document.getElementById('dayModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const modal = $('dayModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
       }
 
       function openSyncModal() {
-        document.getElementById('customJsonUrlInput').value = state.customJsonUrl;
-        const modal = document.getElementById('syncModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        if ($('customJsonUrlInput')) $('customJsonUrlInput').value = state.customJsonUrl;
+        const modal = $('syncModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       }
 
       function closeSyncModal() {
-        const modal = document.getElementById('syncModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const modal = $('syncModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
       }
 
-      /**
-       * 生成并下载 RFC 5545 标准 .ics 日历提醒文件
-       */
-      function downloadICS(contest) {
-        const toICSDateUTC = (ms) => {
-          const d = new Date(ms);
-          return (
-            d.getUTCFullYear() +
-            pad2(d.getUTCMonth() + 1) +
-            pad2(d.getUTCDate()) +
-            'T' +
-            pad2(d.getUTCHours()) +
-            pad2(d.getUTCMinutes()) +
-            pad2(d.getUTCSeconds()) +
-            'Z'
-          );
-        };
-
-        const escapeICS = (str) =>
-          String(str || '')
-            .replace(/\\/g, '\\\\')
-            .replace(/\n/g, '\\n')
-            .replace(/,/g, '\\,')
-            .replace(/;/g, '\\;');
-
-        const p = PLATFORMS[contest.platform] || PLATFORMS.codeforces;
-        const desc = `平台：${p.name}\n时长：${formatDuration(contest.durationMinutes)}\n建议：${contest.advice}\n链接：${contest.url}`;
-        const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//AlgoCal//Algorithm Contest Calendar//CN',
-          'CALSCALE:GREGORIAN',
-          'METHOD:PUBLISH',
-          'BEGIN:VEVENT',
-          `UID:${contest.id}@algocal.local`,
-          `DTSTAMP:${toICSDateUTC(Date.now())}`,
-          `DTSTART:${toICSDateUTC(contest.startMs)}`,
-          `DTEND:${toICSDateUTC(contest.endMs)}`,
-          `SUMMARY:${escapeICS(`[${p.name}] ${contest.title}`)}`,
-          `DESCRIPTION:${escapeICS(desc)}`,
-          `URL:${contest.url}`,
-          'BEGIN:VALARM',
-          'TRIGGER:-PT15M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeICS(`${contest.title} 将在 15 分钟后开始！`)}`,
-          'END:VALARM',
-          'END:VEVENT',
-          'END:VCALENDAR',
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const safeName = contest.shortTitle.replace(/[\\/:*?"<>|]/g, '_');
-        a.download = `AlgoCal_${safeName}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast(`已导出日历提醒：${contest.shortTitle}.ics`, 'success');
+      function openGuideModal() {
+        const modal = $('guideModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       }
 
-      /**
-       * 一键复制本月赛程（跟随当前备考梯度与平台筛选，适配微信/QQ群）
-       */
+      function closeGuideModal() {
+        const modal = $('guideModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
       function copyMonthlySchedule() {
         const contests = getFilteredMonthContests();
         if (contests.length === 0) {
@@ -2292,21 +2730,21 @@
         lines.push('--------------------------------');
         lines.push('💡 时间均为北京时间 (UTC+8)，赛后记得及时补题！');
 
-        const textarea = document.createElement('textarea');
-        textarea.value = lines.join('\n');
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-
+        const text = lines.join('\n');
         let copied = false;
         try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
           copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
         } catch (e) {
           copied = false;
         }
-        document.body.removeChild(textarea);
 
         if (copied) {
           showToast(`已复制 ${state.year}年${state.month}月（${tierLabel}）共 ${contests.length} 场赛程`, 'success');
@@ -2315,30 +2753,34 @@
         }
       }
 
-      function showToast(message, type = 'info') {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
+      function showToast(message, type) {
+        const container = $('toastContainer');
+        if (!container) return;
 
+        const toast = document.createElement('div');
         const colors = {
-          success: 'bg-espresso text-cream border-teaGreen/50',
+          success: 'bg-[#2C2621] text-[#FAF8F5] border-[#4D7C0F]/60',
           error: 'bg-[#7A1E2A] text-white border-red-400/50',
-          info: 'bg-espresso text-cream border-amberAccent/50',
+          info: 'bg-[#2C2621] text-[#FAF8F5] border-[#D97706]/60',
         };
         const dotColor = {
-          success: 'bg-emerald-400',
+          success: 'bg-lime-400',
           error: 'bg-red-300',
           info: 'bg-amber-400',
         };
 
-        toast.className = `pointer-events-auto modal-animate flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium max-w-sm ${colors[type] || colors.info}`;
-        toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotColor[type] || dotColor.info}"></span><span>${escapeHtml(message)}</span>`;
+        const t = type || 'info';
+        toast.className = `pointer-events-auto modal-animate flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium max-w-sm ${colors[t] || colors.info}`;
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotColor[t] || dotColor.info}"></span><span>${escapeHtml(message)}</span>`;
 
         container.appendChild(toast);
         setTimeout(() => {
           toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
           toast.style.opacity = '0';
           toast.style.transform = 'translateY(6px)';
-          setTimeout(() => toast.remove(), 260);
+          setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 260);
         }, 3200);
       }
 
@@ -2352,10 +2794,15 @@
       }
 
       // ============================================================
-      // 14. 事件绑定与启动初始化
+      // 13. 事件绑定与安全初始化
       // ============================================================
       function bindEvents() {
-        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        const on = (id, evt, fn) => {
+          const el = $(id);
+          if (el) el.addEventListener(evt, fn);
+        };
+
+        on('prevMonthBtn', 'click', () => {
           state.month--;
           if (state.month < 1) {
             state.month = 12;
@@ -2364,7 +2811,7 @@
           renderAll();
         });
 
-        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        on('nextMonthBtn', 'click', () => {
           state.month++;
           if (state.month > 12) {
             state.month = 1;
@@ -2373,108 +2820,141 @@
           renderAll();
         });
 
-        document.getElementById('todayBtn').addEventListener('click', () => {
-          const today = getCSTDateParts(new Date());
+        on('todayBtn', 'click', () => {
+          const today = getCSTDateParts(Date.now());
           state.year = today.year;
           state.month = today.month;
           renderAll();
           showToast(`已回到本月（${state.year}年${state.month}月）`, 'info');
         });
 
-        document.getElementById('calendarViewBtn').addEventListener('click', () => {
+        on('calendarViewBtn', 'click', () => {
           state.viewMode = 'calendar';
           renderAll();
         });
 
-        document.getElementById('listViewBtn').addEventListener('click', () => {
+        on('listViewBtn', 'click', () => {
           state.viewMode = 'list';
           renderAll();
         });
 
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-        searchInput.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-          renderAll();
-        });
+        const searchInput = $('searchInput');
+        const clearSearchBtn = $('clearSearchBtn');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value || '';
+            if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            renderAll();
+          });
+        }
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderAll();
+          });
+        }
 
-        clearSearchBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          searchInput.value = '';
-          clearSearchBtn.classList.add('hidden');
-          renderAll();
-        });
+        on('copyScheduleBtn', 'click', copyMonthlySchedule);
 
-        document.getElementById('copyScheduleBtn').addEventListener('click', copyMonthlySchedule);
-
-        document.getElementById('heroIcsBtn').addEventListener('click', () => {
+        on('heroIcsBtn', 'click', () => {
           if (state.heroContest) downloadICS(state.heroContest);
         });
-
-        document.getElementById('heroContestTitle').addEventListener('click', () => {
+        on('heroContestTitle', 'click', () => {
           if (state.heroContest) openContestModal(state.heroContest);
         });
 
-        document.getElementById('closeContestModal').addEventListener('click', closeContestModal);
-        document.getElementById('contestModal').addEventListener('click', (e) => {
-          if (e.target.id === 'contestModal') closeContestModal();
+        on('closeContestModal', 'click', closeContestModal);
+        on('contestModal', 'click', (e) => {
+          if (e.target && e.target.id === 'contestModal') closeContestModal();
         });
-        document.getElementById('modalIcsBtn').addEventListener('click', () => {
+        on('modalIcsBtn', 'click', () => {
           if (state.activeModalContest) downloadICS(state.activeModalContest);
         });
 
-        document.getElementById('closeDayModal').addEventListener('click', closeDayModal);
-        document.getElementById('dayModal').addEventListener('click', (e) => {
-          if (e.target.id === 'dayModal') closeDayModal();
+        on('closeMajorExamModal', 'click', closeMajorExamModal);
+        on('majorExamModal', 'click', (e) => {
+          if (e.target && e.target.id === 'majorExamModal') closeMajorExamModal();
         });
 
-        document.getElementById('syncModalBtn').addEventListener('click', openSyncModal);
-        document.getElementById('mobileSyncBtn').addEventListener('click', openSyncModal);
-        document.getElementById('closeSyncModal').addEventListener('click', closeSyncModal);
-        document.getElementById('syncModal').addEventListener('click', (e) => {
-          if (e.target.id === 'syncModal') closeSyncModal();
+        on('closeDayModal', 'click', closeDayModal);
+        on('dayModal', 'click', (e) => {
+          if (e.target && e.target.id === 'dayModal') closeDayModal();
         });
 
-        document.getElementById('triggerLiveSyncBtn').addEventListener('click', () => {
-          syncAllDataSources(true);
+        // 参赛指南弹窗
+        on('guideModalBtn', 'click', openGuideModal);
+        on('mobileGuideBtn', 'click', openGuideModal);
+        on('closeGuideModal', 'click', closeGuideModal);
+        on('closeGuideModalFooterBtn', 'click', closeGuideModal);
+        on('guideModal', 'click', (e) => {
+          if (e.target && e.target.id === 'guideModal') closeGuideModal();
         });
 
-        document.getElementById('saveCustomUrlBtn').addEventListener('click', () => {
-          const val = document.getElementById('customJsonUrlInput').value.trim();
+        // 页脚刷新按钮 & 双击更新时间呼出隐藏教师诊断弹窗
+        on('footerRefreshBtn', 'click', () => syncAllDataSources(true));
+        on('footerUpdatedText', 'dblclick', openSyncModal);
+
+        on('closeSyncModal', 'click', closeSyncModal);
+        on('syncModal', 'click', (e) => {
+          if (e.target && e.target.id === 'syncModal') closeSyncModal();
+        });
+
+        on('triggerLiveSyncBtn', 'click', () => syncAllDataSources(true));
+
+        on('saveCustomUrlBtn', 'click', () => {
+          const input = $('customJsonUrlInput');
+          const val = input ? input.value.trim() : '';
           state.customJsonUrl = val;
           if (val) {
-            localStorage.setItem('algocal_custom_json_url', val);
+            safeSetStorage('algocal_custom_json_url', val);
           } else {
-            localStorage.removeItem('algocal_custom_json_url');
+            safeRemoveStorage('algocal_custom_json_url');
           }
           syncAllDataSources(true);
         });
 
-        document.getElementById('resetDefaultUrlBtn').addEventListener('click', () => {
+        on('resetDefaultUrlBtn', 'click', () => {
           state.customJsonUrl = '';
-          localStorage.removeItem('algocal_custom_json_url');
-          document.getElementById('customJsonUrlInput').value = '';
+          safeRemoveStorage('algocal_custom_json_url');
+          if ($('customJsonUrlInput')) $('customJsonUrlInput').value = '';
           syncAllDataSources(true);
         });
 
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeContestModal();
+            closeMajorExamModal();
             closeDayModal();
+            closeGuideModal();
             closeSyncModal();
           }
         });
       }
 
       function init() {
-        bindEvents();
-        renderAll();
-        setInterval(tickHeroCountdown, 1000);
-        syncAllDataSources(false);
+        try {
+          bindEvents();
+          renderAll();
+          setInterval(() => {
+            try {
+              tickHeroCountdown();
+            } catch (e) {
+              // 静默保护定时器
+            }
+          }, 1000);
+          syncAllDataSources(false);
+        } catch (e) {
+          // 兜底保护，防止任何未捕获异常中断页面
+        }
       }
 
-      window.addEventListener('DOMContentLoaded', init);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
