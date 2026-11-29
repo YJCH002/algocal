@@ -41,7 +41,6 @@
   </script>
 
   <style>
-    /* 基础排版与滚动条美化 */
     body {
       background-color: #FAF8F5;
       color: #2C2925;
@@ -49,7 +48,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* 细腻的自定义滚动条 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -65,7 +63,6 @@
       background: #BEB3A3;
     }
 
-    /* 弹窗过渡动画 */
     @keyframes modalFadeIn {
       from { opacity: 0; transform: translateY(8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -74,7 +71,6 @@
       animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 呼吸灯用于进行中的比赛 */
     @keyframes livePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(1.25); }
@@ -83,7 +79,6 @@
       animation: livePulse 1.8s ease-in-out infinite;
     }
 
-    /* 隐藏水平滚动条但允许手势滑动 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -114,7 +109,7 @@
                 AlgoCal <span class="font-normal text-mutedInk mx-1">·</span> 算法竞赛日历
               </h1>
               <p class="text-xs text-mutedInk hidden sm:block">
-                洛谷 · AtCoder · Codeforces · 牛客 · 力扣 月度赛程聚合
+                洛谷 · AtCoder · CF · 牛客 · 力扣 · ACGO · GESP · CSP
               </p>
             </div>
           </div>
@@ -191,7 +186,6 @@
 
     <!-- 1. 下一场比赛倒计时横幅 -->
     <section id="nextContestSection" class="bg-paper border border-warmBorder rounded-2xl p-5 sm:p-6 shadow-editorial relative overflow-hidden">
-      <!-- 装饰性柔和背景光晕 -->
       <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amberSoft/70 blur-2xl"></div>
       <div class="pointer-events-none absolute -left-10 -bottom-16 w-44 h-44 rounded-full bg-teaSoft/60 blur-2xl"></div>
 
@@ -205,7 +199,7 @@
             <span id="heroPlatformBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border">
               加载中...
             </span>
-            <span id="heroTimezoneHint" class="text-xs text-mutedInk">
+            <span class="text-xs text-mutedInk">
               时间均以北京时间 (UTC+8) 显示
             </span>
           </div>
@@ -272,16 +266,16 @@
 
     <!-- 2. 筛选、搜索与视图切换工具栏 -->
     <section class="bg-paper border border-warmBorder rounded-2xl p-4 shadow-editorial space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-        <!-- 平台筛选胶囊 -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+        <!-- 平台筛选胶囊（8大平台 + 全部） -->
         <div id="platformFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <!-- 由 JS 动态渲染 -->
         </div>
 
         <!-- 搜索 + 视图切换 + 一键复制 -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
           <!-- 搜索框 -->
-          <div class="relative flex-1 sm:w-56">
+          <div class="relative flex-1 sm:w-52">
             <svg class="w-4 h-4 text-mutedInk absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="7" />
               <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
@@ -289,7 +283,7 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="搜索比赛名称、Div..."
+              placeholder="搜索比赛、GESP、Div..."
               class="w-full pl-9 pr-8 py-2 rounded-xl bg-ivory border border-warmBorder text-sm text-charcoal placeholder:text-mutedInk/75 focus:outline-none focus:ring-2 focus:ring-amberAccent/30 focus:border-amberAccent transition"
             />
             <button
@@ -350,19 +344,18 @@
           <span id="monthSummaryText">本月共 0 场比赛</span>
           <span class="hidden sm:inline text-warmBorder">|</span>
           <span id="syncSummaryBanner" class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span>
-            正在尝试连接 Codeforces 官方接口...
+            <span class="w-1.5 h-1.5 rounded-full bg-amberAccent animate-pulse"></span>
+            正在加载赛程数据...
           </span>
         </div>
         <div class="text-[11px] text-mutedInk/80">
-          点击任意比赛卡片可查看详情或导出 .ics 日历提醒
+          点击任意比赛可查看详情或导出 .ics 日历提醒
         </div>
       </div>
     </section>
 
-    <!-- 3. 主视图容器：月历视图 / 列表视图 -->
+    <!-- 3. 主视图容器：月历视图 -->
     <section id="calendarViewContainer" class="bg-paper border border-warmBorder rounded-2xl shadow-editorial overflow-hidden">
-      <!-- 星期表头 -->
       <div class="grid grid-cols-7 bg-ivory/80 border-b border-warmBorder text-center">
         <div class="py-2.5 text-xs font-semibold text-mutedInk">周一</div>
         <div class="py-2.5 text-xs font-semibold text-mutedInk">周二</div>
@@ -372,12 +365,10 @@
         <div class="py-2.5 text-xs font-semibold text-amberAccent">周六</div>
         <div class="py-2.5 text-xs font-semibold text-amberAccent">周日</div>
       </div>
-
-      <!-- 日历格子（由 JS 渲染） -->
       <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-warmBorder/70"></div>
     </section>
 
-    <!-- 列表视图容器 -->
+    <!-- 4. 列表视图容器 -->
     <section id="listViewContainer" class="hidden space-y-6"></section>
 
   </main>
@@ -386,10 +377,10 @@
   <footer class="mt-10 border-t border-warmBorder bg-paper/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-mutedInk">
       <div>
-        <strong class="text-charcoal font-semibold">AlgoCal · 算法竞赛日历</strong> — 面向 OIer / ACMer 的轻量月度赛程看板
+        <strong class="text-charcoal font-semibold">AlgoCal · 算法竞赛日历</strong> — 面向 OIer / ACMer 的多平台月度赛程看板
       </div>
       <div>
-        CF 支持浏览器直连公开 API；洛谷、AtCoder、牛客、力扣可接入自定义 JSON 聚合源
+        默认自动读取 <code class="font-mono text-[11px] bg-ivory px-1.5 py-0.5 rounded border border-warmBorder">./data/contests.json</code>，支持 GitHub Actions 自动同步与本地兜底
       </div>
     </div>
   </footer>
@@ -462,7 +453,7 @@
     </div>
   </div>
 
-  <!-- ==================== 单日全部比赛弹窗（用于移动端或比赛较多的日期） ==================== -->
+  <!-- ==================== 单日全部比赛弹窗 ==================== -->
   <div id="dayModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-charcoal/45 backdrop-blur-[2px]">
     <div class="modal-animate bg-paper border border-warmBorder rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-warmBorder flex items-center justify-between bg-ivory/60">
@@ -494,38 +485,46 @@
         </button>
       </div>
 
-      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-        <!-- 平台数据源状态卡片 -->
+      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <!-- 主数据源状态 -->
         <div class="space-y-2.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-mutedInk">当前各平台连接状态</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-ivory border border-warmBorder flex items-center justify-between">
-              <span class="font-semibold text-charcoal">Codeforces 官方 API</span>
-              <span id="cfApiStatusPill" class="px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent">检测中...</span>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-mutedInk">当前数据来源状态</span>
+            <span id="jsonUpdatedAtPill" class="text-[11px] font-mono text-mutedInk"></span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-ivory border border-warmBorder space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-charcoal">主聚合源（JSON）</span>
+              <span id="primarySourceStatusPill" class="px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent">检测中...</span>
             </div>
-            <div class="p-3 rounded-xl bg-ivory border border-warmBorder flex items-center justify-between">
-              <span class="font-semibold text-charcoal">洛谷 / AtCoder / 牛客 / 力扣</span>
-              <span id="otherPlatformStatusPill" class="px-2 py-0.5 rounded-full font-medium bg-teaSoft text-teaGreen">内置同步源</span>
+            <div id="activeSourceUrlText" class="font-mono text-[11px] text-mutedInk break-all">
+              ./data/contests.json
             </div>
           </div>
-          <p class="text-xs text-mutedInk leading-relaxed">
-            说明：Codeforces 开放了支持跨域的公开接口（<code class="font-mono text-[11px] bg-ivory px-1 py-0.5 rounded border border-warmBorder">codeforces.com/api/contest.list</code>），本页面可直接实时同步。洛谷、AtCoder、牛客、力扣因浏览器 CORS 跨域策略无法前端直连，已默认内置完整赛程并支持接入下方自定义 JSON 聚合源。
-          </p>
+
+          <!-- 各平台抓取详情（从 contests.json 的 sources 字段动态渲染） -->
+          <div id="perSourceStatusWrap" class="hidden space-y-2">
+            <div class="text-xs font-semibold text-mutedInk">各平台最近一次同步结果</div>
+            <div id="perSourceStatusGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+          </div>
         </div>
 
         <!-- 自定义 JSON 聚合源 -->
-        <div class="space-y-2.5 pt-2 border-t border-warmBorder">
-          <label for="customJsonUrlInput" class="block text-sm font-semibold text-charcoal">
-            自定义 JSON 数据源 URL（可选）
-          </label>
-          <p class="text-xs text-mutedInk">
-            如果你使用 GitHub Actions、Cloudflare Workers 或自建后端定时抓取各大 OJ 赛程，可粘贴公开 JSON 地址，页面将自动合并其中的比赛：
+        <div class="space-y-2.5 pt-3 border-t border-warmBorder">
+          <div class="flex items-center justify-between">
+            <label for="customJsonUrlInput" class="block text-sm font-semibold text-charcoal">
+              自定义 JSON 数据源 URL（留空则自动读取 <code class="font-mono text-xs">./data/contests.json</code>）
+            </label>
+          </div>
+          <p class="text-xs text-mutedInk leading-relaxed">
+            同时兼容 GitHub Actions 生成的对象格式 <code class="font-mono text-[11px] bg-ivory px-1 rounded border border-warmBorder">{ updatedAt, sources, contests: [...] }</code> 以及纯数组格式 <code class="font-mono text-[11px] bg-ivory px-1 rounded border border-warmBorder">[...]</code>。
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input
               id="customJsonUrlInput"
               type="url"
-              placeholder="https://raw.githubusercontent.com/.../contests.json"
+              placeholder="./data/contests.json 或 https://.../contests.json"
               class="flex-1 px-3.5 py-2 rounded-xl bg-ivory border border-warmBorder text-sm text-charcoal placeholder:text-mutedInk/70 focus:outline-none focus:ring-2 focus:ring-amberAccent/30 focus:border-amberAccent"
             />
             <button
@@ -536,25 +535,20 @@
               保存并拉取
             </button>
           </div>
-          <details class="text-xs text-mutedInk bg-ivory border border-warmBorder rounded-xl p-3">
-            <summary class="cursor-pointer font-medium text-charcoal select-none">查看支持的 JSON 数据格式示例</summary>
-            <pre class="mt-2 font-mono text-[11px] overflow-x-auto text-charcoal/90 leading-relaxed">[
-  {
-    "id": "custom-1",
-    "platform": "luogu", // luogu | atcoder | cf | nowcoder | leetcode
-    "title": "【LGR-252】洛谷 12 月月赛 I",
-    "startTime": "2026-12-12T14:00:00+08:00",
-    "durationMinutes": 210,
-    "url": "https://www.luogu.com.cn/contest",
-    "tags": ["月赛", "Rated"]
-  }
-]</pre>
-          </details>
+          <div class="flex items-center justify-between">
+            <button
+              id="resetDefaultUrlBtn"
+              type="button"
+              class="text-xs font-medium text-amberAccent hover:underline"
+            >
+              恢复默认（自动加载 ./data/contests.json）
+            </button>
+          </div>
         </div>
 
         <!-- 底部立即刷新按钮 -->
-        <div class="flex items-center justify-between pt-2 border-t border-warmBorder">
-          <span id="lastSyncTimeText" class="text-xs text-mutedInk">上次同步：刚刚</span>
+        <div class="flex items-center justify-between pt-3 border-t border-warmBorder">
+          <span id="lastSyncTimeText" class="text-xs text-mutedInk">上次同步：--</span>
           <button
             id="triggerLiveSyncBtn"
             type="button"
@@ -579,13 +573,12 @@
       'use strict';
 
       // ============================================================
-      // 1. 平台元数据配置（配色遵循温润编辑风，区分度清晰）
+      // 1. 8 大平台元数据配置（和谐编辑风配色）
       // ============================================================
       const PLATFORMS = {
         all: {
           id: 'all',
           name: '全部',
-          short: '全部',
           dot: '#2C2925',
           badgeBg: '#F4EFE8',
           badgeText: '#2C2925',
@@ -596,40 +589,36 @@
         luogu: {
           id: 'luogu',
           name: '洛谷',
-          short: '洛谷',
-          dot: '#0F6E8C',
-          badgeBg: '#EBF6FA',
-          badgeText: '#0F6E8C',
-          badgeBorder: '#C7E5EF',
-          pillBg: '#0F6E8C',
+          dot: '#1D5F8A',
+          badgeBg: '#ECF4FA',
+          badgeText: '#1D5F8A',
+          badgeBorder: '#C5DDF0',
+          pillBg: '#1D5F8A',
           pillText: '#FFFFFF',
         },
         atcoder: {
           id: 'atcoder',
           name: 'AtCoder',
-          short: 'AtCoder',
-          dot: '#C86D1F',
-          badgeBg: '#FDF3E7',
-          badgeText: '#B85D14',
-          badgeBorder: '#F3D9BA',
-          pillBg: '#C86D1F',
+          dot: '#373530',
+          badgeBg: '#F2F1EE',
+          badgeText: '#373530',
+          badgeBorder: '#D8D4CC',
+          pillBg: '#373530',
           pillText: '#FFFFFF',
         },
-        cf: {
-          id: 'cf',
+        codeforces: {
+          id: 'codeforces',
           name: 'Codeforces',
-          short: 'CF',
-          dot: '#BE3144',
-          badgeBg: '#FDEEEF',
-          badgeText: '#B2283B',
-          badgeBorder: '#F5CDD2',
-          pillBg: '#BE3144',
+          dot: '#B84A39',
+          badgeBg: '#FCEEEB',
+          badgeText: '#A63D2D',
+          badgeBorder: '#F2CCC5',
+          pillBg: '#B84A39',
           pillText: '#FFFFFF',
         },
         nowcoder: {
           id: 'nowcoder',
           name: '牛客',
-          short: '牛客',
           dot: '#2E7D5B',
           badgeBg: '#ECF7F1',
           badgeText: '#256B4D',
@@ -640,173 +629,170 @@
         leetcode: {
           id: 'leetcode',
           name: '力扣',
-          short: '力扣',
-          dot: '#B27B16',
-          badgeBg: '#FCF6E3',
-          badgeText: '#96650E',
-          badgeBorder: '#EFE0B3',
-          pillBg: '#B27B16',
+          dot: '#B7791F',
+          badgeBg: '#FCF5E3',
+          badgeText: '#976214',
+          badgeBorder: '#F0DCB0',
+          pillBg: '#B7791F',
+          pillText: '#FFFFFF',
+        },
+        acgo: {
+          id: 'acgo',
+          name: 'ACGO',
+          dot: '#5A4FCF',
+          badgeBg: '#F1EFFD',
+          badgeText: '#4C42B8',
+          badgeBorder: '#D5D0F7',
+          pillBg: '#5A4FCF',
+          pillText: '#FFFFFF',
+        },
+        gesp: {
+          id: 'gesp',
+          name: 'GESP',
+          dot: '#0F766E',
+          badgeBg: '#E9F7F5',
+          badgeText: '#0D655E',
+          badgeBorder: '#BBE6E0',
+          pillBg: '#0F766E',
+          pillText: '#FFFFFF',
+        },
+        csp: {
+          id: 'csp',
+          name: 'CSP-J/S',
+          dot: '#9B2242',
+          badgeBg: '#FBECF0',
+          badgeText: '#8C1D3B',
+          badgeBorder: '#F0C4D0',
+          pillBg: '#9B2242',
           pillText: '#FFFFFF',
         },
       };
 
-      const PLATFORM_ORDER = ['all', 'luogu', 'atcoder', 'cf', 'nowcoder', 'leetcode'];
+      const PLATFORM_ORDER = ['all', 'luogu', 'atcoder', 'codeforces', 'nowcoder', 'leetcode', 'acgo', 'gesp', 'csp'];
+      const DEFAULT_JSON_URL = './data/contests.json';
 
       // ============================================================
-      // 2. 内置高精度默认赛程（覆盖 2026年11月 & 2026年12月）
+      // 2. 内置兜底赛程（当 ./data/contests.json 不可达时启用）
       // ============================================================
-      const BASE_CONTESTS = [
+      const FALLBACK_CONTESTS = [
+        // --- GESP 2026年12月26日 第16次认证 ---
+        {
+          id: 'gesp-2026-12-l14',
+          platform: 'gesp',
+          name: 'CCF GESP 第16次认证（1-4级）',
+          shortTitle: 'GESP 第16次 (1-4级)',
+          startTime: '2026-12-26T09:30:00+08:00',
+          durationMinutes: 120,
+          url: 'https://gesp.ccf.org.cn/',
+          tags: ['CCF官方认证', '1-4级'],
+          source: '内置兜底源',
+        },
+        {
+          id: 'gesp-2026-12-l58',
+          platform: 'gesp',
+          name: 'CCF GESP 第16次认证（5-8级）',
+          shortTitle: 'GESP 第16次 (5-8级)',
+          startTime: '2026-12-26T13:30:00+08:00',
+          durationMinutes: 180,
+          url: 'https://gesp.ccf.org.cn/',
+          tags: ['CCF官方认证', '5-8级'],
+          source: '内置兜底源',
+        },
+        // --- 洛谷 ---
+        {
+          id: 'lg-251',
+          platform: 'luogu',
+          name: '【LGR-251】洛谷 11 月月赛 II',
+          shortTitle: '洛谷11月月赛 II',
+          startTime: '2026-11-29T14:00:00+08:00',
+          durationMinutes: 210,
+          url: 'https://www.luogu.com.cn/contest',
+          tags: ['LGR月赛', 'Rated'],
+          source: '内置兜底源',
+        },
+        {
+          id: 'lg-252',
+          platform: 'luogu',
+          name: '【LGR-252】洛谷 12 月月赛 I',
+          shortTitle: '洛谷12月月赛 I',
+          startTime: '2026-12-12T14:00:00+08:00',
+          durationMinutes: 210,
+          url: 'https://www.luogu.com.cn/contest',
+          tags: ['LGR月赛', 'Rated'],
+          source: '内置兜底源',
+        },
+        {
+          id: 'lg-intro-38',
+          platform: 'luogu',
+          name: '洛谷入门赛 #38',
+          shortTitle: '洛谷入门赛 #38',
+          startTime: '2026-12-18T19:00:00+08:00',
+          durationMinutes: 180,
+          url: 'https://www.luogu.com.cn/contest',
+          tags: ['入门赛', '新手友好'],
+          source: '内置兜底源',
+        },
         // --- AtCoder ---
         {
-          id: 'atcoder-abc-486',
+          id: 'atc-abc486',
           platform: 'atcoder',
-          title: 'AtCoder Beginner Contest 486 (ABC 486)',
+          name: 'AtCoder Beginner Contest 486 (ABC 486)',
           shortTitle: 'ABC 486',
           startTime: '2026-11-28T20:00:00+08:00',
           durationMinutes: 100,
           url: 'https://atcoder.jp/contests/abc486',
           tags: ['ABC', 'Rated ~1999'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
-          id: 'atcoder-ahc-075',
+          id: 'atc-abc487',
           platform: 'atcoder',
-          title: 'AtCoder Heuristic Contest 075 (AHC 075)',
-          shortTitle: 'AHC 075',
-          startTime: '2026-11-29T18:00:00+08:00',
-          durationMinutes: 240,
-          url: 'https://atcoder.jp/contests/ahc075',
-          tags: ['AHC', '启发式算法'],
-          source: '内置同步源',
-        },
-        {
-          id: 'atcoder-abc-487',
-          platform: 'atcoder',
-          title: 'AtCoder Beginner Contest 487 (ABC 487)',
+          name: 'AtCoder Beginner Contest 487 (ABC 487)',
           shortTitle: 'ABC 487',
           startTime: '2026-12-05T20:00:00+08:00',
           durationMinutes: 100,
           url: 'https://atcoder.jp/contests/abc487',
           tags: ['ABC', 'Rated ~1999'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
-          id: 'atcoder-agc-080',
+          id: 'atc-agc080',
           platform: 'atcoder',
-          title: 'AtCoder Grand Contest 080 (AGC 080)',
+          name: 'AtCoder Grand Contest 080 (AGC 080)',
           shortTitle: 'AGC 080',
           startTime: '2026-12-13T20:00:00+08:00',
           durationMinutes: 150,
           url: 'https://atcoder.jp/contests/agc080',
-          tags: ['AGC', '高难度', 'Rated All'],
-          source: '内置同步源',
+          tags: ['AGC', '高难度'],
+          source: '内置兜底源',
         },
         {
-          id: 'atcoder-abc-488',
+          id: 'atc-abc488',
           platform: 'atcoder',
-          title: 'AtCoder Beginner Contest 488 (ABC 488)',
+          name: 'AtCoder Beginner Contest 488 (ABC 488)',
           shortTitle: 'ABC 488',
           startTime: '2026-12-19T20:00:00+08:00',
           durationMinutes: 100,
           url: 'https://atcoder.jp/contests/abc488',
           tags: ['ABC', 'Rated ~1999'],
-          source: '内置同步源',
-        },
-        {
-          id: 'atcoder-agc-081',
-          platform: 'atcoder',
-          title: 'AtCoder Grand Contest 081 (AGC 081)',
-          shortTitle: 'AGC 081',
-          startTime: '2026-12-27T20:00:00+08:00',
-          durationMinutes: 150,
-          url: 'https://atcoder.jp/contests/agc081',
-          tags: ['AGC', '年末收官', 'Rated All'],
-          source: '内置同步源',
-        },
-        // 11月前中旬补充（让11月日历更完整饱满）
-        {
-          id: 'atcoder-abc-484',
-          platform: 'atcoder',
-          title: 'AtCoder Beginner Contest 484 (ABC 484)',
-          shortTitle: 'ABC 484',
-          startTime: '2026-11-14T20:00:00+08:00',
-          durationMinutes: 100,
-          url: 'https://atcoder.jp/contests/abc484',
-          tags: ['ABC', 'Rated ~1999'],
-          source: '内置同步源',
-        },
-        {
-          id: 'atcoder-abc-485',
-          platform: 'atcoder',
-          title: 'AtCoder Beginner Contest 485 (ABC 485)',
-          shortTitle: 'ABC 485',
-          startTime: '2026-11-21T20:00:00+08:00',
-          durationMinutes: 100,
-          url: 'https://atcoder.jp/contests/abc485',
-          tags: ['ABC', 'Rated ~1999'],
-          source: '内置同步源',
-        },
-
-        // --- Codeforces (默认兜底，实时 API 拉取成功会自动合并/去重) ---
-        {
-          id: 'cf-fallback-nov-1',
-          platform: 'cf',
-          title: 'Codeforces Round 1136 (Div. 2)',
-          shortTitle: 'CF #1136 (Div.2)',
-          startTime: '2026-11-18T22:35:00+08:00',
-          durationMinutes: 120,
-          url: 'https://codeforces.com/contests',
-          tags: ['Div. 2', 'Rated'],
           source: '内置兜底源',
         },
-        {
-          id: 'cf-fallback-nov-2',
-          platform: 'cf',
-          title: 'Codeforces Round 1137 (Div. 3)',
-          shortTitle: 'CF #1137 (Div.3)',
-          startTime: '2026-11-24T22:35:00+08:00',
-          durationMinutes: 135,
-          url: 'https://codeforces.com/contests',
-          tags: ['Div. 3', 'Rated'],
-          source: '内置兜底源',
-        },
-        {
-          id: 'cf-kotlin-practice-15',
-          platform: 'cf',
-          title: 'Kotlin Heroes: Practice 15',
-          shortTitle: 'Kotlin Practice 15',
-          startTime: '2026-12-01T22:35:00+08:00',
-          durationMinutes: 10080, // 7天热身赛
-          url: 'https://codeforces.com/contests',
-          tags: ['Kotlin', 'Unrated', '热身赛'],
-          source: '内置兜底源',
-        },
-        {
-          id: 'cf-kotlin-episode-15',
-          platform: 'cf',
-          title: 'Kotlin Heroes: Episode 15',
-          shortTitle: 'Kotlin Heroes 15',
-          startTime: '2026-12-08T22:35:00+08:00',
-          durationMinutes: 150,
-          url: 'https://codeforces.com/contests',
-          tags: ['Kotlin', 'ICPC赛制'],
-          source: '内置兜底源',
-        },
+        // --- Codeforces ---
         {
           id: 'cf-edu-197',
-          platform: 'cf',
-          title: 'Educational Codeforces Round 197 (Rated for Div. 2)',
+          platform: 'codeforces',
+          name: 'Educational Codeforces Round 197 (Rated for Div. 2)',
           shortTitle: 'Edu CF #197',
           startTime: '2026-12-14T22:35:00+08:00',
           durationMinutes: 120,
           url: 'https://codeforces.com/contests',
-          tags: ['Edu', 'Div. 2', 'ICPC赛制'],
+          tags: ['Edu', 'Div. 2'],
           source: '内置兜底源',
         },
         {
-          id: 'cf-round-1138',
-          platform: 'cf',
-          title: 'Codeforces Round 1138 (Div. 2)',
+          id: 'cf-1138',
+          platform: 'codeforces',
+          name: 'Codeforces Round 1138 (Div. 2)',
           shortTitle: 'CF #1138 (Div.2)',
           startTime: '2026-12-19T22:35:00+08:00',
           durationMinutes: 120,
@@ -814,275 +800,128 @@
           tags: ['Div. 2', 'Rated'],
           source: '内置兜底源',
         },
-
-        // --- 洛谷 (Luogu) ---
-        {
-          id: 'luogu-lgr-250',
-          platform: 'luogu',
-          title: '【LGR-250】洛谷 11 月月赛 I',
-          shortTitle: '洛谷11月月赛 I',
-          startTime: '2026-11-15T14:00:00+08:00',
-          durationMinutes: 210,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['LGR月赛', 'Div.1/Div.2', 'Rated'],
-          source: '内置同步源',
-        },
-        {
-          id: 'luogu-lgr-251',
-          platform: 'luogu',
-          title: '【LGR-251】洛谷 11 月月赛 II',
-          shortTitle: '洛谷11月月赛 II',
-          startTime: '2026-11-29T14:00:00+08:00',
-          durationMinutes: 210,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['LGR月赛', 'OI赛制', 'Rated'],
-          source: '内置同步源',
-        },
-        {
-          id: 'luogu-base-28',
-          platform: 'luogu',
-          title: '洛谷基础赛 #28',
-          shortTitle: '洛谷基础赛 #28',
-          startTime: '2026-12-06T14:00:00+08:00',
-          durationMinutes: 210,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['基础赛', '普及/提高-'],
-          source: '内置同步源',
-        },
-        {
-          id: 'luogu-lgr-252',
-          platform: 'luogu',
-          title: '【LGR-252】洛谷 12 月月赛 I',
-          shortTitle: '洛谷12月月赛 I',
-          startTime: '2026-12-12T14:00:00+08:00',
-          durationMinutes: 210,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['LGR月赛', 'Rated'],
-          source: '内置同步源',
-        },
-        {
-          id: 'luogu-intro-38',
-          platform: 'luogu',
-          title: '洛谷入门赛 #38',
-          shortTitle: '洛谷入门赛 #38',
-          startTime: '2026-12-18T19:00:00+08:00',
-          durationMinutes: 180,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['入门赛', '新手友好'],
-          source: '内置同步源',
-        },
-        {
-          id: 'luogu-lgr-253',
-          platform: 'luogu',
-          title: '【LGR-253】洛谷 12 月月赛 II',
-          shortTitle: '洛谷12月月赛 II',
-          startTime: '2026-12-26T14:00:00+08:00',
-          durationMinutes: 210,
-          url: 'https://www.luogu.com.cn/contest',
-          tags: ['LGR月赛', '年末收官', 'Rated'],
-          source: '内置同步源',
-        },
-
-        // --- 牛客 (NowCoder) ---
-        {
-          id: 'nc-weekly-119',
-          platform: 'nowcoder',
-          title: '牛客周赛 Round 119',
-          shortTitle: '牛客周赛 #119',
-          startTime: '2026-11-22T19:00:00+08:00',
-          durationMinutes: 120,
-          url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-          tags: ['周赛', 'Rated'],
-          source: '内置同步源',
-        },
+        // --- 牛客 ---
         {
           id: 'nc-weekly-120',
           platform: 'nowcoder',
-          title: '牛客周赛 Round 120',
+          name: '牛客周赛 Round 120',
           shortTitle: '牛客周赛 #120',
           startTime: '2026-11-29T19:00:00+08:00',
           durationMinutes: 120,
           url: 'https://ac.nowcoder.com/acm/contest/vip-index',
           tags: ['周赛', 'Rated'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
           id: 'nc-xiaobai-125',
           platform: 'nowcoder',
-          title: '牛客小白月赛 125',
+          name: '牛客小白月赛 125',
           shortTitle: '小白月赛 125',
           startTime: '2026-12-04T19:00:00+08:00',
           durationMinutes: 120,
           url: 'https://ac.nowcoder.com/acm/contest/vip-index',
           tags: ['小白月赛', '新手友好'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
           id: 'nc-weekly-121',
           platform: 'nowcoder',
-          title: '牛客周赛 Round 121',
+          name: '牛客周赛 Round 121',
           shortTitle: '牛客周赛 #121',
           startTime: '2026-12-06T19:00:00+08:00',
           durationMinutes: 120,
           url: 'https://ac.nowcoder.com/acm/contest/vip-index',
           tags: ['周赛', 'Rated'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
+        // --- 力扣 ---
         {
-          id: 'nc-practice-148',
-          platform: 'nowcoder',
-          title: '牛客练习赛 148',
-          shortTitle: '牛客练习赛 148',
-          startTime: '2026-12-11T19:00:00+08:00',
-          durationMinutes: 150,
-          url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-          tags: ['练习赛', '进阶'],
-          source: '内置同步源',
-        },
-        {
-          id: 'nc-weekly-122',
-          platform: 'nowcoder',
-          title: '牛客周赛 Round 122',
-          shortTitle: '牛客周赛 #122',
-          startTime: '2026-12-13T19:00:00+08:00',
-          durationMinutes: 120,
-          url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-          tags: ['周赛', 'Rated'],
-          source: '内置同步源',
-        },
-        {
-          id: 'nc-weekly-123',
-          platform: 'nowcoder',
-          title: '牛客周赛 Round 123',
-          shortTitle: '牛客周赛 #123',
-          startTime: '2026-12-20T19:00:00+08:00',
-          durationMinutes: 120,
-          url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-          tags: ['周赛', 'Rated'],
-          source: '内置同步源',
-        },
-
-        // --- 力扣 (LeetCode) ---
-        {
-          id: 'lc-biweekly-196',
+          id: 'lc-w530',
           platform: 'leetcode',
-          title: '力扣第 196 场双周赛',
-          shortTitle: '力扣双周赛 196',
-          startTime: '2026-11-21T22:30:00+08:00',
-          durationMinutes: 90,
-          url: 'https://leetcode.cn/contest/',
-          tags: ['双周赛', '4题'],
-          source: '内置同步源',
-        },
-        {
-          id: 'lc-weekly-529',
-          platform: 'leetcode',
-          title: '力扣第 529 场周赛',
-          shortTitle: '力扣周赛 529',
-          startTime: '2026-11-22T10:30:00+08:00',
-          durationMinutes: 90,
-          url: 'https://leetcode.cn/contest/',
-          tags: ['周赛', '4题'],
-          source: '内置同步源',
-        },
-        {
-          id: 'lc-weekly-530',
-          platform: 'leetcode',
-          title: '力扣第 530 场周赛',
+          name: '力扣第 530 场周赛',
           shortTitle: '力扣周赛 530',
           startTime: '2026-11-29T10:30:00+08:00',
           durationMinutes: 90,
           url: 'https://leetcode.cn/contest/',
           tags: ['周赛', '4题'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
-          id: 'lc-biweekly-197',
+          id: 'lc-bw197',
           platform: 'leetcode',
-          title: '力扣第 197 场双周赛',
+          name: '力扣第 197 场双周赛',
           shortTitle: '力扣双周赛 197',
           startTime: '2026-12-05T22:30:00+08:00',
           durationMinutes: 90,
           url: 'https://leetcode.cn/contest/',
           tags: ['双周赛', '4题'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
         {
-          id: 'lc-weekly-531',
+          id: 'lc-w531',
           platform: 'leetcode',
-          title: '力扣第 531 场周赛',
+          name: '力扣第 531 场周赛',
           shortTitle: '力扣周赛 531',
           startTime: '2026-12-06T10:30:00+08:00',
           durationMinutes: 90,
           url: 'https://leetcode.cn/contest/',
           tags: ['周赛', '4题'],
-          source: '内置同步源',
+          source: '内置兜底源',
         },
+        // --- ACGO ---
         {
-          id: 'lc-weekly-532',
-          platform: 'leetcode',
-          title: '力扣第 532 场周赛',
-          shortTitle: '力扣周赛 532',
-          startTime: '2026-12-13T10:30:00+08:00',
-          durationMinutes: 90,
-          url: 'https://leetcode.cn/contest/',
-          tags: ['周赛', '4题'],
-          source: '内置同步源',
+          id: 'acgo-happy-12',
+          platform: 'acgo',
+          name: 'ACGO 排位赛 #24（GESP 考前热身）',
+          shortTitle: 'ACGO 排位赛 #24',
+          startTime: '2026-12-12T19:00:00+08:00',
+          durationMinutes: 120,
+          url: 'https://www.acgo.cn/contest',
+          tags: ['排位赛', 'GESP热身'],
+          source: '内置兜底源',
         },
+        // --- CSP-J/S ---
         {
-          id: 'lc-biweekly-198',
-          platform: 'leetcode',
-          title: '力扣第 198 场双周赛',
-          shortTitle: '力扣双周赛 198',
-          startTime: '2026-12-19T22:30:00+08:00',
-          durationMinutes: 90,
-          url: 'https://leetcode.cn/contest/',
-          tags: ['双周赛', '4题'],
-          source: '内置同步源',
-        },
-        {
-          id: 'lc-weekly-533',
-          platform: 'leetcode',
-          title: '力扣第 533 场周赛',
-          shortTitle: '力扣周赛 533',
-          startTime: '2026-12-20T10:30:00+08:00',
-          durationMinutes: 90,
-          url: 'https://leetcode.cn/contest/',
-          tags: ['周赛', '4题'],
-          source: '内置同步源',
+          id: 'csp-2027-r1',
+          platform: 'csp',
+          name: 'CSP-J/S 2027 第一轮（初赛·参考）',
+          shortTitle: 'CSP-J/S 第一轮',
+          startTime: '2027-09-18T09:30:00+08:00',
+          durationMinutes: 120,
+          url: 'https://cspsjtest.noi.cn/',
+          tags: ['CCF官方', '初赛'],
+          source: '内置兜底源',
         },
       ];
 
       // ============================================================
-      // 3. 全局应用状态
+      // 3. 全局状态
       // ============================================================
       const nowCST = getCSTDateParts(new Date());
       const state = {
         year: nowCST.year,
-        month: nowCST.month, // 1 - 12
+        month: nowCST.month,
         selectedPlatform: 'all',
-        viewMode: 'calendar', // 'calendar' | 'list'
+        viewMode: 'calendar',
         searchQuery: '',
-        cfLiveContests: [],
-        customContests: [],
-        generatedMonths: {}, // 缓存其他月份自动推算的周期赛程
-        cfSyncStatus: 'loading', // 'loading' | 'live' | 'fallback'
         customJsonUrl: localStorage.getItem('algocal_custom_json_url') || '',
+        primaryMode: 'loading', // 'loading' | 'json' | 'fallback'
+        jsonContests: [],
+        jsonUpdatedAt: null,
+        jsonSources: null,
+        cfLiveContests: [],
         lastSyncTime: null,
         activeModalContest: null,
         heroContest: null,
       };
 
       // ============================================================
-      // 4. 北京时间 (UTC+8) 格式化与日期工具函数
+      // 4. 北京时间 (UTC+8) 工具函数
       // ============================================================
       function pad2(n) {
         return String(n).padStart(2, '0');
       }
 
-      /**
-       * 将任意 Date 对象转换为北京时间 (UTC+8) 的年月日时分秒结构
-       */
       function getCSTDateParts(date) {
         const utcMs = date.getTime() + date.getTimezoneOffset() * 60000;
         const cstDate = new Date(utcMs + 8 * 3600000);
@@ -1093,7 +932,7 @@
           hour: cstDate.getHours(),
           minute: cstDate.getMinutes(),
           second: cstDate.getSeconds(),
-          weekday: cstDate.getDay(), // 0=周日, 1=周一 ... 6=周六
+          weekday: cstDate.getDay(),
         };
       }
 
@@ -1133,24 +972,68 @@
         return 'ended';
       }
 
+      function normalizePlatformKey(rawPlatform) {
+        const key = String(rawPlatform || '').trim().toLowerCase();
+        if (key === 'cf' || key === 'codeforces') return 'codeforces';
+        if (key === 'atc' || key === 'atcoder') return 'atcoder';
+        if (key === 'lg' || key === 'luogu') return 'luogu';
+        if (key === 'nc' || key === 'nowcoder') return 'nowcoder';
+        if (key === 'lc' || key === 'leetcode') return 'leetcode';
+        if (key === 'acgo') return 'acgo';
+        if (key === 'gesp') return 'gesp';
+        if (key === 'csp' || key === 'csp-j' || key === 'csp-s' || key === 'csp-j/s') return 'csp';
+        return PLATFORMS[key] ? key : 'codeforces';
+      }
+
+      function shortenContestTitle(title, platform) {
+        if (platform === 'codeforces') {
+          const m = title.match(/Round\s+#?(\d+).*(Div\.\s*\d(?:\s*\+\s*Div\.\s*\d)?)/i);
+          if (m) return `CF #${m[1]} (${m[2].replace(/\s+/g, '')})`;
+          const edu = title.match(/Educational Codeforces Round\s+(\d+)/i);
+          if (edu) return `Edu CF #${edu[1]}`;
+        }
+        if (platform === 'atcoder') {
+          const abc = title.match(/Beginner Contest\s+(\d+)/i);
+          if (abc) return `ABC ${abc[1]}`;
+          const arc = title.match(/Regular Contest\s+(\d+)/i);
+          if (arc) return `ARC ${arc[1]}`;
+          const agc = title.match(/Grand Contest\s+(\d+)/i);
+          if (agc) return `AGC ${agc[1]}`;
+        }
+        if (title.length > 16) {
+          return title.slice(0, 15) + '…';
+        }
+        return title;
+      }
+
       /**
-       * 标准化单条比赛对象
+       * 灵活标准化单条比赛数据（同时兼容 name/title, cf/codeforces, startTimeMs/startTime）
        */
-      function normalizeContest(raw) {
-        const startMs = typeof raw.startTime === 'number'
-          ? raw.startTime
-          : Date.parse(raw.startTime);
+      function normalizeContest(raw, defaultSource = '聚合数据源') {
+        if (!raw || typeof raw !== 'object') return null;
+
+        let startMs = NaN;
+        if (typeof raw.startTimeMs === 'number' && !isNaN(raw.startTimeMs)) {
+          startMs = raw.startTimeMs;
+        } else if (typeof raw.startTime === 'number' && !isNaN(raw.startTime)) {
+          startMs = raw.startTime > 1e12 ? raw.startTime : raw.startTime * 1000;
+        } else if (typeof raw.startTime === 'string') {
+          startMs = Date.parse(raw.startTime);
+        }
+
         if (isNaN(startMs)) return null;
+
+        const platform = normalizePlatformKey(raw.platform);
+        const title = String(raw.name || raw.title || '未命名比赛').trim();
         const durationMinutes = Number(raw.durationMinutes) || 120;
         const endMs = startMs + durationMinutes * 60000;
         const p = getCSTDateParts(new Date(startMs));
-        const platform = PLATFORMS[raw.platform] ? raw.platform : 'cf';
 
         return {
           id: String(raw.id || `${platform}-${startMs}`),
           platform,
-          title: String(raw.title || '未命名比赛'),
-          shortTitle: String(raw.shortTitle || shortenContestTitle(raw.title || '比赛', platform)),
+          title,
+          shortTitle: String(raw.shortTitle || shortenContestTitle(title, platform)),
           startMs,
           endMs,
           durationMinutes,
@@ -1159,188 +1042,152 @@
           cstDay: p.day,
           url: raw.url || '#',
           tags: Array.isArray(raw.tags) ? raw.tags : [],
-          source: raw.source || '外部数据源',
+          source: raw.source || defaultSource,
         };
       }
 
-      function shortenContestTitle(title, platform) {
-        if (platform === 'cf') {
-          const m = title.match(/Round\s+#?(\d+).*(Div\.\s*\d(?:\s*\+\s*Div\.\s*\d)?)/i);
-          if (m) return `CF #${m[1]} (${m[2].replace(/\s+/g, '')})`;
-          const edu = title.match(/Educational Codeforces Round\s+(\d+)/i);
-          if (edu) return `Edu CF #${edu[1]}`;
+      /**
+       * 灵活解析 JSON（核心修复：同时支持 { updatedAt, sources, contests: [...] } 对象和纯数组 [...]）
+       */
+      function parseContestsPayload(payload, sourceLabel) {
+        let rawList = null;
+        let updatedAt = null;
+        let sources = null;
+
+        if (Array.isArray(payload)) {
+          rawList = payload;
+        } else if (payload && typeof payload === 'object' && Array.isArray(payload.contests)) {
+          rawList = payload.contests;
+          updatedAt = payload.updatedAt || null;
+          sources = payload.sources || null;
+        } else {
+          throw new Error('JSON 格式不支持：需为数组或包含 contests 数组的对象');
         }
-        if (title.length > 16) {
-          return title.slice(0, 15) + '…';
-        }
-        return title;
+
+        const normalized = rawList
+          .map((item) => normalizeContest(item, sourceLabel))
+          .filter(Boolean);
+
+        return { contests: normalized, updatedAt, sources };
       }
 
       // ============================================================
-      // 5. 动态推算其他月份的周期性算法赛程（当用户翻阅其他月份时）
+      // 5. 数据拉取逻辑（优先 ./data/contests.json，失败则降级到 CF 实时 + 本地兜底）
       // ============================================================
-      function ensureRecurringContestsForMonth(year, month) {
-        const key = `${year}-${pad2(month)}`;
-        // 2026年11月与12月已有完整精细数据，无需额外推算
-        if ((year === 2026 && (month === 11 || month === 12)) || state.generatedMonths[key]) {
-          return state.generatedMonths[key] || [];
-        }
+      function buildCacheBustedUrl(url) {
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}t=${Date.now()}`;
+      }
 
-        const list = [];
-        const daysInMonth = new Date(year, month, 0).getDate();
-        // 基于 2026-12-01 计算大致期数偏移，确保期数连续自然
-        const monthDiff = (year - 2026) * 12 + (month - 12);
-        let abcSeq = 487 + monthDiff * 4;
-        let lcWeeklySeq = 531 + monthDiff * 4;
-        let lcBiweeklySeq = 197 + monthDiff * 2;
-        let ncWeeklySeq = 121 + monthDiff * 4;
-        let lgrSeq = 252 + monthDiff * 2;
-        let satCount = 0;
-        let sunCount = 0;
+      async function syncAllDataSources(showToastOnComplete = false) {
+        state.primaryMode = 'loading';
+        updateSyncUI();
 
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dateStr = `${year}-${pad2(month)}-${pad2(d)}`;
-          const weekday = new Date(`${dateStr}T12:00:00+08:00`).getDay();
+        const targetUrl = state.customJsonUrl || DEFAULT_JSON_URL;
+        const sourceLabel = state.customJsonUrl ? '自定义 JSON 源' : 'GitHub Actions 自动同步';
 
-          if (weekday === 6) {
-            satCount++;
-            // 每周六 AtCoder ABC
-            list.push({
-              id: `gen-abc-${key}-${d}`,
-              platform: 'atcoder',
-              title: `AtCoder Beginner Contest ${abcSeq} (预计)`,
-              shortTitle: `ABC ${abcSeq}`,
-              startTime: `${dateStr}T20:00:00+08:00`,
-              durationMinutes: 100,
-              url: 'https://atcoder.jp/contests/',
-              tags: ['ABC', '周期预计'],
-              source: '周期规则推算',
-            });
-            abcSeq++;
+        // 1. 尝试拉取主 JSON 源（默认 ./data/contests.json）
+        try {
+          const res = await fetch(buildCacheBustedUrl(targetUrl), { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          const parsed = parseContestsPayload(payload, sourceLabel);
 
-            // 隔周六 力扣双周赛
-            if (satCount % 2 === 1) {
-              list.push({
-                id: `gen-lcb-${key}-${d}`,
-                platform: 'leetcode',
-                title: `力扣第 ${lcBiweeklySeq} 场双周赛 (预计)`,
-                shortTitle: `力扣双周赛 ${lcBiweeklySeq}`,
-                startTime: `${dateStr}T22:30:00+08:00`,
-                durationMinutes: 90,
-                url: 'https://leetcode.cn/contest/',
-                tags: ['双周赛', '周期预计'],
-                source: '周期规则推算',
-              });
-              lcBiweeklySeq++;
-            }
+          state.jsonContests = parsed.contests;
+          state.jsonUpdatedAt = parsed.updatedAt;
+          state.jsonSources = parsed.sources;
+          state.primaryMode = 'json';
+          state.lastSyncTime = new Date();
 
-            // 第2、第4个周六 洛谷月赛
-            if (satCount === 2 || satCount === 4) {
-              const part = satCount === 2 ? 'I' : 'II';
-              list.push({
-                id: `gen-lgr-${key}-${d}`,
-                platform: 'luogu',
-                title: `【LGR-${lgrSeq}】洛谷 ${month} 月月赛 ${part} (预计)`,
-                shortTitle: `洛谷${month}月月赛 ${part}`,
-                startTime: `${dateStr}T14:00:00+08:00`,
-                durationMinutes: 210,
-                url: 'https://www.luogu.com.cn/contest',
-                tags: ['LGR月赛', '周期预计'],
-                source: '周期规则推算',
-              });
-              lgrSeq++;
-            }
+          if (showToastOnComplete) {
+            showToast(`同步成功：已加载 ${parsed.contests.length} 场赛程`, 'success');
           }
 
-          if (weekday === 0) {
-            sunCount++;
-            // 每周日 力扣周赛
-            list.push({
-              id: `gen-lcw-${key}-${d}`,
-              platform: 'leetcode',
-              title: `力扣第 ${lcWeeklySeq} 场周赛 (预计)`,
-              shortTitle: `力扣周赛 ${lcWeeklySeq}`,
-              startTime: `${dateStr}T10:30:00+08:00`,
-              durationMinutes: 90,
-              url: 'https://leetcode.cn/contest/',
-              tags: ['周赛', '周期预计'],
-              source: '周期规则推算',
-            });
-            lcWeeklySeq++;
-
-            // 每周日 牛客周赛
-            list.push({
-              id: `gen-ncw-${key}-${d}`,
-              platform: 'nowcoder',
-              title: `牛客周赛 Round ${ncWeeklySeq} (预计)`,
-              shortTitle: `牛客周赛 #${ncWeeklySeq}`,
-              startTime: `${dateStr}T19:00:00+08:00`,
-              durationMinutes: 120,
-              url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-              tags: ['周赛', '周期预计'],
-              source: '周期规则推算',
-            });
-            ncWeeklySeq++;
-          }
-
-          // 每月第一个周五 牛客小白月赛
-          if (weekday === 5 && d <= 7) {
-            list.push({
-              id: `gen-ncxb-${key}-${d}`,
-              platform: 'nowcoder',
-              title: `牛客小白月赛 ${125 + monthDiff} (预计)`,
-              shortTitle: `小白月赛 ${125 + monthDiff}`,
-              startTime: `${dateStr}T19:00:00+08:00`,
-              durationMinutes: 120,
-              url: 'https://ac.nowcoder.com/acm/contest/vip-index',
-              tags: ['小白月赛', '周期预计'],
-              source: '周期规则推算',
-            });
+          updateSyncUI();
+          renderAll();
+          return;
+        } catch (err) {
+          // 若是用户手动填了自定义 URL 且失败，明确提示原因
+          if (state.customJsonUrl && showToastOnComplete) {
+            showToast(`自定义源拉取失败（${err.message}），已切换至兜底模式`, 'error');
           }
         }
 
-        const normalized = list.map(normalizeContest).filter(Boolean);
-        state.generatedMonths[key] = normalized;
-        return normalized;
+        // 2. 主 JSON 源不可达时（如本地预览），降级到 Codeforces 官方 API + 本地内置赛程
+        state.primaryMode = 'fallback';
+        state.jsonContests = [];
+        state.jsonUpdatedAt = null;
+        state.jsonSources = null;
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+        try {
+          const res = await fetch('https://codeforces.com/api/contest.list?gym=false', {
+            signal: controller.signal,
+          });
+          clearTimeout(timeoutId);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.status === 'OK' && Array.isArray(data.result)) {
+              const nowSec = Math.floor(Date.now() / 1000);
+              state.cfLiveContests = data.result
+                .filter((c) => c.phase === 'BEFORE' || c.phase === 'CODING' || (c.startTimeSeconds && nowSec - c.startTimeSeconds < 45 * 86400))
+                .map((c) =>
+                  normalizeContest(
+                    {
+                      id: `cf-live-${c.id}`,
+                      platform: 'codeforces',
+                      name: c.name,
+                      startTimeMs: c.startTimeSeconds * 1000,
+                      durationMinutes: Math.round((c.durationSeconds || 7200) / 60),
+                      url: `https://codeforces.com/contest/${c.id}`,
+                    },
+                    'Codeforces 官方实时 API'
+                  )
+                )
+                .filter(Boolean);
+            }
+          }
+        } catch (e) {
+          clearTimeout(timeoutId);
+        }
+
+        state.lastSyncTime = new Date();
+        if (showToastOnComplete && !state.customJsonUrl) {
+          showToast('未检测到 ./data/contests.json，已启用 CF 实时接口 + 本地兜底赛程', 'info');
+        }
+
+        updateSyncUI();
+        renderAll();
       }
 
       // ============================================================
-      // 6. 合并所有来源的赛程（含去重逻辑）
+      // 6. 合并与筛选赛程
       // ============================================================
       function getAllContests() {
-        const baseNormalized = BASE_CONTESTS.map(normalizeContest).filter(Boolean);
-        const generated = ensureRecurringContestsForMonth(state.year, state.month);
-
-        const combined = [...baseNormalized, ...generated];
-
-        // 合并实时拉取的 Codeforces 赛程（若同时间段已有兜底 CF 赛程，优先保留实时数据）
-        const result = [...combined];
-        for (const liveCf of state.cfLiveContests) {
-          const dupIdx = result.findIndex(
-            (item) =>
-              item.platform === 'cf' &&
-              (item.title.toLowerCase() === liveCf.title.toLowerCase() ||
-                Math.abs(item.startMs - liveCf.startMs) < 3600000 * 3)
-          );
-          if (dupIdx !== -1) {
-            result[dupIdx] = liveCf;
-          } else {
-            result.push(liveCf);
+        let list = [];
+        if (state.primaryMode === 'json' && state.jsonContests.length > 0) {
+          list = [...state.jsonContests];
+        } else {
+          list = FALLBACK_CONTESTS.map((c) => normalizeContest(c, '内置兜底源')).filter(Boolean);
+          for (const liveCf of state.cfLiveContests) {
+            const dupIdx = list.findIndex(
+              (item) =>
+                item.platform === 'codeforces' &&
+                (item.title.toLowerCase() === liveCf.title.toLowerCase() ||
+                  Math.abs(item.startMs - liveCf.startMs) < 3600000 * 3)
+            );
+            if (dupIdx !== -1) list[dupIdx] = liveCf;
+            else list.push(liveCf);
           }
         }
 
-        // 合并用户自定义 JSON 数据源
-        for (const custom of state.customContests) {
-          const dupIdx = result.findIndex((item) => item.id === custom.id);
-          if (dupIdx !== -1) {
-            result[dupIdx] = custom;
-          } else {
-            result.push(custom);
-          }
+        // 按 id 去重并按开赛时间排序
+        const map = new Map();
+        for (const item of list) {
+          map.set(item.id, item);
         }
-
-        result.sort((a, b) => a.startMs - b.startMs);
-        return result;
+        return Array.from(map.values()).sort((a, b) => a.startMs - b.startMs);
       }
 
       function getFilteredMonthContests() {
@@ -1350,7 +1197,8 @@
           if (c.cstYear !== state.year || c.cstMonth !== state.month) return false;
           if (state.selectedPlatform !== 'all' && c.platform !== state.selectedPlatform) return false;
           if (q) {
-            const hay = `${c.title} ${c.shortTitle} ${PLATFORMS[c.platform].name} ${c.tags.join(' ')}`.toLowerCase();
+            const platName = PLATFORMS[c.platform]?.name || '';
+            const hay = `${c.title} ${c.shortTitle} ${platName} ${c.tags.join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1358,151 +1206,90 @@
       }
 
       // ============================================================
-      // 7. 实时同步 Codeforces API 与自定义 JSON 源
+      // 7. 同步状态 UI 更新
       // ============================================================
-      async function syncAllDataSources(showToastOnComplete = false) {
-        state.cfSyncStatus = 'loading';
-        updateSyncUI();
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 7500);
-
-        try {
-          const res = await fetch('https://codeforces.com/api/contest.list?gym=false', {
-            signal: controller.signal,
-          });
-          clearTimeout(timeoutId);
-
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (data.status !== 'OK' || !Array.isArray(data.result)) {
-            throw new Error('CF API 返回格式异常');
-          }
-
-          const nowSec = Math.floor(Date.now() / 1000);
-          // 仅保留未来比赛以及最近 45 天内的比赛，避免列表过于庞大
-          const relevant = data.result.filter(
-            (c) => c.phase === 'BEFORE' || c.phase === 'CODING' || (c.startTimeSeconds && nowSec - c.startTimeSeconds < 45 * 86400)
-          );
-
-          state.cfLiveContests = relevant
-            .map((c) => {
-              const tags = [];
-              if (/Div\. 1/i.test(c.name)) tags.push('Div. 1');
-              if (/Div\. 2/i.test(c.name)) tags.push('Div. 2');
-              if (/Div\. 3/i.test(c.name)) tags.push('Div. 3');
-              if (/Div\. 4/i.test(c.name)) tags.push('Div. 4');
-              if (/Educational/i.test(c.name)) tags.push('Edu');
-              if (tags.length === 0) tags.push(c.type || 'CF');
-
-              return normalizeContest({
-                id: `cf-live-${c.id}`,
-                platform: 'cf',
-                title: c.name,
-                startTime: c.startTimeSeconds * 1000,
-                durationMinutes: Math.round((c.durationSeconds || 7200) / 60),
-                url: `https://codeforces.com/contest/${c.id}`,
-                tags,
-                source: 'Codeforces 官方实时 API',
-              });
-            })
-            .filter(Boolean);
-
-          state.cfSyncStatus = 'live';
-          state.lastSyncTime = new Date();
-          if (showToastOnComplete) {
-            showToast(`Codeforces 实时同步成功，已获取 ${state.cfLiveContests.length} 场近期赛程`, 'success');
-          }
-        } catch (err) {
-          clearTimeout(timeoutId);
-          state.cfSyncStatus = 'fallback';
-          state.lastSyncTime = new Date();
-          if (showToastOnComplete) {
-            showToast('Codeforces 接口暂不可达，已自动启用本地兜底赛程', 'info');
-          }
-        }
-
-        // 若配置了自定义 JSON 源，则尝试拉取
-        if (state.customJsonUrl) {
-          await fetchCustomJsonSource(state.customJsonUrl, showToastOnComplete);
-        }
-
-        updateSyncUI();
-        renderAll();
-      }
-
-      async function fetchCustomJsonSource(url, notify = true) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const rawList = await res.json();
-          if (!Array.isArray(rawList)) throw new Error('JSON 根节点必须为数组');
-          const parsed = rawList
-            .map((item) => normalizeContest({ ...item, source: '自定义 JSON 源' }))
-            .filter(Boolean);
-          state.customContests = parsed;
-          if (notify) {
-            showToast(`已成功合并自定义数据源（共 ${parsed.length} 场比赛）`, 'success');
-          }
-        } catch (err) {
-          if (notify) {
-            showToast(`自定义数据源拉取失败：${err.message}`, 'error');
-          }
-        }
-      }
-
       function updateSyncUI() {
         const dot = document.getElementById('syncStatusDot');
         const mobileDot = document.getElementById('mobileSyncDot');
         const text = document.getElementById('syncStatusText');
         const summary = document.getElementById('syncSummaryBanner');
-        const cfPill = document.getElementById('cfApiStatusPill');
-        const otherPill = document.getElementById('otherPlatformStatusPill');
+        const primaryPill = document.getElementById('primarySourceStatusPill');
+        const activeUrlText = document.getElementById('activeSourceUrlText');
+        const updatedAtPill = document.getElementById('jsonUpdatedAtPill');
+        const perSourceWrap = document.getElementById('perSourceStatusWrap');
+        const perSourceGrid = document.getElementById('perSourceStatusGrid');
         const lastSyncEl = document.getElementById('lastSyncTimeText');
 
-        if (state.cfSyncStatus === 'loading') {
+        const activeUrl = state.customJsonUrl || DEFAULT_JSON_URL;
+        activeUrlText.textContent = activeUrl;
+
+        if (state.primaryMode === 'loading') {
           dot.className = 'w-2 h-2 rounded-full bg-amberAccent animate-pulse';
           mobileDot.className = 'w-2 h-2 rounded-full bg-amberAccent animate-pulse';
           text.textContent = '正在同步...';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent animate-pulse"></span> 正在尝试连接 Codeforces 官方接口...`;
-          cfPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
-          cfPill.textContent = '连接中...';
-        } else if (state.cfSyncStatus === 'live') {
+          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent animate-pulse"></span> 正在读取 ${escapeHtml(activeUrl)}...`;
+          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
+          primaryPill.textContent = '加载中...';
+          perSourceWrap.classList.add('hidden');
+        } else if (state.primaryMode === 'json') {
           dot.className = 'w-2 h-2 rounded-full bg-teaGreen';
           mobileDot.className = 'w-2 h-2 rounded-full bg-teaGreen';
-          text.textContent = 'CF 已实时同步';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teaGreen"></span> Codeforces 已实时同步（其余平台使用内置聚合源）`;
-          cfPill.className = 'px-2 py-0.5 rounded-full font-medium bg-teaSoft text-teaGreen';
-          cfPill.textContent = `实时已连接 (${state.cfLiveContests.length}场)`;
+          text.textContent = `已同步 (${state.jsonContests.length}场)`;
+          const updStr = state.jsonUpdatedAt ? ` · 数据更新于 ${formatCSTShortDate(Date.parse(state.jsonUpdatedAt))}` : '';
+          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teaGreen"></span> 已自动连接 JSON 聚合源（共 ${state.jsonContests.length} 场${updStr}）`;
+          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-teaSoft text-teaGreen';
+          primaryPill.textContent = `已连接 (${state.jsonContests.length}场)`;
+
+          if (state.jsonUpdatedAt) {
+            updatedAtPill.textContent = `JSON 更新于 ${formatCSTDateTime(Date.parse(state.jsonUpdatedAt))}`;
+          } else {
+            updatedAtPill.textContent = '';
+          }
+
+          if (state.jsonSources && typeof state.jsonSources === 'object') {
+            perSourceWrap.classList.remove('hidden');
+            perSourceGrid.innerHTML = Object.entries(state.jsonSources)
+              .map(([name, info]) => {
+                const ok = info && info.ok;
+                const badgeClass = ok
+                  ? 'bg-teaSoft text-teaGreen border-[#CFE2D5]'
+                  : 'bg-[#FCEEEB] text-[#A63D2D] border-[#F2CCC5]';
+                const label = ok ? `${info.count} 场` : '抓取异常';
+                return `
+                  <div class="p-2.5 rounded-xl bg-paper border border-warmBorder flex items-center justify-between gap-2">
+                    <span class="font-medium text-charcoal truncate">${escapeHtml(name)}</span>
+                    <span class="px-1.5 py-0.5 rounded-md border text-[11px] font-mono shrink-0 ${badgeClass}">${label}</span>
+                  </div>
+                `;
+              })
+              .join('');
+          } else {
+            perSourceWrap.classList.add('hidden');
+          }
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-amberAccent';
           mobileDot.className = 'w-2 h-2 rounded-full bg-amberAccent';
-          text.textContent = '本地兜底模式';
-          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span> 当前使用本地聚合兜底赛程（点击右上角可重试或配置 JSON 源）`;
-          cfPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
-          cfPill.textContent = '本地兜底模式';
-        }
-
-        if (state.customContests.length > 0) {
-          otherPill.textContent = `已接入自定义源 (+${state.customContests.length})`;
-        } else {
-          otherPill.textContent = '内置同步源';
+          text.textContent = '兜底模式';
+          const cfHint = state.cfLiveContests.length > 0 ? `CF 实时 (${state.cfLiveContests.length}场) + ` : '';
+          summary.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span> 本地预览/兜底模式（${cfHint}内置八大平台示例赛程）`;
+          primaryPill.className = 'px-2 py-0.5 rounded-full font-medium bg-amberSoft text-amberAccent';
+          primaryPill.textContent = '未检测到 JSON，已降级';
+          updatedAtPill.textContent = '';
+          perSourceWrap.classList.add('hidden');
         }
 
         if (state.lastSyncTime) {
           const t = getCSTDateParts(state.lastSyncTime);
-          lastSyncEl.textContent = `上次同步：${pad2(t.hour)}:${pad2(t.minute)}:${pad2(t.second)}`;
+          lastSyncEl.textContent = `上次检测：${pad2(t.hour)}:${pad2(t.minute)}:${pad2(t.second)}`;
         }
       }
 
       // ============================================================
-      // 8. 下一场比赛倒计时横幅渲染与每秒刷新
+      // 8. 下一场比赛倒计时横幅
       // ============================================================
       function updateNextContestBanner() {
         const all = getAllContests();
         const nowMs = Date.now();
-
-        // 优先展示正在进行的比赛，否则展示距离现在最近的一场未来比赛
         const live = all.find((c) => nowMs >= c.startMs && nowMs <= c.endMs);
         const upcoming = all.find((c) => c.startMs > nowMs);
         const target = live || upcoming || all[all.length - 1];
@@ -1510,7 +1297,7 @@
         state.heroContest = target;
         if (!target) return;
 
-        const plat = PLATFORMS[target.platform];
+        const plat = PLATFORMS[target.platform] || PLATFORMS.codeforces;
         const heroBadgeLabel = document.getElementById('heroBadgeLabel');
         const heroPlatformBadge = document.getElementById('heroPlatformBadge');
         const heroTitle = document.getElementById('heroContestTitle');
@@ -1552,8 +1339,7 @@
         const diffMs = isLive ? target.endMs - nowMs : target.startMs - nowMs;
 
         if (diffMs <= 0) {
-          // 状态发生切换，重新挑选目标比赛
-          updateNextContestBanner();
+          el.textContent = '00:00:00';
           return;
         }
 
@@ -1563,11 +1349,9 @@
         const mins = Math.floor((totalSec % 3600) / 60);
         const secs = totalSec % 60;
 
-        if (days > 0) {
-          el.textContent = `${days}天 ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
-        } else {
-          el.textContent = `${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
-        }
+        el.textContent = days > 0
+          ? `${days}天 ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`
+          : `${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
       }
 
       // ============================================================
@@ -1592,10 +1376,7 @@
           const styleAttr = active
             ? `background-color: ${p.pillBg}; color: ${p.pillText}; border-color: ${p.pillBg};`
             : `background-color: #FFFFFF; color: #2C2925; border-color: #E8E2D9;`;
-
-          const countBg = active
-            ? 'bg-white/20 text-white'
-            : 'bg-ivory text-mutedInk';
+          const countBg = active ? 'bg-white/20 text-white' : 'bg-ivory text-mutedInk';
 
           return `
             <button
@@ -1622,14 +1403,11 @@
       function renderCalendarView(contests) {
         const grid = document.getElementById('calendarGrid');
         const firstDayOfMonth = new Date(`${state.year}-${pad2(state.month)}-01T12:00:00+08:00`);
-        // 周一为第一列：周一=0, 周二=1, ..., 周日=6
         const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
         const daysInMonth = new Date(state.year, state.month, 0).getDate();
         const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
-
         const todayParts = getCSTDateParts(new Date());
 
-        // 按日期分组比赛
         const byDay = {};
         for (const c of contests) {
           if (!byDay[c.cstDay]) byDay[c.cstDay] = [];
@@ -1658,7 +1436,7 @@
 
           const pillsHtml = visibleContests
             .map((c) => {
-              const p = PLATFORMS[c.platform];
+              const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
               const status = getContestStatus(c);
               const opacityClass = status === 'ended' ? 'opacity-65 hover:opacity-100' : '';
               return `
@@ -1694,9 +1472,7 @@
                   type="button"
                   data-day-more="${dayNum}"
                   class="day-more-btn inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold transition ${
-                    isToday
-                      ? 'bg-amberAccent text-white shadow-sm'
-                      : 'text-charcoal hover:bg-warmHover'
+                    isToday ? 'bg-amberAccent text-white shadow-sm' : 'text-charcoal hover:bg-warmHover'
                   }"
                 >
                   ${dayNum}
@@ -1719,7 +1495,6 @@
 
         grid.innerHTML = html;
 
-        // 绑定比赛胶囊点击事件
         grid.querySelectorAll('.contest-pill-btn').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1728,14 +1503,11 @@
           });
         });
 
-        // 绑定查看当日全部比赛事件
         grid.querySelectorAll('.day-more-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const d = Number(btn.dataset.dayMore);
             const list = byDay[d] || [];
-            if (list.length > 0) {
-              openDayModal(d, list);
-            }
+            if (list.length > 0) openDayModal(d, list);
           });
         });
       }
@@ -1778,7 +1550,7 @@
           .map((g) => {
             const cardsHtml = g.items
               .map((c) => {
-                const p = PLATFORMS[c.platform];
+                const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
                 const status = getContestStatus(c, nowMs);
                 const statusPill =
                   status === 'live'
@@ -1798,10 +1570,7 @@
                         ${statusPill}
                         ${c.tags
                           .slice(0, 3)
-                          .map(
-                            (tag) =>
-                              `<span class="px-2 py-0.5 rounded-md bg-ivory border border-warmBorder text-[11px] text-mutedInk">${escapeHtml(tag)}</span>`
-                          )
+                          .map((tag) => `<span class="px-2 py-0.5 rounded-md bg-ivory border border-warmBorder text-[11px] text-mutedInk">${escapeHtml(tag)}</span>`)
                           .join('')}
                       </div>
 
@@ -1855,7 +1624,6 @@
           })
           .join('');
 
-        // 绑定详情与导出事件
         container.querySelectorAll('.list-detail-trigger').forEach((el) => {
           el.addEventListener('click', () => {
             const c = contests.find((item) => item.id === el.dataset.openDetail);
@@ -1872,10 +1640,8 @@
       }
 
       function renderAll() {
-        // 更新顶部月份标题
         document.getElementById('currentMonthLabel').textContent = `${state.year}年${state.month}月`;
 
-        // 更新视图切换按钮样式
         const calBtn = document.getElementById('calendarViewBtn');
         const listBtn = document.getElementById('listViewBtn');
         const calContainer = document.getElementById('calendarViewContainer');
@@ -1896,7 +1662,6 @@
         renderPlatformFilterBar();
         const filtered = getFilteredMonthContests();
 
-        // 更新本月数量摘要
         const platLabel = state.selectedPlatform === 'all' ? '全平台' : PLATFORMS[state.selectedPlatform].name;
         document.getElementById('monthSummaryText').textContent = `${state.year}年${state.month}月 · ${platLabel}共 ${filtered.length} 场比赛`;
 
@@ -1910,11 +1675,11 @@
       }
 
       // ============================================================
-      // 10. 弹窗控制、.ics 日历导出、一键复制赛程与 Toast 提示
+      // 10. 弹窗、.ics 导出、一键复制与 Toast 提示
       // ============================================================
       function openContestModal(contest) {
         state.activeModalContest = contest;
-        const p = PLATFORMS[contest.platform];
+        const p = PLATFORMS[contest.platform] || PLATFORMS.codeforces;
         const status = getContestStatus(contest);
 
         const platBadge = document.getElementById('modalPlatformBadge');
@@ -1937,10 +1702,7 @@
 
         document.getElementById('modalTitle').textContent = contest.title;
         document.getElementById('modalTags').innerHTML = contest.tags
-          .map(
-            (t) =>
-              `<span class="px-2.5 py-0.5 rounded-lg bg-ivory border border-warmBorder text-xs text-mutedInk">${escapeHtml(t)}</span>`
-          )
+          .map((t) => `<span class="px-2.5 py-0.5 rounded-lg bg-ivory border border-warmBorder text-xs text-mutedInk">${escapeHtml(t)}</span>`)
           .join('');
 
         document.getElementById('modalStartTime').textContent = formatCSTDateTime(contest.startMs);
@@ -1966,7 +1728,7 @@
 
         listEl.innerHTML = contests
           .map((c) => {
-            const p = PLATFORMS[c.platform];
+            const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
             return `
               <button
                 type="button"
@@ -2020,9 +1782,6 @@
         modal.classList.remove('flex');
       }
 
-      /**
-       * 生成并下载标准 RFC 5545 .ics 日历文件
-       */
       function downloadICS(contest) {
         const toICSDateUTC = (ms) => {
           const d = new Date(ms);
@@ -2045,7 +1804,7 @@
             .replace(/,/g, '\\,')
             .replace(/;/g, '\\;');
 
-        const p = PLATFORMS[contest.platform];
+        const p = PLATFORMS[contest.platform] || PLATFORMS.codeforces;
         const icsContent = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
@@ -2083,9 +1842,6 @@
         showToast(`已导出日历提醒：${contest.shortTitle}.ics`, 'success');
       }
 
-      /**
-       * 一键复制本月赛程（适配微信/QQ群聊排版）
-       */
       function copyMonthlySchedule() {
         const contests = getFilteredMonthContests();
         if (contests.length === 0) {
@@ -2100,18 +1856,15 @@
         ];
 
         for (const c of contests) {
-          const p = PLATFORMS[c.platform];
+          const p = PLATFORMS[c.platform] || PLATFORMS.codeforces;
           lines.push(`• ${formatCSTShortDate(c.startMs)} | [${p.name}] ${c.title} (${formatDuration(c.durationMinutes)})`);
         }
 
         lines.push('--------------------------------');
         lines.push('💡 以上时间均为北京时间 (UTC+8)');
 
-        const text = lines.join('\n');
-
-        // 使用兼容 iframe 的 execCommand 复制方案
         const textarea = document.createElement('textarea');
-        textarea.value = text;
+        textarea.value = lines.join('\n');
         textarea.setAttribute('readonly', '');
         textarea.style.position = 'fixed';
         textarea.style.left = '-9999px';
@@ -2142,7 +1895,6 @@
           error: 'bg-[#7A1E2A] text-white border-red-400/50',
           info: 'bg-charcoal text-ivory border-amberAccent/50',
         };
-
         const dotColor = {
           success: 'bg-emerald-400',
           error: 'bg-red-300',
@@ -2171,10 +1923,9 @@
       }
 
       // ============================================================
-      // 11. 事件绑定与初始化启动
+      // 11. 事件绑定与初始化
       // ============================================================
       function bindEvents() {
-        // 月份导航
         document.getElementById('prevMonthBtn').addEventListener('click', () => {
           state.month--;
           if (state.month < 1) {
@@ -2201,7 +1952,6 @@
           showToast(`已回到本月（${state.year}年${state.month}月）`, 'info');
         });
 
-        // 视图切换
         document.getElementById('calendarViewBtn').addEventListener('click', () => {
           state.viewMode = 'calendar';
           renderAll();
@@ -2212,7 +1962,6 @@
           renderAll();
         });
 
-        // 搜索框
         const searchInput = document.getElementById('searchInput');
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         searchInput.addEventListener('input', (e) => {
@@ -2228,15 +1977,12 @@
           renderAll();
         });
 
-        // 一键复制
         document.getElementById('copyScheduleBtn').addEventListener('click', copyMonthlySchedule);
 
-        // Hero 卡片导出 .ics
         document.getElementById('heroIcsBtn').addEventListener('click', () => {
           if (state.heroContest) downloadICS(state.heroContest);
         });
 
-        // 比赛详情弹窗
         document.getElementById('closeContestModal').addEventListener('click', closeContestModal);
         document.getElementById('contestModal').addEventListener('click', (e) => {
           if (e.target.id === 'contestModal') closeContestModal();
@@ -2245,13 +1991,11 @@
           if (state.activeModalContest) downloadICS(state.activeModalContest);
         });
 
-        // 单日全部比赛弹窗
         document.getElementById('closeDayModal').addEventListener('click', closeDayModal);
         document.getElementById('dayModal').addEventListener('click', (e) => {
           if (e.target.id === 'dayModal') closeDayModal();
         });
 
-        // 同步与数据源弹窗
         document.getElementById('syncModalBtn').addEventListener('click', openSyncModal);
         document.getElementById('mobileSyncBtn').addEventListener('click', openSyncModal);
         document.getElementById('closeSyncModal').addEventListener('click', closeSyncModal);
@@ -2263,22 +2007,24 @@
           syncAllDataSources(true);
         });
 
-        document.getElementById('saveCustomUrlBtn').addEventListener('click', async () => {
-          const inputVal = document.getElementById('customJsonUrlInput').value.trim();
-          state.customJsonUrl = inputVal;
-          if (inputVal) {
-            localStorage.setItem('algocal_custom_json_url', inputVal);
-            await fetchCustomJsonSource(inputVal, true);
+        document.getElementById('saveCustomUrlBtn').addEventListener('click', () => {
+          const val = document.getElementById('customJsonUrlInput').value.trim();
+          state.customJsonUrl = val;
+          if (val) {
+            localStorage.setItem('algocal_custom_json_url', val);
           } else {
             localStorage.removeItem('algocal_custom_json_url');
-            state.customContests = [];
-            showToast('已清除自定义数据源配置', 'info');
           }
-          updateSyncUI();
-          renderAll();
+          syncAllDataSources(true);
         });
 
-        // ESC 键关闭弹窗
+        document.getElementById('resetDefaultUrlBtn').addEventListener('click', () => {
+          state.customJsonUrl = '';
+          localStorage.removeItem('algocal_custom_json_url');
+          document.getElementById('customJsonUrlInput').value = '';
+          syncAllDataSources(true);
+        });
+
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeContestModal();
@@ -2288,13 +2034,10 @@
         });
       }
 
-      // 页面初始化
       function init() {
         bindEvents();
         renderAll();
-        // 启动每秒倒计时刷新
         setInterval(tickHeroCountdown, 1000);
-        // 自动尝试实时同步 Codeforces 接口
         syncAllDataSources(false);
       }
 
