@@ -97,14 +97,40 @@ def fetch_atcoder():
 
 
 def fetch_luogu():
-    """洛谷公开赛 JSON 接口"""
-    url = "https://www.luogu.com.cn/contest/list?page=1&_contentOnly=1"
-    headers = {**HEADERS, "x-luogu-type": "content-only"}
-    resp = requests.get(url, headers=headers, timeout=TIMEOUT)
-    resp.raise_for_status()
-    data = resp.json()
+    """洛谷公开赛：兼容 JSON 接口、新版 lentille-context 与旧版 _feInjection"""
+    from urllib.parse import unquote
 
-    items = data.get("currentData", {}).get("contests", {}).get("result", [])
+    headers = {
+        **HEADERS,
+        "Referer": "https://www.luogu.com.cn/",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    resp = requests.get(
+        "https://www.luogu.com.cn/contest/list?page=1",
+        headers=headers,
+        timeout=TIMEOUT,
+    )
+    resp.raise_for_status()
+    html = resp.text
+
+    items = []
+    # 方式 1：洛谷新版页面内置 JSON (lentille-context)
+    soup = BeautifulSoup(html, "html.parser")
+    script_tag = soup.find("script", id="lentille-context")
+    if script_tag and script_tag.string:
+        data = json.loads(script_tag.string)
+        items = data.get("data", {}).get("contests", {}).get("result", [])
+
+    # 方式 2：洛谷旧版页面内置 JSON (window._feInjection)
+    if not items:
+        m = re.search(r'decodeURIComponent\("([^"]+)"\)', html)
+        if m:
+            data = json.loads(unquote(m.group(1)))
+            items = data.get("currentData", {}).get("contests", {}).get("result", [])
+
+    if not items:
+        raise RuntimeError("未从洛谷页面提取到赛程数据（可能触发海外IP验证）")
+
     now_ts = int(datetime.now(timezone.utc).timestamp())
     min_ts = now_ts - 15 * 86400
 
