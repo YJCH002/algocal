@@ -3,6 +3,7 @@ import os
 import re
 from datetime import datetime, timezone, timedelta
 from html import unescape
+from urllib.parse import unquote
 import requests
 from bs4 import BeautifulSoup
 
@@ -32,7 +33,6 @@ def fetch_codeforces():
         return []
 
     now_ts = int(datetime.now(timezone.utc).timestamp())
-    # 保留过去 15 天到未来所有已公布的比赛，方便查看完整月历
     min_ts = now_ts - 15 * 86400
     contests = []
     for item in data.get("result", []):
@@ -59,7 +59,6 @@ def fetch_atcoder():
     soup = BeautifulSoup(resp.text, "html.parser")
 
     contests = []
-    # 同时解析进行中与即将开始的比赛表
     for table_id in ("contest-table-action", "contest-table-upcoming"):
         table = soup.find("div", id=table_id)
         if not table:
@@ -74,11 +73,9 @@ def fetch_atcoder():
             if not link_tag:
                 continue
 
-            # 格式示例: 2026-12-05 21:00:00+0900
             dt = datetime.strptime(time_text, "%Y-%m-%d %H:%M:%S%z")
             start_ts = int(dt.timestamp())
 
-            # 时长格式示例: 01:40
             h, m = map(int, dur_text.split(":"))
             duration_min = h * 60 + m
 
@@ -97,9 +94,7 @@ def fetch_atcoder():
 
 
 def fetch_luogu():
-    """洛谷公开赛：兼容 JSON 接口、新版 lentille-context 与旧版 _feInjection"""
-    from urllib.parse import unquote
-
+    """洛谷公开赛：兼容新版 lentille-context 与旧版 _feInjection"""
     headers = {
         **HEADERS,
         "Referer": "https://www.luogu.com.cn/",
@@ -114,14 +109,12 @@ def fetch_luogu():
     html = resp.text
 
     items = []
-    # 方式 1：洛谷新版页面内置 JSON (lentille-context)
     soup = BeautifulSoup(html, "html.parser")
     script_tag = soup.find("script", id="lentille-context")
     if script_tag and script_tag.string:
         data = json.loads(script_tag.string)
         items = data.get("data", {}).get("contests", {}).get("result", [])
 
-    # 方式 2：洛谷旧版页面内置 JSON (window._feInjection)
     if not items:
         m = re.search(r'decodeURIComponent\("([^"]+)"\)', html)
         if m:
@@ -182,158 +175,4 @@ def fetch_nowcoder():
             "platform": "nowcoder",
             "name": info.get("contestName", f"牛客竞赛 #{cid}"),
             "startTime": to_iso_cn(start_ts),
-            "startTimeMs": start_ms,
-            "durationMinutes": max(0, duration_min),
-            "url": f"https://ac.nowcoder.com/acm/contest/{cid}",
-        })
-    return contests
-
-
-def fetch_leetcode():
-    """力扣 GraphQL 接口"""
-    url = "https://leetcode.cn/graphql"
-    payload = {
-        "query": """
-        query {
-            contestUpcomingContests {
-                title
-                titleSlug
-                startTime
-                duration
-            }
-        }
-        """
-    }
-    resp = requests.post(
-        url,
-        json=payload,
-        headers={**HEADERS, "Content-Type": "application/json"},
-        timeout=TIMEOUT,
-    )
-    resp.raise_for_status()
-    items = resp.json().get("data", {}).get("contestUpcomingContests", [])
-
-    contests = []
-    for item in items:
-        start_ts = item["startTime"]
-        contests.append({
-            "id": f"lc-{item['titleSlug']}",
-            "platform": "leetcode",
-            "name": item["title"],
-            "startTime": to_iso_cn(start_ts),
-            "startTimeMs": start_ts * 1000,
-            "durationMinutes": item.get("duration", 5400) // 60,
-            "url": f"https://leetcode.cn/contest/{item['titleSlug']}/",
-        })
-    return contests
-def fetch_acgo():
-    """ACGO 公开竞赛列表（接口变动时自动降级，不影响其他平台）"""
-    url = "https://www.acgo.cn/api/v1/contest/list"
-    params = {"page": 1, "pageSize": 20}
-    resp = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
-    resp.raise_for_status()
-    payload = resp.json()
-
-    items = payload.get("data", {}).get("list", [])
-    now_ts = int(datetime.now(timezone.utc).timestamp())
-    min_ts = now_ts - 15 * 86400
-
-    contests = []
-    for item in items:
-        cid = item.get("id") or item.get("contestId")
-        start_raw = item.get("startTime")
-        end_raw = item.get("endTime")
-        if not cid or not start_raw:
-            continue
-
-        # 兼容秒级或毫秒级时间戳
-        start_ts = int(start_raw // 1000) if start_raw > 1e12 else int(start_raw)
-        end_ts = (
-            (int(end_raw // 1000) if end_raw > 1e12 else int(end_raw))
-            if end_raw
-            else start_ts + 7200
-        )
-        if start_ts < min_ts:
-            continue
-
-        contests.append({
-            "id": f"acgo-{cid}",
-            "platform": "acgo",
-            "name": item.get("title") or item.get("name") or f"ACGO 竞赛 #{cid}",
-            "startTime": to_iso_cn(start_ts),
-            "startTimeMs": start_ts * 1000,
-            "durationMinutes": max(0, (end_ts - start_ts) // 60),
-            "url": f"https://www.acgo.cn/contest/{cid}",
-        })
-    return contests
-
-
-def load_custom_contests():
-    """读取本地维护的 GESP / CSP / 自定义模拟赛排期"""
-    path = os.path.join("data", "custom_contests.json")
-    if not os.path.exists(path):
-        return []
-
-    with open(path, "r", encoding="utf-8") as f:
-        raw_list = json.load(f)
-
-    contests = []
-    for item in raw_list:
-        dt = datetime.fromisoformat(item["startTime"])
-        start_ms = int(dt.timestamp() * 1000)
-        contests.append({
-            "id": item["id"],
-            "platform": item["platform"],
-            "name": item["name"],
-            "startTime": item["startTime"],
-            "startTimeMs": start_ms,
-            "durationMinutes": item.get("durationMinutes", 120),
-            "url": item.get("url", ""),
-        })
-    return contests
-
-def main():
-    fetchers = [
-        ("Codeforces", fetch_codeforces),
-        ("AtCoder", fetch_atcoder),
-        ("洛谷", fetch_luogu),
-        ("牛客", fetch_nowcoder),
-        ("力扣", fetch_leetcode),
-        ("ACGO", fetch_acgo),
-        ("GESP/CSP/自定义", load_custom_contests),
-    ]
-
-    all_contests = []
-    status = {}
-
-    for label, fn in fetchers:
-        try:
-            res = fn()
-            all_contests.extend(res)
-            status[label] = {"ok": True, "count": len(res)}
-            print(f"[OK] {label}: {len(res)} contests")
-        except Exception as e:
-            status[label] = {"ok": False, "error": str(e)}
-            print(f"[ERR] {label}: {e}")
-
-    # 去重并按开始时间排序
-    dedup = {c["id"]: c for c in all_contests}
-    sorted_contests = sorted(dedup.values(), key=lambda x: x["startTimeMs"])
-
-    os.makedirs("data", exist_ok=True)
-    output = {
-        "updatedAt": datetime.now(TZ_CN).isoformat(),
-        "sources": status,
-        "contests": sorted_contests,
-    }
-    with open("data/contests.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-    print(f"Total saved: {len(sorted_contests)} contests -> data/contests.json")
-
-
-if __name__ == "__main__":
-    main()
-
-
-
+            "startTime
