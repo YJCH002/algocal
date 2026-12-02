@@ -175,4 +175,170 @@ def fetch_nowcoder():
             "platform": "nowcoder",
             "name": info.get("contestName", f"牛客竞赛 #{cid}"),
             "startTime": to_iso_cn(start_ts),
-            "startTime
+            "duration": duration_min,
+            "url": f"https://ac.nowcoder.com/acm/contest/{cid}",
+            "tiers": classify_tiers("nowcoder", name),
+        })
+    return contests
+
+
+def fetch_leetcode() -> list:
+    payload = {
+        "operationName": "contestUpcomingContests",
+        "variables": {},
+        "query": """
+            query contestUpcomingContests {
+                contestUpcomingContests {
+                    title
+                    titleSlug
+                    startTime
+                    duration
+                }
+            }
+        """,
+    }
+    data = http_post_json(
+        "https://leetcode.cn/graphql",
+        payload,
+        extra_headers={"Referer": "https://leetcode.cn/contest/"},
+    )
+    items = data.get("data", {}).get("contestUpcomingContests") or []
+
+    contests = []
+    for item in items:
+        start_ts = item.get("startTime")
+        slug = item.get("titleSlug")
+        if not start_ts or not slug:
+            continue
+        if not (WINDOW_START <= start_ts <= WINDOW_END):
+            continue
+        title = item.get("title", slug)
+        duration_min = max(1, int(item.get("duration", 5400) // 60))
+        contests.append({
+            "id": f"lc-{slug}",
+            "platform": "leetcode",
+            "name": title,
+            "startTime": to_iso_cn(start_ts),
+            "duration": duration_min,
+            "url": f"https://leetcode.cn/contest/{slug}/",
+            "tiers": classify_tiers("leetcode", title),
+        })
+    return contests
+
+
+def get_official_exams() -> list:
+    """CCF GESP 与 CSP-J/S 官方认证/考试日程"""
+    return [
+        {
+            "id": "gesp-2026-12-low",
+            "platform": "gesp",
+            "name": "CCF GESP 第16次认证（1-4级）",
+            "startTime": "2026-12-26T09:30:00+08:00",
+            "duration": 120,
+            "url": "https://gesp.ccf.org.cn/",
+            "tiers": ["CSP-J"],
+            "isOfficial": True,
+        },
+        {
+            "id": "gesp-2026-12-high",
+            "platform": "gesp",
+            "name": "CCF GESP 第16次认证（5-8级）",
+            "startTime": "2026-12-26T13:30:00+08:00",
+            "duration": 180,
+            "url": "https://gesp.ccf.org.cn/",
+            "tiers": ["CSP-J", "J高分/S组"],
+            "isOfficial": True,
+        },
+        {
+            "id": "gesp-2027-03-low",
+            "platform": "gesp",
+            "name": "CCF GESP 2027年3月认证（1-4级·预计）",
+            "startTime": "2027-03-27T09:30:00+08:00",
+            "duration": 120,
+            "url": "https://gesp.ccf.org.cn/",
+            "tiers": ["CSP-J"],
+            "isOfficial": True,
+        },
+        {
+            "id": "gesp-2027-03-high",
+            "platform": "gesp",
+            "name": "CCF GESP 2027年3月认证（5-8级·预计）",
+            "startTime": "2027-03-27T13:30:00+08:00",
+            "duration": 180,
+            "url": "https://gesp.ccf.org.cn/",
+            "tiers": ["CSP-J", "J高分/S组"],
+            "isOfficial": True,
+        },
+        {
+            "id": "csp-2027-r1",
+            "platform": "csp",
+            "name": "CSP-J/S 2027 第一轮（初赛·待定）",
+            "startTime": "2027-09-18T09:30:00+08:00",
+            "duration": 120,
+            "url": "https://cspsjtest.noi.cn/",
+            "tiers": ["CSP-J", "J高分/S组", "S组高分"],
+            "isOfficial": True,
+        },
+        {
+            "id": "csp-2027-r2",
+            "platform": "csp",
+            "name": "CSP-J/S 2027 第二轮（复赛·待定）",
+            "startTime": "2027-10-23T08:30:00+08:00",
+            "duration": 210,
+            "url": "https://cspsjtest.noi.cn/",
+            "tiers": ["CSP-J", "J高分/S组", "S组高分", "NOIP"],
+            "isOfficial": True,
+        },
+    ]
+
+
+def main():
+    fetchers = [
+        ("codeforces", "Codeforces", fetch_codeforces),
+        ("atcoder", "AtCoder", fetch_atcoder),
+        ("luogu", "洛谷", fetch_luogu),
+        ("nowcoder", "牛客", fetch_nowcoder),
+        ("leetcode", "力扣", fetch_leetcode),
+    ]
+
+    all_contests = []
+    sources = {}
+
+    for key, label, fn in fetchers:
+        try:
+            items = fn()
+            # 严格过滤 ACGO
+            items = [c for c in items if str(c.get("platform", "")).lower() != "acgo"]
+            all_contests.extend(items)
+            sources[key] = {"label": label, "ok": True, "count": len(items), "error": ""}
+            print(f"[OK] {label}: {len(items)} contests")
+        except Exception as exc:
+            sources[key] = {"label": label, "ok": False, "count": 0, "error": str(exc)[:180]}
+            print(f"[WARN] {label} failed: {exc}")
+
+    official = get_official_exams()
+    all_contests.extend(official)
+    sources["official"] = {"label": "GESP / CSP", "ok": True, "count": len(official), "error": ""}
+
+    # 按 id 去重并按开始时间排序
+    dedup = {}
+    for c in all_contests:
+        dedup[c["id"]] = c
+    merged = sorted(dedup.values(), key=lambda x: x["startTime"])
+
+    os.makedirs("data", exist_ok=True)
+    out_path = os.path.join("data", "contests.json")
+    payload = {
+        "updatedAt": to_iso_cn(int(time.time())),
+        "sources": sources,
+        "contests": merged,
+    }
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    print(f"Saved {len(merged)} contests to {out_path}")
+
+
+if __name__ == "__main__":
+    main()
