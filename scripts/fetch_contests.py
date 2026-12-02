@@ -3,7 +3,9 @@
 """
 AlgoCal · 算法竞赛日历数据抓取脚本
 抓取平台：Codeforces / AtCoder / 洛谷 / 牛客 / 力扣（不含 ACGO）
-并合并官方 CCF GESP 与 CSP-J/S 认证时间表，输出至 data/contests.json
+自动过滤非 C++ 赛事（如 Kotlin Heroes、Q#）、华为挑战赛及超长多日赛
+自动合并官方 CCF GESP 与 CSP-J/S 日程，以及 data/custom_contests.json 自定义赛程
+输出至 data/contests.json
 """
 
 import json
@@ -32,6 +34,20 @@ NOW_TS = int(time.time())
 WINDOW_START = NOW_TS - 30 * 86400
 WINDOW_END = NOW_TS + 120 * 86400
 
+CUSTOM_CONTESTS_PATH = os.path.join("data", "custom_contests.json")
+
+# Codeforces 黑名单关键词（全小写匹配）：剔除非 C++ 语言赛、华为挑战赛、多日练习场等
+CF_EXCLUDE_KEYWORDS = (
+    "kotlin",            # Kotlin Heroes（仅限 Kotlin 语言）
+    "huawei",            # 华为挑战赛
+    "online challenge",  # ICPC / 赞助商多日工程优化挑战赛
+    "practice",          # 多日练习场
+    "q#",                # 微软量子计算语言赛
+)
+
+# Codeforces 常规赛最大时长上限（秒）：超过 12 小时的多日马拉松/工程赛不展示
+CF_MAX_DURATION_SEC = 12 * 3600
+
 
 def to_iso_cn(ts_seconds: int) -> str:
     return datetime.fromtimestamp(int(ts_seconds), tz=TZ_CN).isoformat()
@@ -40,7 +56,19 @@ def to_iso_cn(ts_seconds: int) -> str:
 def classify_tiers(platform: str, name: str) -> list:
     low = name.lower()
 
+    if platform == "gesp":
+        if any(k in low for k in ["1-4", "1～4", "入门"]):
+            return ["CSP-J"]
+        return ["CSP-J", "J高分/S组"]
+
+    if platform == "csp":
+        if any(k in low for k in ["复赛", "第二轮"]):
+            return ["CSP-J", "J高分/S组", "S组高分", "NOIP"]
+        return ["CSP-J", "J高分/S组", "S组高分"]
+
     if platform == "codeforces":
+        if any(k in low for k in ["icpc", "ccpc", "challenge", "huawei", "marathon"]):
+            return ["NOIP", "NOI"]
         if "div. 4" in low or "div.4" in low:
             return ["CSP-J", "J高分/S组"]
         if "div. 3" in low or "div.3" in low:
@@ -88,7 +116,17 @@ def classify_tiers(platform: str, name: str) -> list:
     return ["CSP-J", "J高分/S组"]
 
 
-def build_contest(cid, platform, name, start_ts, duration_min, url, tiers=None, is_official=False):
+def build_contest(
+    cid,
+    platform,
+    name,
+    start_ts,
+    duration_min,
+    url,
+    tiers=None,
+    is_official=False,
+    source="聚合数据源",
+):
     dur = max(1, int(duration_min))
     item = {
         "id": cid,
@@ -100,14 +138,31 @@ def build_contest(cid, platform, name, start_ts, duration_min, url, tiers=None, 
         "durationMinutes": dur,
         "url": url,
         "tiers": tiers if tiers is not None else classify_tiers(platform, name),
+        "source": source,
     }
     if is_official:
         item["isOfficial"] = True
     return item
 
 
+def is_acgo_item(item: dict) -> bool:
+    hay = " ".join(
+        str(item.get(k, "")) for k in ("platform", "name", "title", "url", "source")
+    ).lower()
+    return "acgo" in hay
+
+
+def should_skip_cf_contest(name: str, duration_sec: int) -> bool:
+    low = str(name or "").lower()
+    if any(kw in low for kw in CF_EXCLUDE_KEYWORDS):
+        return True
+    if duration_sec > CF_MAX_DURATION_SEC:
+        return True
+    return False
+
+
 def fetch_codeforces():
-    """Codeforces 官方 API"""
+    """Codeforces 官方 API（过滤非 C++ 赛事、华为挑战赛及超长多日赛）"""
     url = "https://codeforces.com/api/contest.list?gym=false"
     resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     resp.raise_for_status()
@@ -120,14 +175,22 @@ def fetch_codeforces():
         start_ts = item.get("startTimeSeconds")
         if not start_ts or not (WINDOW_START <= start_ts <= WINDOW_END):
             continue
+
+        name = item.get("name", f"Codeforces #{item['id']}")
+        duration_sec = item.get("durationSeconds", 7200)
+
+        if should_skip_cf_contest(name, duration_sec):
+            continue
+
         contests.append(
             build_contest(
                 cid=f"cf-{item['id']}",
                 platform="codeforces",
-                name=item["name"],
+                name=name,
                 start_ts=start_ts,
-                duration_min=item.get("durationSeconds", 7200) // 60,
+                duration_min=duration_sec // 60,
                 url=f"https://codeforces.com/contest/{item['id']}",
+                source="Codeforces API",
             )
         )
     return contests
@@ -182,6 +245,7 @@ def fetch_atcoder():
                     start_ts=start_ts,
                     duration_min=duration_min,
                     url=f"https://atcoder.jp{href}",
+                    source="AtCoder 官网",
                 )
             )
     return contests
@@ -232,6 +296,7 @@ def fetch_luogu():
                 start_ts=start_ts,
                 duration_min=max(1, (end_ts - start_ts) // 60),
                 url=f"https://www.luogu.com.cn/contest/{item['id']}",
+                source="洛谷官网",
             )
         )
     return contests
@@ -276,6 +341,7 @@ def fetch_nowcoder():
                 start_ts=start_ts,
                 duration_min=duration_min,
                 url=f"https://ac.nowcoder.com/acm/contest/{cid}",
+                source="牛客官网",
             )
         )
     return contests
@@ -330,26 +396,102 @@ def fetch_leetcode():
                 start_ts=start_ts,
                 duration_min=duration_min,
                 url=f"https://leetcode.cn/contest/{slug}/",
+                source="力扣官网",
             )
         )
     return contests
 
 
 def get_official_exams():
-    """CCF GESP 与 CSP-J/S 官方认证/考试日程"""
+    """CCF GESP 与 CSP-J/S 默认官方日程（ID 与 custom_contests.json 对齐，可被自定义文件覆盖）"""
     raw_exams = [
-        ("gesp-2026-12-low", "gesp", "CCF GESP 第16次认证（1-4级）", "2026-12-26T09:30:00+08:00", 120, "https://gesp.ccf.org.cn/", ["CSP-J"]),
-        ("gesp-2026-12-high", "gesp", "CCF GESP 第16次认证（5-8级）", "2026-12-26T13:30:00+08:00", 180, "https://gesp.ccf.org.cn/", ["CSP-J", "J高分/S组"]),
-        ("gesp-2027-03-low", "gesp", "CCF GESP 2027年3月认证（1-4级·预计）", "2027-03-27T09:30:00+08:00", 120, "https://gesp.ccf.org.cn/", ["CSP-J"]),
-        ("gesp-2027-03-high", "gesp", "CCF GESP 2027年3月认证（5-8级·预计）", "2027-03-27T13:30:00+08:00", 180, "https://gesp.ccf.org.cn/", ["CSP-J", "J高分/S组"]),
+        ("gesp-2026-12-l14", "gesp", "CCF GESP 第16次认证（1-4级）", "2026-12-26T09:30:00+08:00", 120, "https://gesp.ccf.org.cn/", ["CSP-J"]),
+        ("gesp-2026-12-l58", "gesp", "CCF GESP 第16次认证（5-8级）", "2026-12-26T13:30:00+08:00", 180, "https://gesp.ccf.org.cn/", ["CSP-J", "J高分/S组"]),
+        ("gesp-2027-03-l14", "gesp", "CCF GESP 2027年3月认证（1-4级·预计）", "2027-03-27T09:30:00+08:00", 120, "https://gesp.ccf.org.cn/", ["CSP-J"]),
+        ("gesp-2027-03-l58", "gesp", "CCF GESP 2027年3月认证（5-8级·预计）", "2027-03-27T13:30:00+08:00", 180, "https://gesp.ccf.org.cn/", ["CSP-J", "J高分/S组"]),
         ("csp-2027-r1", "csp", "CSP-J/S 2027 第一轮（初赛·待定）", "2027-09-18T09:30:00+08:00", 120, "https://cspsjtest.noi.cn/", ["CSP-J", "J高分/S组", "S组高分"]),
-        ("csp-2027-r2", "csp", "CSP-J/S 2027 第二轮（复赛·待定）", "2027-10-23T08:30:00+08:00", 210, "https://cspsjtest.noi.cn/", ["CSP-J", "J高分/S组", "S组高分", "NOIP"]),
+        ("csp-2027-r2-j", "csp", "CSP-J/S 2027 第二轮（复赛·待定）", "2027-10-23T08:30:00+08:00", 210, "https://cspsjtest.noi.cn/", ["CSP-J", "J高分/S组", "S组高分", "NOIP"]),
     ]
     exams = []
     for cid, platform, name, iso_str, dur, url, tiers in raw_exams:
         ts = int(datetime.fromisoformat(iso_str).timestamp())
-        exams.append(build_contest(cid, platform, name, ts, dur, url, tiers=tiers, is_official=True))
+        exams.append(
+            build_contest(
+                cid,
+                platform,
+                name,
+                ts,
+                dur,
+                url,
+                tiers=tiers,
+                is_official=True,
+                source="CCF 官方日程",
+            )
+        )
     return exams
+
+
+def load_custom_contests(path: str = CUSTOM_CONTESTS_PATH) -> list:
+    """读取 data/custom_contests.json（可手动补录洛谷月赛或覆盖 GESP/CSP 安排）"""
+    if not os.path.exists(path):
+        return []
+
+    with open(path, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+
+    if isinstance(raw, dict):
+        items = raw.get("contests", [])
+    elif isinstance(raw, list):
+        items = raw
+    else:
+        return []
+
+    contests = []
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict) or is_acgo_item(item):
+            continue
+
+        platform = str(item.get("platform", "")).strip().lower()
+        name = str(item.get("name") or item.get("title") or "").strip()
+        if not platform or not name:
+            continue
+
+        start_ts = None
+        if isinstance(item.get("startTimeMs"), (int, float)):
+            start_ts = int(item["startTimeMs"] // 1000)
+        elif isinstance(item.get("startTime"), (int, float)):
+            val = int(item["startTime"])
+            start_ts = val // 1000 if val > 10**12 else val
+        elif isinstance(item.get("startTime"), str):
+            try:
+                start_ts = int(datetime.fromisoformat(item["startTime"]).timestamp())
+            except ValueError:
+                continue
+
+        if start_ts is None:
+            continue
+
+        cid = str(item.get("id") or f"custom-{platform}-{start_ts}-{idx}")
+        dur = item.get("durationMinutes") or item.get("duration_minutes") or item.get("duration") or 120
+        url = str(item.get("url") or "#")
+        tiers = item.get("tiers") if isinstance(item.get("tiers"), list) and item.get("tiers") else None
+        is_official = bool(item.get("isOfficial")) or platform in ("gesp", "csp")
+        source = str(item.get("source") or "自定义赛程")
+
+        contests.append(
+            build_contest(
+                cid=cid,
+                platform=platform,
+                name=name,
+                start_ts=start_ts,
+                duration_min=dur,
+                url=url,
+                tiers=tiers,
+                is_official=is_official,
+                source=source,
+            )
+        )
+    return contests
 
 
 def main():
@@ -366,8 +508,7 @@ def main():
 
     for key, label, fn in fetchers:
         try:
-            items = fn()
-            items = [c for c in items if str(c.get("platform", "")).lower() != "acgo"]
+            items = [c for c in fn() if not is_acgo_item(c)]
             all_contests.extend(items)
             sources[key] = {"label": label, "ok": True, "count": len(items), "error": ""}
             print(f"[OK] {label}: {len(items)} contests")
@@ -376,10 +517,36 @@ def main():
             print(f"[WARN] {label} failed: {exc}")
 
     official = get_official_exams()
-    all_contests.extend(official)
     sources["official"] = {"label": "GESP / CSP", "ok": True, "count": len(official), "error": ""}
 
-    dedup = {c["id"]: c for c in all_contests}
+    try:
+        custom = load_custom_contests()
+        sources["custom"] = {"label": "自定义赛程", "ok": True, "count": len(custom), "error": ""}
+        print(f"[OK] 自定义赛程: {len(custom)} contests")
+    except Exception as exc:
+        custom = []
+        sources["custom"] = {"label": "自定义赛程", "ok": False, "count": 0, "error": str(exc)[:180]}
+        print(f"[WARN] 自定义赛程读取失败: {exc}")
+
+    # 合并去重：优先级 自定义赛程 > 官方默认日程 > 自动抓取
+    # 同时针对 GESP / CSP 按 (platform, startTimeMs) 防止不同 ID 产生同场次重复
+    dedup = {}
+    for c in all_contests:
+        dedup[c["id"]] = c
+
+    official_time_keys = {}
+    for c in official:
+        dedup[c["id"]] = c
+        official_time_keys[(c["platform"], c["startTimeMs"])] = c["id"]
+
+    for c in custom:
+        tkey = (c["platform"], c["startTimeMs"])
+        if c["platform"] in ("gesp", "csp") and tkey in official_time_keys:
+            old_id = official_time_keys[tkey]
+            if old_id != c["id"] and old_id in dedup:
+                del dedup[old_id]
+        dedup[c["id"]] = c
+
     merged = sorted(dedup.values(), key=lambda x: x["startTimeMs"])
 
     os.makedirs("data", exist_ok=True)
