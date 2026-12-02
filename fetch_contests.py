@@ -3,6 +3,7 @@
 """
 AlgoCal · 算法竞赛日历数据抓取脚本
 抓取平台：Codeforces / AtCoder / 洛谷 / 牛客 / 力扣（不含 ACGO）
+自动过滤非 C++ 赛事（如 Kotlin Heroes、Q#）、华为挑战赛及超长多日赛
 自动合并官方 CCF GESP 与 CSP-J/S 日程，以及 data/custom_contests.json 自定义赛程
 输出至 data/contests.json
 """
@@ -34,6 +35,18 @@ WINDOW_START = NOW_TS - 30 * 86400
 WINDOW_END = NOW_TS + 120 * 86400
 
 CUSTOM_CONTESTS_PATH = os.path.join("data", "custom_contests.json")
+
+# Codeforces 黑名单关键词（全小写匹配）：剔除非 C++ 语言赛、华为挑战赛、多日练习场等
+CF_EXCLUDE_KEYWORDS = (
+    "kotlin",            # Kotlin Heroes（仅限 Kotlin 语言）
+    "huawei",            # 华为挑战赛
+    "online challenge",  # ICPC / 赞助商多日工程优化挑战赛
+    "practice",          # 多日练习场
+    "q#",                # 微软量子计算语言赛
+)
+
+# Codeforces 常规赛最大时长上限（秒）：超过 12 小时的多日马拉松/工程赛不展示
+CF_MAX_DURATION_SEC = 12 * 3600
 
 
 def to_iso_cn(ts_seconds: int) -> str:
@@ -139,8 +152,17 @@ def is_acgo_item(item: dict) -> bool:
     return "acgo" in hay
 
 
+def should_skip_cf_contest(name: str, duration_sec: int) -> bool:
+    low = str(name or "").lower()
+    if any(kw in low for kw in CF_EXCLUDE_KEYWORDS):
+        return True
+    if duration_sec > CF_MAX_DURATION_SEC:
+        return True
+    return False
+
+
 def fetch_codeforces():
-    """Codeforces 官方 API（自动过滤纯 Practice 练习场）"""
+    """Codeforces 官方 API（过滤非 C++ 赛事、华为挑战赛及超长多日赛）"""
     url = "https://codeforces.com/api/contest.list?gym=false"
     resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     resp.raise_for_status()
@@ -153,18 +175,20 @@ def fetch_codeforces():
         start_ts = item.get("startTimeSeconds")
         if not start_ts or not (WINDOW_START <= start_ts <= WINDOW_END):
             continue
+
         name = item.get("name", f"Codeforces #{item['id']}")
-        low = name.lower()
-        # 过滤类似 "Kotlin Heroes: Practice 15" 的多日练习场，避免干扰日常赛程
-        if "practice" in low:
+        duration_sec = item.get("durationSeconds", 7200)
+
+        if should_skip_cf_contest(name, duration_sec):
             continue
+
         contests.append(
             build_contest(
                 cid=f"cf-{item['id']}",
                 platform="codeforces",
                 name=name,
                 start_ts=start_ts,
-                duration_min=item.get("durationSeconds", 7200) // 60,
+                duration_min=duration_sec // 60,
                 url=f"https://codeforces.com/contest/{item['id']}",
                 source="Codeforces API",
             )
