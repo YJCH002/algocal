@@ -1,53 +1,58 @@
 {
-  "updatedAt": "2026-11-29T16:18:51.065687+08:00",
+  "updatedAt": "2026-12-02T13:56:38+08:00",
   "sources": {
-    "Codeforces": {
+    "codeforces": {
+      "label": "Codeforces",
       "ok": true,
-      "count": 9
+      "count": 15,
+      "error": ""
     },
-    "AtCoder": {
+    "atcoder": {
+      "label": "AtCoder",
       "ok": true,
-      "count": 8
+      "count": 16,
+      "error": ""
     },
-    "洛谷": {
-      "ok": false,
-      "error": "Expecting value: line 1 column 1 (char 0)"
-    },
-    "牛客": {
+    "luogu": {
+      "label": "洛谷",
       "ok": true,
-      "count": 14
+      "count": 19,
+      "error": ""
     },
-    "力扣": {
+    "nowcoder": {
+      "label": "牛客",
       "ok": true,
-      "count": 2
+      "count": 16,
+      "error": ""
     },
-    "ACGO": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://www.acgo.cn/api/v1/contest/list?page=1&pageSize=20"
-    },
-    "GESP/CSP/自定义": {
+    "leetcode": {
+      "label": "力扣",
       "ok": true,
-      "count": 4
+      "count": 2,
+      "error": ""
+    },
+    "official": {
+      "label": "GESP / CSP",
+      "ok": true,
+      "count": 6,
+      "error": ""
     }
   },
   "contests": [
     {
-      "id": "nc-141882",
-      "platform": "nowcoder",
-      "name": "牛客小白月赛139",
-      "startTime": "2026-10-30T19:00:00+08:00",
-      "startTimeMs": 1793358000000,
+      "id": "cf-2283",
+      "platform": "codeforces",
+      "name": "Educational Codeforces Round 196 (Rated for Div. 2)",
+      "startTime": "2026-11-04T22:45:00+08:00",
+      "startTimeMs": 1793803500000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/141882"
-    },
-    {
-      "id": "nc-142559",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 168",
-      "startTime": "2026-11-01T19:00:00+08:00",
-      "startTimeMs": 1793530800000,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/142559"
+      "url": "https://codeforces.com/contest/2283",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "nc-142560",
@@ -55,8 +60,103 @@
       "name": "牛客练习赛159",
       "startTime": "2026-11-06T19:00:00+08:00",
       "startTimeMs": 1793962800000,
+      "duration": 150,
       "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/142560"
+      "url": "https://ac.nowcoder.com/acm/contest/142560",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "cf-2284",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1132 (Div. 2)",
+      "startTime": "2026-11-06T22:35:00+08:00",
+      "startTimeMs": 1793975700000,
+      "duration": 135,
+      "durationMinutes": 135,
+      "url": "https://codeforces.com/contest/2284",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-329950",
+      "platform": "luogu",
+      "name": "【LGR-313-Div.2】洛谷 11 月月赛 I &『LBA-OI』Round 6",
+      "startTime": "2026-11-07T14:00:00+08:00",
+      "startTimeMs": 1794031200000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/329950",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "atc-abc483",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 483",
+      "startTime": "2026-11-07T20:00:00+08:00",
+      "startTimeMs": 1794052800000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc483",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "cf-2279",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1133 (Div. 1)",
+      "startTime": "2026-11-07T22:35:00+08:00",
+      "startTimeMs": 1794062100000,
+      "duration": 150,
+      "durationMinutes": 150,
+      "url": "https://codeforces.com/contest/2279",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
+    },
+    {
+      "id": "cf-2280",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1133 (Div. 2)",
+      "startTime": "2026-11-07T22:35:00+08:00",
+      "startTimeMs": 1794062100000,
+      "duration": 150,
+      "durationMinutes": 150,
+      "url": "https://codeforces.com/contest/2280",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-358449",
+      "platform": "luogu",
+      "name": "「GLR R5」GLR Autumn Round",
+      "startTime": "2026-11-08T08:00:00+08:00",
+      "startTimeMs": 1794096000000,
+      "duration": 600,
+      "durationMinutes": 600,
+      "url": "https://www.luogu.com.cn/contest/358449",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "nc-143199",
@@ -64,8 +164,27 @@
       "name": "牛客周赛 Round 169",
       "startTime": "2026-11-08T19:00:00+08:00",
       "startTimeMs": 1794135600000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143199"
+      "url": "https://ac.nowcoder.com/acm/contest/143199",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "atc-agc079",
+      "platform": "atcoder",
+      "name": "AtCoder Grand Contest 079",
+      "startTime": "2026-11-08T20:00:00+08:00",
+      "startTimeMs": 1794139200000,
+      "duration": 210,
+      "durationMinutes": 210,
+      "url": "https://atcoder.jp/contests/agc079",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "nc-143824",
@@ -73,8 +192,42 @@
       "name": "牛客交互、通信新题型测试比赛",
       "startTime": "2026-11-10T19:00:00+08:00",
       "startTimeMs": 1794308400000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143824"
+      "url": "https://ac.nowcoder.com/acm/contest/143824",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "lg-371093",
+      "platform": "luogu",
+      "name": "[FJCPC 2026] 2026 年福建省大学生程序设计竞赛重现赛",
+      "startTime": "2026-11-12T13:00:00+08:00",
+      "startTimeMs": 1794459600000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/371093",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "cf-2290",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1134 (Div. 4)",
+      "startTime": "2026-11-12T22:35:00+08:00",
+      "startTimeMs": 1794494100000,
+      "duration": 135,
+      "durationMinutes": 135,
+      "url": "https://codeforces.com/contest/2290",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "nc-143195",
@@ -82,8 +235,56 @@
       "name": "牛客小白月赛140",
       "startTime": "2026-11-13T19:00:00+08:00",
       "startTimeMs": 1794567600000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143195"
+      "url": "https://ac.nowcoder.com/acm/contest/143195",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "lg-370700",
+      "platform": "luogu",
+      "name": "【LGR-314】洛谷 NOIP 2026 模拟赛",
+      "startTime": "2026-11-14T08:30:00+08:00",
+      "startTimeMs": 1794616200000,
+      "duration": 270,
+      "durationMinutes": 270,
+      "url": "https://www.luogu.com.cn/contest/370700",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
+    },
+    {
+      "id": "atc-abc484",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 484",
+      "startTime": "2026-11-14T20:00:00+08:00",
+      "startTimeMs": 1794657600000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc484",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-311136",
+      "platform": "luogu",
+      "name": "【LGR-315-Div.3】洛谷基础赛 #42 & IXOI Round 4",
+      "startTime": "2026-11-15T14:00:00+08:00",
+      "startTimeMs": 1794722400000,
+      "duration": 210,
+      "durationMinutes": 210,
+      "url": "https://www.luogu.com.cn/contest/311136",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "nc-143406",
@@ -91,8 +292,13 @@
       "name": "牛客周赛 Round 170",
       "startTime": "2026-11-15T19:00:00+08:00",
       "startTimeMs": 1794740400000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143406"
+      "url": "https://ac.nowcoder.com/acm/contest/143406",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "cf-2285",
@@ -100,8 +306,29 @@
       "name": "Codeforces Round 1135 (Div. 2)",
       "startTime": "2026-11-15T22:35:00+08:00",
       "startTimeMs": 1794753300000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2285"
+      "url": "https://codeforces.com/contest/2285",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-372198",
+      "platform": "luogu",
+      "name": "[ICPC2026 Nanchang I] ICPC 2026 邀请赛南昌站重现赛",
+      "startTime": "2026-11-19T13:00:00+08:00",
+      "startTimeMs": 1795064400000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/372198",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "nc-143407",
@@ -109,8 +336,44 @@
       "name": "牛客挑战赛94",
       "startTime": "2026-11-20T19:00:00+08:00",
       "startTimeMs": 1795172400000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://ac.nowcoder.com/acm/contest/143407"
+      "url": "https://ac.nowcoder.com/acm/contest/143407",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-365827",
+      "platform": "luogu",
+      "name": "【LGR-317-Div.2】洛谷 11 月月赛 II & P.A.TASKS S1",
+      "startTime": "2026-11-21T14:00:00+08:00",
+      "startTimeMs": 1795240800000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/365827",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "atc-abc485",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 485",
+      "startTime": "2026-11-21T20:00:00+08:00",
+      "startTimeMs": 1795262400000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc485",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "cf-2287",
@@ -118,8 +381,13 @@
       "name": "Codeforces Round 1136 (Div. 1)",
       "startTime": "2026-11-21T22:35:00+08:00",
       "startTimeMs": 1795271700000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2287"
+      "url": "https://codeforces.com/contest/2287",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "cf-2288",
@@ -127,8 +395,44 @@
       "name": "Codeforces Round 1136 (Div. 2)",
       "startTime": "2026-11-21T22:35:00+08:00",
       "startTimeMs": 1795271700000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2288"
+      "url": "https://codeforces.com/contest/2288",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-372048",
+      "platform": "luogu",
+      "name": "LXQ OI Round 2 && 胡桃杯 Round 1",
+      "startTime": "2026-11-22T08:00:00+08:00",
+      "startTimeMs": 1795305600000,
+      "duration": 270,
+      "durationMinutes": 270,
+      "url": "https://www.luogu.com.cn/contest/372048",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-321119",
+      "platform": "luogu",
+      "name": "[CPOI] Round 1",
+      "startTime": "2026-11-22T14:00:00+08:00",
+      "startTimeMs": 1795327200000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/321119",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "cf-2289",
@@ -136,8 +440,14 @@
       "name": "Codeforces Round 1137 (Div. 2)",
       "startTime": "2026-11-22T17:05:00+08:00",
       "startTimeMs": 1795338300000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2289"
+      "url": "https://codeforces.com/contest/2289",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "nc-144189",
@@ -145,8 +455,86 @@
       "name": "牛客周赛 Round 171",
       "startTime": "2026-11-22T19:00:00+08:00",
       "startTimeMs": 1795345200000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144189"
+      "url": "https://ac.nowcoder.com/acm/contest/144189",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "atc-arc234",
+      "platform": "atcoder",
+      "name": "AtCoder Regular Contest++ 234",
+      "startTime": "2026-11-22T20:00:00+08:00",
+      "startTimeMs": 1795348800000,
+      "duration": 150,
+      "durationMinutes": 150,
+      "url": "https://atcoder.jp/contests/arc234",
+      "tiers": [
+        "S组高分",
+        "NOIP",
+        "NOI"
+      ]
+    },
+    {
+      "id": "lg-372200",
+      "platform": "luogu",
+      "name": "[CCPC 2026 长春站] CCPC 2026 长春站重现赛",
+      "startTime": "2026-11-26T13:00:00+08:00",
+      "startTimeMs": 1795669200000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/372200",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-375975",
+      "platform": "luogu",
+      "name": "COCI 2026/2027 #2 Unofficial Mirror",
+      "startTime": "2026-11-27T14:00:00+08:00",
+      "startTimeMs": 1795759200000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://www.luogu.com.cn/contest/375975",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "atc-ycpc2026",
+      "platform": "atcoder",
+      "name": "YCPC 2026",
+      "startTime": "2026-11-27T16:30:00+08:00",
+      "startTimeMs": 1795768200000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://atcoder.jp/contests/ycpc2026",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-373991",
+      "platform": "luogu",
+      "name": "【LGR-323-Div.4】洛谷入门赛 #54",
+      "startTime": "2026-11-27T19:00:00+08:00",
+      "startTimeMs": 1795777200000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://www.luogu.com.cn/contest/373991",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "nc-143482",
@@ -154,8 +542,14 @@
       "name": "牛客练习赛160",
       "startTime": "2026-11-27T19:00:00+08:00",
       "startTimeMs": 1795777200000,
+      "duration": 150,
       "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/143482"
+      "url": "https://ac.nowcoder.com/acm/contest/143482",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "cf-2292",
@@ -163,8 +557,43 @@
       "name": "Codeforces Round 1138 (Div. 3)",
       "startTime": "2026-11-27T22:35:00+08:00",
       "startTimeMs": 1795790100000,
+      "duration": 135,
       "durationMinutes": 135,
-      "url": "https://codeforces.com/contest/2292"
+      "url": "https://codeforces.com/contest/2292",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-376524",
+      "platform": "luogu",
+      "name": "NOIP 2026 自测（民间数据）",
+      "startTime": "2026-11-28T13:30:00+08:00",
+      "startTimeMs": 1795843800000,
+      "duration": 10080,
+      "durationMinutes": 10080,
+      "url": "https://www.luogu.com.cn/contest/376524",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
+    },
+    {
+      "id": "atc-abc486",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 486",
+      "startTime": "2026-11-28T20:00:00+08:00",
+      "startTimeMs": 1795867200000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc486",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "nc-142934",
@@ -172,8 +601,13 @@
       "name": "2026年CCPC新疆维吾尔自治区大学生程序设计竞赛",
       "startTime": "2026-11-29T12:00:00+08:00",
       "startTimeMs": 1795924800000,
+      "duration": 300,
       "durationMinutes": 300,
-      "url": "https://ac.nowcoder.com/acm/contest/142934"
+      "url": "https://ac.nowcoder.com/acm/contest/142934",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "atc-ahc075",
@@ -181,8 +615,13 @@
       "name": "AtCoder Heuristic Contest 075",
       "startTime": "2026-11-29T18:00:00+08:00",
       "startTimeMs": 1795946400000,
+      "duration": 240,
       "durationMinutes": 240,
-      "url": "https://atcoder.jp/contests/ahc075"
+      "url": "https://atcoder.jp/contests/ahc075",
+      "tiers": [
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "nc-144191",
@@ -190,8 +629,13 @@
       "name": "牛客周赛 Round 172",
       "startTime": "2026-11-29T19:00:00+08:00",
       "startTimeMs": 1795950000000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144191"
+      "url": "https://ac.nowcoder.com/acm/contest/144191",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "cf-2286",
@@ -199,8 +643,13 @@
       "name": "Kotlin Heroes: Practice 15",
       "startTime": "2026-12-01T22:30:00+08:00",
       "startTimeMs": 1796135400000,
+      "duration": 10080,
       "durationMinutes": 10080,
-      "url": "https://codeforces.com/contest/2286"
+      "url": "https://codeforces.com/contest/2286",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "nc-144700",
@@ -208,8 +657,28 @@
       "name": "牛客小白月赛141",
       "startTime": "2026-12-04T19:00:00+08:00",
       "startTimeMs": 1796382000000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144700"
+      "url": "https://ac.nowcoder.com/acm/contest/144700",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "lg-362596",
+      "platform": "luogu",
+      "name": "【LGR-318-Div.2】洛谷 12 月月赛 I & b0x_OI Round 1",
+      "startTime": "2026-12-05T14:00:00+08:00",
+      "startTimeMs": 1796450400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/362596",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "atc-abc487",
@@ -217,8 +686,14 @@
       "name": "AtCoder Beginner Contest 487",
       "startTime": "2026-12-05T20:00:00+08:00",
       "startTimeMs": 1796472000000,
+      "duration": 100,
       "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc487"
+      "url": "https://atcoder.jp/contests/abc487",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "lc-biweekly-contest-197",
@@ -226,8 +701,29 @@
       "name": "第 197 场双周赛",
       "startTime": "2026-12-05T22:30:00+08:00",
       "startTimeMs": 1796481000000,
+      "duration": 90,
       "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/biweekly-contest-197/"
+      "url": "https://leetcode.cn/contest/biweekly-contest-197/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "cf-2294",
+      "platform": "codeforces",
+      "name": "Codeforces Round 1139 (Div. 2)",
+      "startTime": "2026-12-05T22:35:00+08:00",
+      "startTimeMs": 1796481300000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2294",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "lc-weekly-contest-531",
@@ -235,8 +731,42 @@
       "name": "第 531 场周赛",
       "startTime": "2026-12-06T10:30:00+08:00",
       "startTimeMs": 1796524200000,
+      "duration": 90,
       "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/weekly-contest-531/"
+      "url": "https://leetcode.cn/contest/weekly-contest-531/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-368856",
+      "platform": "luogu",
+      "name": "【LGR-320-Div.3】洛谷基础赛 #43 & Kobe OI Round Ⅰ",
+      "startTime": "2026-12-06T14:00:00+08:00",
+      "startTimeMs": 1796536800000,
+      "duration": 210,
+      "durationMinutes": 210,
+      "url": "https://www.luogu.com.cn/contest/368856",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "nc-145137",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 173",
+      "startTime": "2026-12-06T19:00:00+08:00",
+      "startTimeMs": 1796554800000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/145137",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "cf-2291",
@@ -244,8 +774,13 @@
       "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
       "startTime": "2026-12-08T19:00:00+08:00",
       "startTimeMs": 1796727600000,
+      "duration": 20160,
       "durationMinutes": 20160,
-      "url": "https://codeforces.com/contest/2291"
+      "url": "https://codeforces.com/contest/2291",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "cf-2282",
@@ -253,8 +788,43 @@
       "name": "Kotlin Heroes: Episode 15",
       "startTime": "2026-12-08T22:35:00+08:00",
       "startTimeMs": 1796740500000,
+      "duration": 150,
       "durationMinutes": 150,
-      "url": "https://codeforces.com/contest/2282"
+      "url": "https://codeforces.com/contest/2282",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "nc-145169",
+      "platform": "nowcoder",
+      "name": "牛客练习赛161",
+      "startTime": "2026-12-11T19:00:00+08:00",
+      "startTimeMs": 1796986800000,
+      "duration": 150,
+      "durationMinutes": 150,
+      "url": "https://ac.nowcoder.com/acm/contest/145169",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "lg-301310",
+      "platform": "luogu",
+      "name": "【LGR-321-Div.2】洛谷 12 月月赛 II & ICerOI R2",
+      "startTime": "2026-12-12T14:00:00+08:00",
+      "startTimeMs": 1797055200000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/301310",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
     },
     {
       "id": "atc-abc488",
@@ -262,8 +832,43 @@
       "name": "AtCoder Beginner Contest 488",
       "startTime": "2026-12-12T20:00:00+08:00",
       "startTimeMs": 1797076800000,
+      "duration": 100,
       "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc488"
+      "url": "https://atcoder.jp/contests/abc488",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "lg-372249",
+      "platform": "luogu",
+      "name": "第二届“⌬杯”蓝桥杯省赛模拟赛",
+      "startTime": "2026-12-13T14:00:00+08:00",
+      "startTimeMs": 1797141600000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/372249",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "nc-145255",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 174",
+      "startTime": "2026-12-13T19:00:00+08:00",
+      "startTimeMs": 1797159600000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/145255",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
     },
     {
       "id": "atc-agc080",
@@ -271,8 +876,13 @@
       "name": "AtCoder Grand Contest 080",
       "startTime": "2026-12-13T20:00:00+08:00",
       "startTimeMs": 1797163200000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://atcoder.jp/contests/agc080"
+      "url": "https://atcoder.jp/contests/agc080",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "cf-2293",
@@ -280,8 +890,43 @@
       "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
       "startTime": "2026-12-14T22:35:00+08:00",
       "startTimeMs": 1797258900000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2293"
+      "url": "https://codeforces.com/contest/2293",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ]
+    },
+    {
+      "id": "nc-145170",
+      "platform": "nowcoder",
+      "name": "牛客小白月赛142",
+      "startTime": "2026-12-18T19:00:00+08:00",
+      "startTimeMs": 1797591600000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/145170",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "lg-376336",
+      "platform": "luogu",
+      "name": "2026 年 WHFPC 武汉地区联合新生赛（重现赛）",
+      "startTime": "2026-12-19T13:00:00+08:00",
+      "startTimeMs": 1797656400000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/376336",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "atc-abc489",
@@ -289,26 +934,43 @@
       "name": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
       "startTime": "2026-12-20T20:00:00+08:00",
       "startTimeMs": 1797768000000,
+      "duration": 100,
       "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc489"
+      "url": "https://atcoder.jp/contests/abc489",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
-      "id": "gesp-2026-12-l14",
+      "id": "gesp-2026-12-low",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（1-4级）",
       "startTime": "2026-12-26T09:30:00+08:00",
       "startTimeMs": 1798248600000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://gesp.ccf.org.cn/"
+      "url": "https://gesp.ccf.org.cn/",
+      "tiers": [
+        "CSP-J"
+      ],
+      "isOfficial": true
     },
     {
-      "id": "gesp-2026-12-l58",
+      "id": "gesp-2026-12-high",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（5-8级）",
       "startTime": "2026-12-26T13:30:00+08:00",
       "startTimeMs": 1798263000000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://gesp.ccf.org.cn/"
+      "url": "https://gesp.ccf.org.cn/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "isOfficial": true
     },
     {
       "id": "atc-agc081",
@@ -316,8 +978,43 @@
       "name": "AtCoder Grand Contest 081",
       "startTime": "2026-12-27T20:00:00+08:00",
       "startTimeMs": 1798372800000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://atcoder.jp/contests/agc081"
+      "url": "https://atcoder.jp/contests/agc081",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
+    },
+    {
+      "id": "lg-363450",
+      "platform": "luogu",
+      "name": "Math×Girl³ Goodbye 2026!",
+      "startTime": "2026-12-31T12:00:00+08:00",
+      "startTimeMs": 1798689600000,
+      "duration": 7800,
+      "durationMinutes": 7800,
+      "url": "https://www.luogu.com.cn/contest/363450",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
+    },
+    {
+      "id": "atc-abc491",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 491",
+      "startTime": "2027-01-02T20:00:00+08:00",
+      "startTimeMs": 1798891200000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc491",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ]
     },
     {
       "id": "atc-agc082",
@@ -325,8 +1022,13 @@
       "name": "AtCoder Grand Contest 082",
       "startTime": "2027-01-17T20:00:00+08:00",
       "startTimeMs": 1800187200000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://atcoder.jp/contests/agc082"
+      "url": "https://atcoder.jp/contests/agc082",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "atc-agc083",
@@ -334,8 +1036,13 @@
       "name": "AtCoder Grand Contest 083",
       "startTime": "2027-01-24T20:00:00+08:00",
       "startTimeMs": 1800792000000,
+      "duration": 180,
       "durationMinutes": 180,
-      "url": "https://atcoder.jp/contests/agc083"
+      "url": "https://atcoder.jp/contests/agc083",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ]
     },
     {
       "id": "nc-143814",
@@ -343,8 +1050,42 @@
       "name": "2027牛客寒假算法基础集训营1",
       "startTime": "2027-01-27T14:00:00+08:00",
       "startTimeMs": 1801029600000,
+      "duration": 240,
       "durationMinutes": 240,
-      "url": "https://ac.nowcoder.com/acm/contest/143814"
+      "url": "https://ac.nowcoder.com/acm/contest/143814",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ]
+    },
+    {
+      "id": "gesp-2027-03-low",
+      "platform": "gesp",
+      "name": "CCF GESP 2027年3月认证（1-4级·预计）",
+      "startTime": "2027-03-27T09:30:00+08:00",
+      "startTimeMs": 1806111000000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://gesp.ccf.org.cn/",
+      "tiers": [
+        "CSP-J"
+      ],
+      "isOfficial": true
+    },
+    {
+      "id": "gesp-2027-03-high",
+      "platform": "gesp",
+      "name": "CCF GESP 2027年3月认证（5-8级·预计）",
+      "startTime": "2027-03-27T13:30:00+08:00",
+      "startTimeMs": 1806125400000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://gesp.ccf.org.cn/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "isOfficial": true
     },
     {
       "id": "csp-2027-r1",
@@ -352,17 +1093,32 @@
       "name": "CSP-J/S 2027 第一轮（初赛·待定）",
       "startTime": "2027-09-18T09:30:00+08:00",
       "startTimeMs": 1821231000000,
+      "duration": 120,
       "durationMinutes": 120,
-      "url": "https://cspsjtest.noi.cn/"
+      "url": "https://cspsjtest.noi.cn/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "isOfficial": true
     },
     {
-      "id": "csp-2027-r2-j",
+      "id": "csp-2027-r2",
       "platform": "csp",
-      "name": "CSP-J 2027 第二轮（复赛·待定）",
+      "name": "CSP-J/S 2027 第二轮（复赛·待定）",
       "startTime": "2027-10-23T08:30:00+08:00",
       "startTimeMs": 1824251400000,
+      "duration": 210,
       "durationMinutes": 210,
-      "url": "https://cspsjtest.noi.cn/"
+      "url": "https://cspsjtest.noi.cn/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "isOfficial": true
     }
   ]
 }
