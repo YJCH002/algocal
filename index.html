@@ -2376,7 +2376,7 @@
         var parsed = state.updatedAt ? Date.parse(state.updatedAt) : NaN;
         var ts = isFinite(parsed) ? parsed : state.lastSyncMs;
         var p = getCSTParts(ts);
-        el.textContent = '每 6 小时自动同步 ·数据更新于 ' + pad2(p.month) + '/' + pad2(p.day) + ' ' + pad2(p.hour) + ':' + pad2(p.minute);
+        el.textContent = '每 6 小时自动同步 · 数据更新于 ' + pad2(p.month) + '/' + pad2(p.day) + ' ' + pad2(p.hour) + ':' + pad2(p.minute);
       }
 
       // ============================================================
