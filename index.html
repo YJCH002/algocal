@@ -2034,6 +2034,11 @@
       function formatDuration(minutes) {
         var m = Number(minutes) || 0;
         if (m <= 0) return '未知';
+        if (m >= 1440) {
+          var days = Math.floor(m / 1440);
+          var remH = Math.floor((m % 1440) / 60);
+          return remH > 0 ? (days + ' 天 ' + remH + ' 小时') : (days + ' 天');
+        }
         var h = Math.floor(m / 60);
         var rem = m % 60;
         if (h === 0) return rem + ' 分钟';
@@ -2126,6 +2131,7 @@
           return ['S组高分', 'NOIP'];
         }
         if (platform === 'codeforces') {
+          if (/icpc|ccpc|challenge|huawei|marathon/.test(s)) return ['NOIP', 'NOI'];
           if (/div\.?\s*4/.test(s)) return ['CSP-J', 'J高分/S组'];
           if (/div\.?\s*3/.test(s)) return ['CSP-J', 'J高分/S组', 'S组高分'];
           if (/div\.?\s*1\s*\+\s*div\.?\s*2|global/.test(s)) return ['S组高分', 'NOIP', 'NOI'];
@@ -2185,7 +2191,7 @@
         }
         if (!isFinite(startMs)) return null;
 
-        var dur = Math.max(1, Number(raw.durationMinutes || raw.duration_minutes) || 120);
+        var dur = Math.max(1, Number(raw.durationMinutes || raw.duration_minutes || raw.duration) || 120);
         var title = String(raw.name || raw.title || '未命名比赛').trim();
         var p = getCSTParts(startMs);
 
@@ -2615,10 +2621,17 @@
             matchesTier(c, state.tier) &&
             matchesNight(c, state.hideNight);
         });
-        var live = pool.find(function (c) { return nowMs >= c.startMs && nowMs <= c.endMs; });
-        if (live) return live;
-        var upcoming = pool.find(function (c) { return c.startMs > nowMs; });
-        return upcoming || null;
+        // 优先推荐常规赛（时长 <= 8 小时），避免 7~14 天的多日练习赛/马拉松长期霸占首屏大卡
+        var regularPool = pool.filter(function (c) { return c.durationMinutes <= 480; });
+        var regularLive = regularPool.find(function (c) { return nowMs >= c.startMs && nowMs <= c.endMs; });
+        if (regularLive) return regularLive;
+        var regularUpcoming = regularPool.find(function (c) { return c.startMs > nowMs; });
+        if (regularUpcoming) return regularUpcoming;
+        // 若近期确实无常规赛，再兜底展示超长赛事
+        var anyLive = pool.find(function (c) { return nowMs >= c.startMs && nowMs <= c.endMs; });
+        if (anyLive) return anyLive;
+        var anyUpcoming = pool.find(function (c) { return c.startMs > nowMs; });
+        return anyUpcoming || null;
       }
 
       function renderHeroCard() {
@@ -3219,8 +3232,25 @@
             sourcesWrap.classList.remove('hidden');
             sourcesList.innerHTML = sKeys.map(function (k) {
               var info = state.sourcesMeta[k];
-              var text = typeof info === 'object' ? (info.status || info.count || 'ok') : String(info);
-              return '<div class="diag-item"><span>' + escapeHtml(k) + '</span><strong class="mono">' + escapeHtml(text) + '</strong></div>';
+              if (info && typeof info === 'object') {
+                var label = info.label || k;
+                if (info.ok === false) {
+                  var errMsg = info.error ? String(info.error) : '抓取失败';
+                  return '<div class="diag-item" style="flex-direction:column;align-items:stretch;gap:3px;border-color:var(--terracotta-border);background:var(--terracotta-soft);" title="' + escapeHtml(errMsg) + '">' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                      '<span>' + escapeHtml(label) + '</span>' +
+                      '<strong class="mono" style="color:var(--terracotta);">失败 (0 场)</strong>' +
+                    '</div>' +
+                    '<div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(errMsg) + '</div>' +
+                  '</div>';
+                }
+                var cntText = (typeof info.count === 'number') ? (info.count + ' 场') : (info.status || '正常');
+                return '<div class="diag-item">' +
+                  '<span>' + escapeHtml(label) + '</span>' +
+                  '<strong class="mono" style="color:var(--tea);">' + escapeHtml(cntText) + '</strong>' +
+                '</div>';
+              }
+              return '<div class="diag-item"><span>' + escapeHtml(k) + '</span><strong class="mono">' + escapeHtml(String(info)) + '</strong></div>';
             }).join('');
           } else {
             sourcesWrap.classList.add('hidden');
