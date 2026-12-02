@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-02T13:56:38+08:00",
+  "updatedAt": "2026-12-02T14:13:33+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 15,
+      "count": 12,
       "error": ""
     },
     "atcoder": {
@@ -36,6 +36,12 @@
       "ok": true,
       "count": 6,
       "error": ""
+    },
+    "custom": {
+      "label": "自定义赛程",
+      "ok": true,
+      "count": 4,
+      "error": ""
     }
   },
   "contests": [
@@ -52,7 +58,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "nc-142560",
@@ -67,7 +74,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "cf-2284",
@@ -82,7 +90,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-329950",
@@ -97,7 +106,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc483",
@@ -112,7 +122,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "cf-2279",
@@ -126,7 +137,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "cf-2280",
@@ -141,7 +153,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-358449",
@@ -156,7 +169,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-143199",
@@ -170,7 +184,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-agc079",
@@ -184,7 +199,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-143824",
@@ -198,7 +214,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-371093",
@@ -213,7 +230,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "cf-2290",
@@ -227,7 +245,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "nc-143195",
@@ -241,7 +260,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-370700",
@@ -255,7 +275,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc484",
@@ -270,7 +291,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-311136",
@@ -284,7 +306,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-143406",
@@ -298,7 +321,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "cf-2285",
@@ -313,7 +337,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-372198",
@@ -328,7 +353,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-143407",
@@ -343,7 +369,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-365827",
@@ -358,7 +385,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc485",
@@ -373,7 +401,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "cf-2287",
@@ -387,7 +416,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "cf-2288",
@@ -402,7 +432,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-372048",
@@ -417,7 +448,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "lg-321119",
@@ -432,7 +464,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "cf-2289",
@@ -447,7 +480,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "nc-144189",
@@ -461,7 +495,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-arc234",
@@ -476,7 +511,8 @@
         "S组高分",
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-372200",
@@ -491,7 +527,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "lg-375975",
@@ -506,7 +543,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-ycpc2026",
@@ -520,7 +558,8 @@
       "tiers": [
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-373991",
@@ -534,7 +573,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-143482",
@@ -549,7 +589,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "cf-2292",
@@ -564,7 +605,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-376524",
@@ -578,7 +620,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc486",
@@ -593,7 +636,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-142934",
@@ -607,7 +651,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-ahc075",
@@ -621,7 +666,8 @@
       "tiers": [
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-144191",
@@ -635,21 +681,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
-    },
-    {
-      "id": "cf-2286",
-      "platform": "codeforces",
-      "name": "Kotlin Heroes: Practice 15",
-      "startTime": "2026-12-01T22:30:00+08:00",
-      "startTimeMs": 1796135400000,
-      "duration": 10080,
-      "durationMinutes": 10080,
-      "url": "https://codeforces.com/contest/2286",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "nc-144700",
@@ -663,7 +696,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-362596",
@@ -678,7 +712,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc487",
@@ -693,7 +728,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lc-biweekly-contest-197",
@@ -708,7 +744,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "力扣官网"
     },
     {
       "id": "cf-2294",
@@ -723,7 +760,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lc-weekly-contest-531",
@@ -738,7 +776,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "力扣官网"
     },
     {
       "id": "lg-368856",
@@ -752,7 +791,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-145137",
@@ -766,35 +806,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
-    },
-    {
-      "id": "cf-2291",
-      "platform": "codeforces",
-      "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
-      "startTime": "2026-12-08T19:00:00+08:00",
-      "startTimeMs": 1796727600000,
-      "duration": 20160,
-      "durationMinutes": 20160,
-      "url": "https://codeforces.com/contest/2291",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ]
-    },
-    {
-      "id": "cf-2282",
-      "platform": "codeforces",
-      "name": "Kotlin Heroes: Episode 15",
-      "startTime": "2026-12-08T22:35:00+08:00",
-      "startTimeMs": 1796740500000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://codeforces.com/contest/2282",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "nc-145169",
@@ -809,7 +822,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-301310",
@@ -824,7 +838,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc488",
@@ -839,7 +854,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-372249",
@@ -854,7 +870,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "nc-145255",
@@ -868,7 +885,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-agc080",
@@ -882,7 +900,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "cf-2293",
@@ -897,7 +916,8 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ]
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "nc-145170",
@@ -911,7 +931,8 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-376336",
@@ -926,7 +947,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc489",
@@ -941,10 +963,11 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
-      "id": "gesp-2026-12-low",
+      "id": "gesp-2026-12-l14",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（1-4级）",
       "startTime": "2026-12-26T09:30:00+08:00",
@@ -955,10 +978,11 @@
       "tiers": [
         "CSP-J"
       ],
+      "source": "自定义赛程",
       "isOfficial": true
     },
     {
-      "id": "gesp-2026-12-high",
+      "id": "gesp-2026-12-l58",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（5-8级）",
       "startTime": "2026-12-26T13:30:00+08:00",
@@ -970,6 +994,7 @@
         "CSP-J",
         "J高分/S组"
       ],
+      "source": "自定义赛程",
       "isOfficial": true
     },
     {
@@ -984,7 +1009,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-363450",
@@ -999,7 +1025,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc491",
@@ -1014,7 +1041,8 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "atc-agc082",
@@ -1028,7 +1056,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "atc-agc083",
@@ -1042,7 +1071,8 @@
       "tiers": [
         "NOIP",
         "NOI"
-      ]
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-143814",
@@ -1056,10 +1086,11 @@
       "tiers": [
         "CSP-J",
         "J高分/S组"
-      ]
+      ],
+      "source": "牛客官网"
     },
     {
-      "id": "gesp-2027-03-low",
+      "id": "gesp-2027-03-l14",
       "platform": "gesp",
       "name": "CCF GESP 2027年3月认证（1-4级·预计）",
       "startTime": "2027-03-27T09:30:00+08:00",
@@ -1070,10 +1101,11 @@
       "tiers": [
         "CSP-J"
       ],
+      "source": "CCF 官方日程",
       "isOfficial": true
     },
     {
-      "id": "gesp-2027-03-high",
+      "id": "gesp-2027-03-l58",
       "platform": "gesp",
       "name": "CCF GESP 2027年3月认证（5-8级·预计）",
       "startTime": "2027-03-27T13:30:00+08:00",
@@ -1085,6 +1117,7 @@
         "CSP-J",
         "J高分/S组"
       ],
+      "source": "CCF 官方日程",
       "isOfficial": true
     },
     {
@@ -1101,12 +1134,13 @@
         "J高分/S组",
         "S组高分"
       ],
+      "source": "自定义赛程",
       "isOfficial": true
     },
     {
-      "id": "csp-2027-r2",
+      "id": "csp-2027-r2-j",
       "platform": "csp",
-      "name": "CSP-J/S 2027 第二轮（复赛·待定）",
+      "name": "CSP-J 2027 第二轮（复赛·待定）",
       "startTime": "2027-10-23T08:30:00+08:00",
       "startTimeMs": 1824251400000,
       "duration": 210,
@@ -1118,6 +1152,7 @@
         "S组高分",
         "NOIP"
       ],
+      "source": "自定义赛程",
       "isOfficial": true
     }
   ]
