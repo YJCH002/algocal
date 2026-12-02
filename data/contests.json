@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T14:13:33+08:00",
+  "updatedAt": "2026-12-02T17:36:31+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 16,
+      "count": 17,
       "error": ""
     },
     "luogu": {
@@ -996,6 +996,22 @@
       ],
       "source": "自定义赛程",
       "isOfficial": true
+    },
+    {
+      "id": "atc-abc490",
+      "platform": "atcoder",
+      "name": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
+      "startTime": "2026-12-26T20:00:00+08:00",
+      "startTimeMs": 1798286400000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc490",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "atc-agc081",
