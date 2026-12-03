@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T17:36:31+08:00",
+  "updatedAt": "2026-12-03T21:58:50+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -611,11 +611,11 @@
     {
       "id": "lg-376524",
       "platform": "luogu",
-      "name": "NOIP 2026 自测（民间数据）",
+      "name": "NOIP 2026 自测（官方数据）",
       "startTime": "2026-11-28T13:30:00+08:00",
       "startTimeMs": 1795843800000,
-      "duration": 10080,
-      "durationMinutes": 10080,
+      "duration": 17280,
+      "durationMinutes": 17280,
       "url": "https://www.luogu.com.cn/contest/376524",
       "tiers": [
         "NOIP",
