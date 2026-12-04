@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-04T17:20:17+08:00",
+  "updatedAt": "2026-12-05T03:58:20+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 12,
+      "count": 11,
       "error": ""
     },
     "atcoder": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 16,
+      "count": 15,
       "error": ""
     },
     "leetcode": {
@@ -45,38 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "cf-2283",
-      "platform": "codeforces",
-      "name": "Educational Codeforces Round 196 (Rated for Div. 2)",
-      "startTime": "2026-11-04T22:45:00+08:00",
-      "startTimeMs": 1793803500000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2283",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
-    {
-      "id": "nc-142560",
-      "platform": "nowcoder",
-      "name": "牛客练习赛159",
-      "startTime": "2026-11-06T19:00:00+08:00",
-      "startTimeMs": 1793962800000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/142560",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
-    },
     {
       "id": "cf-2284",
       "platform": "codeforces",
