@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-05T22:47:17+08:00",
+  "updatedAt": "2026-12-06T07:31:27+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 11,
+      "count": 12,
       "error": ""
     },
     "atcoder": {
@@ -700,22 +700,6 @@
       "source": "AtCoder 官网"
     },
     {
-      "id": "lc-biweekly-contest-197",
-      "platform": "leetcode",
-      "name": "第 197 场双周赛",
-      "startTime": "2026-12-05T22:30:00+08:00",
-      "startTimeMs": 1796481000000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/biweekly-contest-197/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "cf-2294",
       "platform": "codeforces",
       "name": "Codeforces Round 1139 (Div. 2)",
@@ -792,6 +776,22 @@
         "NOIP"
       ],
       "source": "牛客官网"
+    },
+    {
+      "id": "cf-2295",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 3)",
+      "startTime": "2026-12-11T22:35:00+08:00",
+      "startTimeMs": 1796999700000,
+      "duration": 135,
+      "durationMinutes": 135,
+      "url": "https://codeforces.com/contest/2295",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-301310",
@@ -917,6 +917,22 @@
         "S组高分"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "lc-biweekly-contest-198",
+      "platform": "leetcode",
+      "name": "第 198 场双周赛",
+      "startTime": "2026-12-19T22:30:00+08:00",
+      "startTimeMs": 1797690600000,
+      "duration": 90,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/biweekly-contest-198/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "力扣官网"
     },
     {
       "id": "atc-abc489",
