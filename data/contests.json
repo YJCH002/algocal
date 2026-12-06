@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T12:29:43+08:00",
+  "updatedAt": "2026-12-06T22:47:00+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -16,13 +16,13 @@
     "luogu": {
       "label": "洛谷",
       "ok": true,
-      "count": 19,
+      "count": 20,
       "error": ""
     },
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 15,
+      "count": 14,
       "error": ""
     },
     "leetcode": {
@@ -45,22 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "cf-2284",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1132 (Div. 2)",
-      "startTime": "2026-11-06T22:35:00+08:00",
-      "startTimeMs": 1793975700000,
-      "duration": 135,
-      "durationMinutes": 135,
-      "url": "https://codeforces.com/contest/2284",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
     {
       "id": "lg-329950",
       "platform": "luogu",
@@ -139,21 +123,6 @@
         "S组高分"
       ],
       "source": "洛谷官网"
-    },
-    {
-      "id": "nc-143199",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 169",
-      "startTime": "2026-11-08T19:00:00+08:00",
-      "startTimeMs": 1794135600000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143199",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "atc-agc079",
@@ -842,6 +811,21 @@
       "source": "洛谷官网"
     },
     {
+      "id": "cf-2296",
+      "platform": "codeforces",
+      "name": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+      "startTime": "2026-12-13T16:05:00+08:00",
+      "startTimeMs": 1797149100000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://codeforces.com/contest/2296",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "Codeforces API"
+    },
+    {
       "id": "nc-145255",
       "platform": "nowcoder",
       "name": "牛客周赛 Round 174",
@@ -933,6 +917,22 @@
         "S组高分"
       ],
       "source": "力扣官网"
+    },
+    {
+      "id": "lg-294730",
+      "platform": "luogu",
+      "name": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
+      "startTime": "2026-12-20T14:00:00+08:00",
+      "startTimeMs": 1797746400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/294730",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc489",
