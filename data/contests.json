@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T07:31:27+08:00",
+  "updatedAt": "2026-12-06T12:29:43+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -716,22 +716,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "lc-weekly-contest-531",
-      "platform": "leetcode",
-      "name": "第 531 场周赛",
-      "startTime": "2026-12-06T10:30:00+08:00",
-      "startTimeMs": 1796524200000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/weekly-contest-531/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "lg-368856",
       "platform": "luogu",
       "name": "【LGR-320-Div.3】洛谷基础赛 #43 & Kobe OI Round Ⅰ",
@@ -824,6 +808,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lc-weekly-contest-532",
+      "platform": "leetcode",
+      "name": "第 532 场周赛",
+      "startTime": "2026-12-13T10:30:00+08:00",
+      "startTimeMs": 1797129000000,
+      "duration": 90,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/weekly-contest-532/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "力扣官网"
     },
     {
       "id": "lg-372249",
