@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-07T12:51:16+08:00",
+  "updatedAt": "2026-12-08T01:41:43+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 12,
+      "count": 10,
       "error": ""
     },
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 17,
+      "count": 16,
       "error": ""
     },
     "luogu": {
@@ -45,85 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "lg-329950",
-      "platform": "luogu",
-      "name": "【LGR-313-Div.2】洛谷 11 月月赛 I &『LBA-OI』Round 6",
-      "startTime": "2026-11-07T14:00:00+08:00",
-      "startTimeMs": 1794031200000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/329950",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "洛谷官网"
-    },
-    {
-      "id": "atc-abc483",
-      "platform": "atcoder",
-      "name": "AtCoder Beginner Contest 483",
-      "startTime": "2026-11-07T20:00:00+08:00",
-      "startTimeMs": 1794052800000,
-      "duration": 100,
-      "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc483",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
-      "id": "cf-2279",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1133 (Div. 1)",
-      "startTime": "2026-11-07T22:35:00+08:00",
-      "startTimeMs": 1794062100000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://codeforces.com/contest/2279",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "Codeforces API"
-    },
-    {
-      "id": "cf-2280",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1133 (Div. 2)",
-      "startTime": "2026-11-07T22:35:00+08:00",
-      "startTimeMs": 1794062100000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://codeforces.com/contest/2280",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
-    {
-      "id": "lg-358449",
-      "platform": "luogu",
-      "name": "「GLR R5」GLR Autumn Round",
-      "startTime": "2026-11-08T08:00:00+08:00",
-      "startTimeMs": 1794096000000,
-      "duration": 600,
-      "durationMinutes": 600,
-      "url": "https://www.luogu.com.cn/contest/358449",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
-    },
     {
       "id": "atc-agc079",
       "platform": "atcoder",
@@ -733,7 +654,7 @@
     {
       "id": "cf-2295",
       "platform": "codeforces",
-      "name": "Codeforces Round (Div. 3)",
+      "name": "Codeforces Round 1140 (Div. 3)",
       "startTime": "2026-12-11T22:35:00+08:00",
       "startTimeMs": 1796999700000,
       "duration": 135,
@@ -759,6 +680,22 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-339988",
+      "platform": "luogu",
+      "name": "XHBOI Round 2",
+      "startTime": "2026-12-12T19:00:00+08:00",
+      "startTimeMs": 1797073200000,
+      "duration": 210,
+      "durationMinutes": 210,
+      "url": "https://www.luogu.com.cn/contest/339988",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
       ],
       "source": "洛谷官网"
     },
@@ -949,6 +886,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lg-377095",
+      "platform": "luogu",
+      "name": "Aboi Round 4 / 1225 欢乐赛！",
+      "startTime": "2026-12-25T17:00:00+08:00",
+      "startTimeMs": 1798189200000,
+      "duration": 2700,
+      "durationMinutes": 2700,
+      "url": "https://www.luogu.com.cn/contest/377095",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "gesp-2026-12-l14",
