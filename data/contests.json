@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:50:09+08:00",
+  "updatedAt": "2026-12-09T01:18:45+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 16,
+      "count": 15,
       "error": ""
     },
     "luogu": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 14,
+      "count": 15,
       "error": ""
     },
     "leetcode": {
@@ -46,21 +46,6 @@
   },
   "contests": [
     {
-      "id": "atc-agc079",
-      "platform": "atcoder",
-      "name": "AtCoder Grand Contest 079",
-      "startTime": "2026-11-08T20:00:00+08:00",
-      "startTimeMs": 1794139200000,
-      "duration": 210,
-      "durationMinutes": 210,
-      "url": "https://atcoder.jp/contests/agc079",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
       "id": "nc-143824",
       "platform": "nowcoder",
       "name": "牛客交互、通信新题型测试比赛",
@@ -74,22 +59,6 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-371093",
-      "platform": "luogu",
-      "name": "[FJCPC 2026] 2026 年福建省大学生程序设计竞赛重现赛",
-      "startTime": "2026-11-12T13:00:00+08:00",
-      "startTimeMs": 1794459600000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/371093",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "cf-2290",
@@ -716,6 +685,22 @@
       "source": "AtCoder 官网"
     },
     {
+      "id": "lg-378653",
+      "platform": "luogu",
+      "name": "华东理工大学 2026 年程序设计竞赛新生赛（重现赛）",
+      "startTime": "2026-12-13T09:30:00+08:00",
+      "startTimeMs": 1797125400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/378653",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "lc-weekly-contest-532",
       "platform": "leetcode",
       "name": "第 532 场周赛",
@@ -886,6 +871,21 @@
         "NOIP"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "nc-145627",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 175",
+      "startTime": "2026-12-20T19:00:00+08:00",
+      "startTimeMs": 1797764400000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/145627",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-abc489",
