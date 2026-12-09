@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:57:21+08:00",
+  "updatedAt": "2026-12-10T03:32:08+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 15,
+      "count": 16,
       "error": ""
     },
     "luogu": {
@@ -89,21 +89,6 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-370700",
-      "platform": "luogu",
-      "name": "【LGR-314】洛谷 NOIP 2026 模拟赛",
-      "startTime": "2026-11-14T08:30:00+08:00",
-      "startTimeMs": 1794616200000,
-      "duration": 270,
-      "durationMinutes": 270,
-      "url": "https://www.luogu.com.cn/contest/370700",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "atc-abc484",
@@ -637,6 +622,22 @@
       "source": "Codeforces API"
     },
     {
+      "id": "lg-378730",
+      "platform": "luogu",
+      "name": "东北大学秦皇岛分校第十四届“图灵杯”程序设计竞赛",
+      "startTime": "2026-12-12T09:00:00+08:00",
+      "startTimeMs": 1797037200000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/378730",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "lg-301310",
       "platform": "luogu",
       "name": "【LGR-321-Div.2】洛谷 12 月月赛 II & ICerOI R2",
@@ -949,6 +950,21 @@
       ],
       "source": "自定义赛程",
       "isOfficial": true
+    },
+    {
+      "id": "atc-ahc076",
+      "platform": "atcoder",
+      "name": "AtCoder Heuristic Contest 076",
+      "startTime": "2026-12-26T14:00:00+08:00",
+      "startTimeMs": 1798264800000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://atcoder.jp/contests/ahc076",
+      "tiers": [
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "atc-abc490",
