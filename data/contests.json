@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:32:08+08:00",
+  "updatedAt": "2026-12-10T19:45:18+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 16,
+      "count": 17,
       "error": ""
     },
     "luogu": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 15,
+      "count": 14,
       "error": ""
     },
     "leetcode": {
@@ -45,21 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "nc-143824",
-      "platform": "nowcoder",
-      "name": "牛客交互、通信新题型测试比赛",
-      "startTime": "2026-11-10T19:00:00+08:00",
-      "startTimeMs": 1794308400000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143824",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
     {
       "id": "cf-2290",
       "platform": "codeforces",
@@ -588,6 +573,21 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
+    },
+    {
+      "id": "atc-awc0219",
+      "platform": "atcoder",
+      "name": "AtCoder Weekday Contest 0219 Beta",
+      "startTime": "2026-12-10T19:00:00+08:00",
+      "startTimeMs": 1796900400000,
+      "duration": 60,
+      "durationMinutes": 60,
+      "url": "https://atcoder.jp/contests/awc0219",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-145169",
