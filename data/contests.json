@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T19:45:18+08:00",
+  "updatedAt": "2026-12-11T12:53:28+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 17,
+      "count": 18,
       "error": ""
     },
     "luogu": {
@@ -575,21 +575,6 @@
       "source": "牛客官网"
     },
     {
-      "id": "atc-awc0219",
-      "platform": "atcoder",
-      "name": "AtCoder Weekday Contest 0219 Beta",
-      "startTime": "2026-12-10T19:00:00+08:00",
-      "startTimeMs": 1796900400000,
-      "duration": 60,
-      "durationMinutes": 60,
-      "url": "https://atcoder.jp/contests/awc0219",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
       "id": "nc-145169",
       "platform": "nowcoder",
       "name": "牛客练习赛161",
@@ -636,6 +621,21 @@
         "S组高分"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "atc-future-contest-2027-final-open",
+      "platform": "atcoder",
+      "name": "HACK TO THE FUTURE 2027 10回目記念特別本選 オープンコンテスト",
+      "startTime": "2026-12-12T09:30:00+08:00",
+      "startTimeMs": 1797039000000,
+      "duration": 360,
+      "durationMinutes": 360,
+      "url": "https://atcoder.jp/contests/future-contest-2027-final-open",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-301310",
@@ -1026,6 +1026,22 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
+      ],
+      "source": "AtCoder 官网"
+    },
+    {
+      "id": "atc-arc235",
+      "platform": "atcoder",
+      "name": "ALGO ARTIS Programming Contest 2027 January（AtCoder Regular Contest-- 235）",
+      "startTime": "2027-01-10T20:00:00+08:00",
+      "startTimeMs": 1799582400000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://atcoder.jp/contests/arc235",
+      "tiers": [
+        "S组高分",
+        "NOIP",
+        "NOI"
       ],
       "source": "AtCoder 官网"
     },
