@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:53:28+08:00",
+  "updatedAt": "2026-12-12T06:32:40+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -74,6 +74,21 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
+    },
+    {
+      "id": "lg-370700",
+      "platform": "luogu",
+      "name": "【LGR-314】洛谷 NOIP 2026 模拟赛",
+      "startTime": "2026-11-14T08:30:00+08:00",
+      "startTimeMs": 1794616200000,
+      "duration": 270,
+      "durationMinutes": 270,
+      "url": "https://www.luogu.com.cn/contest/370700",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc484",
@@ -594,8 +609,8 @@
       "id": "cf-2295",
       "platform": "codeforces",
       "name": "Codeforces Round 1140 (Div. 3)",
-      "startTime": "2026-12-11T22:35:00+08:00",
-      "startTimeMs": 1796999700000,
+      "startTime": "2026-12-11T22:45:00+08:00",
+      "startTimeMs": 1797000300000,
       "duration": 135,
       "durationMinutes": 135,
       "url": "https://codeforces.com/contest/2295",
@@ -650,22 +665,6 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
-      ],
-      "source": "洛谷官网"
-    },
-    {
-      "id": "lg-339988",
-      "platform": "luogu",
-      "name": "XHBOI Round 2",
-      "startTime": "2026-12-12T19:00:00+08:00",
-      "startTimeMs": 1797073200000,
-      "duration": 210,
-      "durationMinutes": 210,
-      "url": "https://www.luogu.com.cn/contest/339988",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
       ],
       "source": "洛谷官网"
     },
