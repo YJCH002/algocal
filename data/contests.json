@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T06:32:40+08:00",
+  "updatedAt": "2026-12-12T20:39:25+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -74,21 +74,6 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-370700",
-      "platform": "luogu",
-      "name": "【LGR-314】洛谷 NOIP 2026 模拟赛",
-      "startTime": "2026-11-14T08:30:00+08:00",
-      "startTimeMs": 1794616200000,
-      "duration": 270,
-      "durationMinutes": 270,
-      "url": "https://www.luogu.com.cn/contest/370700",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "atc-abc484",
@@ -869,6 +854,21 @@
         "J高分/S组",
         "S组高分",
         "NOIP"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-379520",
+      "platform": "luogu",
+      "name": "【LGR-327-Div.4】洛谷入门赛 #55",
+      "startTime": "2026-12-20T19:00:00+08:00",
+      "startTimeMs": 1797764400000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://www.luogu.com.cn/contest/379520",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
       ],
       "source": "洛谷官网"
     },
