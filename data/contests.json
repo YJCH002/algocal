@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-12T20:39:25+08:00",
+  "updatedAt": "2026-12-13T15:08:28+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 11,
+      "count": 10,
       "error": ""
     },
     "atcoder": {
@@ -46,21 +46,6 @@
   },
   "contests": [
     {
-      "id": "cf-2290",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1134 (Div. 4)",
-      "startTime": "2026-11-12T22:35:00+08:00",
-      "startTimeMs": 1794494100000,
-      "duration": 135,
-      "durationMinutes": 135,
-      "url": "https://codeforces.com/contest/2290",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "Codeforces API"
-    },
-    {
       "id": "nc-143195",
       "platform": "nowcoder",
       "name": "牛客小白月赛140",
@@ -90,21 +75,6 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "lg-311136",
-      "platform": "luogu",
-      "name": "【LGR-315-Div.3】洛谷基础赛 #42 & IXOI Round 4",
-      "startTime": "2026-11-15T14:00:00+08:00",
-      "startTimeMs": 1794722400000,
-      "duration": 210,
-      "durationMinutes": 210,
-      "url": "https://www.luogu.com.cn/contest/311136",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "nc-143406",
@@ -686,22 +656,6 @@
       "source": "洛谷官网"
     },
     {
-      "id": "lc-weekly-contest-532",
-      "platform": "leetcode",
-      "name": "第 532 场周赛",
-      "startTime": "2026-12-13T10:30:00+08:00",
-      "startTimeMs": 1797129000000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/weekly-contest-532/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "lg-372249",
       "platform": "luogu",
       "name": "第二届“⌬杯”蓝桥杯省赛模拟赛",
@@ -842,6 +796,22 @@
       "source": "力扣官网"
     },
     {
+      "id": "lc-weekly-contest-533",
+      "platform": "leetcode",
+      "name": "第 533 场周赛",
+      "startTime": "2026-12-20T10:30:00+08:00",
+      "startTimeMs": 1797733800000,
+      "duration": 90,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/weekly-contest-533/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "力扣官网"
+    },
+    {
       "id": "lg-294730",
       "platform": "luogu",
       "name": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
@@ -964,6 +934,22 @@
         "NOIP"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lg-344674",
+      "platform": "luogu",
+      "name": "「MROI」Round 2",
+      "startTime": "2026-12-26T14:30:00+08:00",
+      "startTimeMs": 1798266600000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/344674",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-abc490",
