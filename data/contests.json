@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T10:45:22+08:00",
+  "updatedAt": "2026-12-15T07:41:04+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 11,
+      "count": 12,
       "error": ""
     },
     "atcoder": {
@@ -46,22 +46,6 @@
   },
   "contests": [
     {
-      "id": "atc-abc484",
-      "platform": "atcoder",
-      "name": "AtCoder Beginner Contest 484",
-      "startTime": "2026-11-14T20:00:00+08:00",
-      "startTimeMs": 1794657600000,
-      "duration": 100,
-      "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc484",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
       "id": "nc-143406",
       "platform": "nowcoder",
       "name": "牛客周赛 Round 170",
@@ -91,22 +75,6 @@
         "NOIP"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "lg-372198",
-      "platform": "luogu",
-      "name": "[ICPC2026 Nanchang I] ICPC 2026 邀请赛南昌站重现赛",
-      "startTime": "2026-11-19T13:00:00+08:00",
-      "startTimeMs": 1795064400000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/372198",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "nc-143407",
@@ -813,6 +781,21 @@
       "source": "洛谷官网"
     },
     {
+      "id": "cf-2299",
+      "platform": "codeforces",
+      "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+      "startTime": "2026-12-20T17:05:00+08:00",
+      "startTimeMs": 1797757500000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://codeforces.com/contest/2299",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "Codeforces API"
+    },
+    {
       "id": "lg-379520",
       "platform": "luogu",
       "name": "【LGR-327-Div.4】洛谷入门赛 #55",
@@ -1000,6 +983,22 @@
       "source": "洛谷官网"
     },
     {
+      "id": "lg-358657",
+      "platform": "luogu",
+      "name": "ケロシ生誕祭 2027",
+      "startTime": "2027-01-01T08:00:00+08:00",
+      "startTimeMs": 1798761600000,
+      "duration": 5040,
+      "durationMinutes": 5040,
+      "url": "https://www.luogu.com.cn/contest/358657",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "atc-abc491",
       "platform": "atcoder",
       "name": "AtCoder Beginner Contest 491",
@@ -1075,6 +1074,21 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
+    },
+    {
+      "id": "atc-masters2027-qual",
+      "platform": "atcoder",
+      "name": "The 4th Masters Championship-qual-",
+      "startTime": "2027-02-28T12:00:00+08:00",
+      "startTimeMs": 1803787200000,
+      "duration": 360,
+      "durationMinutes": 360,
+      "url": "https://atcoder.jp/contests/masters2027-qual",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "gesp-2027-03-l14",
