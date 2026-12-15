@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-15T07:41:04+08:00",
+  "updatedAt": "2026-12-16T01:15:02+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 12,
+      "count": 15,
       "error": ""
     },
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 18,
+      "count": 19,
       "error": ""
     },
     "luogu": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 13,
+      "count": 12,
       "error": ""
     },
     "leetcode": {
@@ -45,37 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "nc-143406",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 170",
-      "startTime": "2026-11-15T19:00:00+08:00",
-      "startTimeMs": 1794740400000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/143406",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
-      "id": "cf-2285",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1135 (Div. 2)",
-      "startTime": "2026-11-15T22:35:00+08:00",
-      "startTimeMs": 1794753300000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2285",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
     {
       "id": "nc-143407",
       "platform": "nowcoder",
@@ -842,14 +811,45 @@
       "source": "AtCoder 官网"
     },
     {
-      "id": "cf-2298",
+      "id": "cf-2302",
       "platform": "codeforces",
-      "name": "Codeforces Round 1142 (Div. 3)",
+      "name": "Codeforces Round (Div. 1)",
       "startTime": "2026-12-22T22:35:00+08:00",
       "startTimeMs": 1797950100000,
-      "duration": 135,
-      "durationMinutes": 135,
-      "url": "https://codeforces.com/contest/2298",
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://codeforces.com/contest/2302",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "Codeforces API"
+    },
+    {
+      "id": "cf-2303",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 2)",
+      "startTime": "2026-12-22T22:35:00+08:00",
+      "startTimeMs": 1797950100000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://codeforces.com/contest/2303",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "Codeforces API"
+    },
+    {
+      "id": "cf-2304",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 3)",
+      "startTime": "2026-12-22T22:35:00+08:00",
+      "startTimeMs": 1797950100000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://codeforces.com/contest/2304",
       "tiers": [
         "CSP-J",
         "J高分/S组",
@@ -952,6 +952,22 @@
       "source": "AtCoder 官网"
     },
     {
+      "id": "cf-2300",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 2)",
+      "startTime": "2026-12-26T22:35:00+08:00",
+      "startTimeMs": 1798295700000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2300",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "Codeforces API"
+    },
+    {
       "id": "atc-agc081",
       "platform": "atcoder",
       "name": "AtCoder Grand Contest 081",
@@ -965,6 +981,21 @@
         "NOI"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "cf-2301",
+      "platform": "codeforces",
+      "name": "Good Bye 2026",
+      "startTime": "2026-12-29T22:35:00+08:00",
+      "startTimeMs": 1798554900000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://codeforces.com/contest/2301",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-363450",
@@ -1001,12 +1032,28 @@
     {
       "id": "atc-abc491",
       "platform": "atcoder",
-      "name": "AtCoder Beginner Contest 491",
+      "name": "AtCoder Beginner Contest 491 (Promotion of Engineer Guild Fes)",
       "startTime": "2027-01-02T20:00:00+08:00",
       "startTimeMs": 1798891200000,
       "duration": 100,
       "durationMinutes": 100,
       "url": "https://atcoder.jp/contests/abc491",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
+    },
+    {
+      "id": "atc-abc492",
+      "platform": "atcoder",
+      "name": "AtCoder Beginner Contest 492 (Promotion of Engineer Guild Fes)",
+      "startTime": "2027-01-09T20:00:00+08:00",
+      "startTimeMs": 1799496000000,
+      "duration": 100,
+      "durationMinutes": 100,
+      "url": "https://atcoder.jp/contests/abc492",
       "tiers": [
         "CSP-J",
         "J高分/S组",
