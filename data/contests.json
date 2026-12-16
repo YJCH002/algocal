@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T01:15:02+08:00",
+  "updatedAt": "2026-12-16T16:12:24+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 15,
+      "count": 16,
       "error": ""
     },
     "atcoder": {
@@ -813,7 +813,7 @@
     {
       "id": "cf-2302",
       "platform": "codeforces",
-      "name": "Codeforces Round (Div. 1)",
+      "name": "Codeforces Round 1142 (Div. 1)",
       "startTime": "2026-12-22T22:35:00+08:00",
       "startTimeMs": 1797950100000,
       "duration": 180,
@@ -828,7 +828,7 @@
     {
       "id": "cf-2303",
       "platform": "codeforces",
-      "name": "Codeforces Round (Div. 2)",
+      "name": "Codeforces Round 1142 (Div. 2)",
       "startTime": "2026-12-22T22:35:00+08:00",
       "startTimeMs": 1797950100000,
       "duration": 180,
@@ -844,12 +844,28 @@
     {
       "id": "cf-2304",
       "platform": "codeforces",
-      "name": "Codeforces Round (Div. 3)",
+      "name": "Codeforces Round 1142 (Div. 3)",
       "startTime": "2026-12-22T22:35:00+08:00",
       "startTimeMs": 1797950100000,
       "duration": 180,
       "durationMinutes": 180,
       "url": "https://codeforces.com/contest/2304",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "Codeforces API"
+    },
+    {
+      "id": "cf-2305",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 3)",
+      "startTime": "2026-12-24T22:35:00+08:00",
+      "startTimeMs": 1798122900000,
+      "duration": 150,
+      "durationMinutes": 150,
+      "url": "https://codeforces.com/contest/2305",
       "tiers": [
         "CSP-J",
         "J高分/S组",
