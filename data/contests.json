@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:40:27+08:00",
+  "updatedAt": "2026-12-17T19:59:08+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 19,
+      "count": 20,
       "error": ""
     },
     "luogu": {
@@ -669,6 +669,21 @@
         "NOIP"
       ],
       "source": "Codeforces API"
+    },
+    {
+      "id": "atc-awc0224",
+      "platform": "atcoder",
+      "name": "AtCoder Weekday Contest 0224 Beta",
+      "startTime": "2026-12-17T19:00:00+08:00",
+      "startTimeMs": 1797505200000,
+      "duration": 60,
+      "durationMinutes": 60,
+      "url": "https://atcoder.jp/contests/awc0224",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "nc-145170",
