@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-17T19:59:08+08:00",
+  "updatedAt": "2026-12-18T01:37:53+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 16,
+      "count": 18,
       "error": ""
     },
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 20,
+      "count": 19,
       "error": ""
     },
     "luogu": {
@@ -60,22 +60,6 @@
         "NOIP"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-365827",
-      "platform": "luogu",
-      "name": "【LGR-317-Div.2】洛谷 11 月月赛 II & P.A.TASKS S1",
-      "startTime": "2026-11-21T14:00:00+08:00",
-      "startTimeMs": 1795240800000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/365827",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "atc-abc485",
@@ -671,21 +655,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "atc-awc0224",
-      "platform": "atcoder",
-      "name": "AtCoder Weekday Contest 0224 Beta",
-      "startTime": "2026-12-17T19:00:00+08:00",
-      "startTimeMs": 1797505200000,
-      "duration": 60,
-      "durationMinutes": 60,
-      "url": "https://atcoder.jp/contests/awc0224",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
       "id": "nc-145170",
       "platform": "nowcoder",
       "name": "牛客小白月赛142",
@@ -871,6 +840,22 @@
         "S组高分"
       ],
       "source": "Codeforces API"
+    },
+    {
+      "id": "lg-376318",
+      "platform": "luogu",
+      "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
+      "startTime": "2026-12-24T14:00:00+08:00",
+      "startTimeMs": 1798092000000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/376318",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "cf-2305",
@@ -1075,6 +1060,37 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "cf-2306",
+      "platform": "codeforces",
+      "name": "Hello 2027",
+      "startTime": "2027-01-05T22:35:00+08:00",
+      "startTimeMs": 1799159700000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://codeforces.com/contest/2306",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "Codeforces API"
+    },
+    {
+      "id": "cf-2307",
+      "platform": "codeforces",
+      "name": "Codeforces Round (Div. 2)",
+      "startTime": "2027-01-07T22:35:00+08:00",
+      "startTimeMs": 1799332500000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2307",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "atc-abc492",
