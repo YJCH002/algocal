@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T19:41:08+08:00",
+  "updatedAt": "2026-12-19T00:58:54+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 20,
+      "count": 19,
       "error": ""
     },
     "luogu": {
@@ -109,38 +109,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "lg-372048",
-      "platform": "luogu",
-      "name": "LXQ OI Round 2 && 胡桃杯 Round 1",
-      "startTime": "2026-11-22T08:00:00+08:00",
-      "startTimeMs": 1795305600000,
-      "duration": 270,
-      "durationMinutes": 270,
-      "url": "https://www.luogu.com.cn/contest/372048",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
-    },
-    {
-      "id": "lg-321119",
-      "platform": "luogu",
-      "name": "[CPOI] Round 1",
-      "startTime": "2026-11-22T14:00:00+08:00",
-      "startTimeMs": 1795327200000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/321119",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
-    },
-    {
       "id": "cf-2289",
       "platform": "codeforces",
       "name": "Codeforces Round 1137 (Div. 2)",
@@ -186,22 +154,6 @@
         "NOI"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "lg-372200",
-      "platform": "luogu",
-      "name": "[CCPC 2026 长春站] CCPC 2026 长春站重现赛",
-      "startTime": "2026-11-26T13:00:00+08:00",
-      "startTimeMs": 1795669200000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/372200",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "lg-375975",
@@ -655,21 +607,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "atc-awc0225",
-      "platform": "atcoder",
-      "name": "AtCoder Weekday Contest 0225 Beta",
-      "startTime": "2026-12-18T19:00:00+08:00",
-      "startTimeMs": 1797591600000,
-      "duration": 60,
-      "durationMinutes": 60,
-      "url": "https://atcoder.jp/contests/awc0225",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
       "id": "nc-145170",
       "platform": "nowcoder",
       "name": "牛客小白月赛142",
@@ -1108,6 +1045,37 @@
       "source": "Codeforces API"
     },
     {
+      "id": "lg-380132",
+      "platform": "luogu",
+      "name": "【LGR-325-Div.2】洛谷 1 月月赛 II &「LAOI」Round 7",
+      "startTime": "2027-01-09T14:00:00+08:00",
+      "startTimeMs": 1799474400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/380132",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-242442",
+      "platform": "luogu",
+      "name": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
+      "startTime": "2027-01-09T14:00:00+08:00",
+      "startTimeMs": 1799474400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/242442",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "atc-abc492",
       "platform": "atcoder",
       "name": "AtCoder Beginner Contest 492 (Promotion of Engineer Guild Fes)",
@@ -1138,6 +1106,22 @@
         "NOI"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lg-336953",
+      "platform": "luogu",
+      "name": "『Cyrene OI』Round 1",
+      "startTime": "2027-01-17T14:00:00+08:00",
+      "startTimeMs": 1800165600000,
+      "duration": 270,
+      "durationMinutes": 270,
+      "url": "https://www.luogu.com.cn/contest/336953",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-agc082",
