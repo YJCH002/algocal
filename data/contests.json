@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:54:41+08:00",
+  "updatedAt": "2026-12-18T19:41:08+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 19,
+      "count": 20,
       "error": ""
     },
     "luogu": {
@@ -655,6 +655,21 @@
       "source": "Codeforces API"
     },
     {
+      "id": "atc-awc0225",
+      "platform": "atcoder",
+      "name": "AtCoder Weekday Contest 0225 Beta",
+      "startTime": "2026-12-18T19:00:00+08:00",
+      "startTimeMs": 1797591600000,
+      "duration": 60,
+      "durationMinutes": 60,
+      "url": "https://atcoder.jp/contests/awc0225",
+      "tiers": [
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "AtCoder 官网"
+    },
+    {
       "id": "nc-145170",
       "platform": "nowcoder",
       "name": "牛客小白月赛142",
@@ -939,8 +954,8 @@
       "id": "lg-344674",
       "platform": "luogu",
       "name": "「MROI」Round 2",
-      "startTime": "2026-12-26T14:30:00+08:00",
-      "startTimeMs": 1798266600000,
+      "startTime": "2026-12-26T14:00:00+08:00",
+      "startTimeMs": 1798264800000,
       "duration": 240,
       "durationMinutes": 240,
       "url": "https://www.luogu.com.cn/contest/344674",
