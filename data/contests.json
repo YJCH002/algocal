@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:07:55+08:00",
+  "updatedAt": "2026-12-20T00:07:48+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -203,21 +203,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "lg-376524",
-      "platform": "luogu",
-      "name": "NOIP 2026 自测（官方数据）",
-      "startTime": "2026-11-28T13:30:00+08:00",
-      "startTimeMs": 1795843800000,
-      "duration": 17280,
-      "durationMinutes": 17280,
-      "url": "https://www.luogu.com.cn/contest/376524",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "洛谷官网"
-    },
-    {
       "id": "atc-abc486",
       "platform": "atcoder",
       "name": "AtCoder Beginner Contest 486",
@@ -292,22 +277,6 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-362596",
-      "platform": "luogu",
-      "name": "【LGR-318-Div.2】洛谷 12 月月赛 I & b0x_OI Round 1",
-      "startTime": "2026-12-05T14:00:00+08:00",
-      "startTimeMs": 1796450400000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/362596",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "atc-abc487",
@@ -607,22 +576,6 @@
       "source": "洛谷官网"
     },
     {
-      "id": "lc-biweekly-contest-198",
-      "platform": "leetcode",
-      "name": "第 198 场双周赛",
-      "startTime": "2026-12-19T22:30:00+08:00",
-      "startTimeMs": 1797690600000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/biweekly-contest-198/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "lc-weekly-contest-533",
       "platform": "leetcode",
       "name": "第 533 场周赛",
@@ -766,10 +719,10 @@
       "id": "lg-376318",
       "platform": "luogu",
       "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
-      "startTime": "2026-12-24T14:00:00+08:00",
-      "startTimeMs": 1798092000000,
-      "duration": 240,
-      "durationMinutes": 240,
+      "startTime": "2026-12-24T15:00:00+08:00",
+      "startTimeMs": 1798095600000,
+      "duration": 300,
+      "durationMinutes": 300,
       "url": "https://www.luogu.com.cn/contest/376318",
       "tiers": [
         "CSP-J",
@@ -907,7 +860,7 @@
     {
       "id": "lg-380424",
       "platform": "luogu",
-      "name": "【LGR-324-Div.2】洛谷 12 月月赛 & AOI Round 1",
+      "name": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
       "startTime": "2026-12-27T14:00:00+08:00",
       "startTimeMs": 1798351200000,
       "duration": 240,
@@ -923,7 +876,7 @@
     {
       "id": "lg-150897",
       "platform": "luogu",
-      "name": "【LGR-324-Div.1】洛谷 12 月月赛 & AOI Round 1",
+      "name": "【LGR-324-Div.1】洛谷 12 月月赛 IV & AOI Round 1",
       "startTime": "2026-12-27T14:00:00+08:00",
       "startTimeMs": 1798351200000,
       "duration": 240,
@@ -998,6 +951,37 @@
       "source": "洛谷官网"
     },
     {
+      "id": "lg-381039",
+      "platform": "luogu",
+      "name": "【LGR-322-Div.2】洛谷 1 月月赛 I & WAOI R14",
+      "startTime": "2027-01-02T14:00:00+08:00",
+      "startTimeMs": 1798869600000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/381039",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-319868",
+      "platform": "luogu",
+      "name": "【LGR-322-Div.1】洛谷 1 月月赛 I & WAOI R14",
+      "startTime": "2027-01-02T14:00:00+08:00",
+      "startTimeMs": 1798869600000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/319868",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "atc-abc491",
       "platform": "atcoder",
       "name": "AtCoder Beginner Contest 491 (Promotion of Engineer Guild Fes)",
@@ -1012,6 +996,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lc-biweekly-contest-199",
+      "platform": "leetcode",
+      "name": "第 199 场双周赛",
+      "startTime": "2027-01-02T22:30:00+08:00",
+      "startTimeMs": 1798900200000,
+      "duration": 90,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/biweekly-contest-199/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "力扣官网"
     },
     {
       "id": "cf-2306",
@@ -1066,8 +1066,8 @@
       "name": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
       "startTime": "2027-01-09T14:00:00+08:00",
       "startTimeMs": 1799474400000,
-      "duration": 240,
-      "durationMinutes": 240,
+      "duration": 300,
+      "durationMinutes": 300,
       "url": "https://www.luogu.com.cn/contest/242442",
       "tiers": [
         "NOIP",
