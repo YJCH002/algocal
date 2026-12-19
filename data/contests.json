@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:22:04+08:00",
+  "updatedAt": "2026-12-19T10:50:47+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -156,22 +156,6 @@
       "source": "AtCoder 官网"
     },
     {
-      "id": "lg-375975",
-      "platform": "luogu",
-      "name": "COCI 2026/2027 #2 Unofficial Mirror",
-      "startTime": "2026-11-27T14:00:00+08:00",
-      "startTimeMs": 1795759200000,
-      "duration": 180,
-      "durationMinutes": 180,
-      "url": "https://www.luogu.com.cn/contest/375975",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
-    },
-    {
       "id": "atc-ycpc2026",
       "platform": "atcoder",
       "name": "YCPC 2026",
@@ -185,21 +169,6 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "lg-373991",
-      "platform": "luogu",
-      "name": "【LGR-323-Div.4】洛谷入门赛 #54",
-      "startTime": "2026-11-27T19:00:00+08:00",
-      "startTimeMs": 1795777200000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://www.luogu.com.cn/contest/373991",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "nc-143482",
@@ -934,6 +903,37 @@
         "NOIP"
       ],
       "source": "Codeforces API"
+    },
+    {
+      "id": "lg-380424",
+      "platform": "luogu",
+      "name": "【LGR-324-Div.2】洛谷 12 月月赛 & AOI Round 1",
+      "startTime": "2026-12-27T14:00:00+08:00",
+      "startTimeMs": 1798351200000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/380424",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-150897",
+      "platform": "luogu",
+      "name": "【LGR-324-Div.1】洛谷 12 月月赛 & AOI Round 1",
+      "startTime": "2026-12-27T14:00:00+08:00",
+      "startTimeMs": 1798351200000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/150897",
+      "tiers": [
+        "NOIP",
+        "NOI"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-agc081",
