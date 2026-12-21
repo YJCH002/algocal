@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21T21:40:02+08:00",
+  "updatedAt": "2026-12-22T07:51:56+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 18,
+      "count": 16,
       "error": ""
     },
     "atcoder": {
@@ -45,37 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "cf-2287",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1136 (Div. 1)",
-      "startTime": "2026-11-21T22:35:00+08:00",
-      "startTimeMs": 1795271700000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2287",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "Codeforces API"
-    },
-    {
-      "id": "cf-2288",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1136 (Div. 2)",
-      "startTime": "2026-11-21T22:35:00+08:00",
-      "startTimeMs": 1795271700000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2288",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
     {
       "id": "cf-2289",
       "platform": "codeforces",
@@ -324,22 +293,6 @@
         "S组高分"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "lg-378730",
-      "platform": "luogu",
-      "name": "东北大学秦皇岛分校第十四届“图灵杯”程序设计竞赛",
-      "startTime": "2026-12-12T09:00:00+08:00",
-      "startTimeMs": 1797037200000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/378730",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "atc-future-contest-2027-final-open",
@@ -915,6 +868,21 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-296481",
+      "platform": "luogu",
+      "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
+      "startTime": "2026-12-31T19:30:00+08:00",
+      "startTimeMs": 1798716600000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/296481",
+      "tiers": [
+        "NOIP",
+        "NOI"
       ],
       "source": "洛谷官网"
     },
