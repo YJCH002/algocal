@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:50:07+08:00",
+  "updatedAt": "2026-12-21T10:51:17+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 11,
+      "count": 12,
       "error": ""
     },
     "leetcode": {
@@ -715,6 +715,22 @@
         "S组高分"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "nc-146161",
+      "platform": "nowcoder",
+      "name": "牛客挑战赛95",
+      "startTime": "2026-12-25T19:00:00+08:00",
+      "startTimeMs": 1798196400000,
+      "duration": 180,
+      "durationMinutes": 180,
+      "url": "https://ac.nowcoder.com/acm/contest/146161",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "gesp-2026-12-l14",
