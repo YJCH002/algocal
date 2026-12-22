@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-22T12:34:15+08:00",
+  "updatedAt": "2026-12-22T21:03:13+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 16,
+      "count": 15,
       "error": ""
     },
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 18,
+      "count": 17,
       "error": ""
     },
     "luogu": {
@@ -45,53 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "cf-2289",
-      "platform": "codeforces",
-      "name": "Codeforces Round 1137 (Div. 2)",
-      "startTime": "2026-11-22T17:05:00+08:00",
-      "startTimeMs": 1795338300000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://codeforces.com/contest/2289",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "Codeforces API"
-    },
-    {
-      "id": "nc-144189",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 171",
-      "startTime": "2026-11-22T19:00:00+08:00",
-      "startTimeMs": 1795345200000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144189",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
-      "id": "atc-arc234",
-      "platform": "atcoder",
-      "name": "AtCoder Regular Contest++ 234",
-      "startTime": "2026-11-22T20:00:00+08:00",
-      "startTimeMs": 1795348800000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://atcoder.jp/contests/arc234",
-      "tiers": [
-        "S组高分",
-        "NOIP",
-        "NOI"
-      ],
-      "source": "AtCoder 官网"
-    },
     {
       "id": "atc-ycpc2026",
       "platform": "atcoder",
@@ -324,22 +277,6 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "lg-372249",
-      "platform": "luogu",
-      "name": "第二届“⌬杯”蓝桥杯省赛模拟赛",
-      "startTime": "2026-12-13T14:00:00+08:00",
-      "startTimeMs": 1797141600000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/372249",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "cf-2296",
@@ -843,16 +780,31 @@
       "id": "lg-296481",
       "platform": "luogu",
       "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
-      "startTime": "2026-12-31T19:30:00+08:00",
-      "startTimeMs": 1798716600000,
-      "duration": 300,
-      "durationMinutes": 300,
+      "startTime": "2026-12-31T19:00:00+08:00",
+      "startTimeMs": 1798714800000,
+      "duration": 330,
+      "durationMinutes": 330,
       "url": "https://www.luogu.com.cn/contest/296481",
       "tiers": [
         "NOIP",
         "NOI"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "nc-144751",
+      "platform": "nowcoder",
+      "name": "牛客2026跨年场",
+      "startTime": "2026-12-31T21:00:00+08:00",
+      "startTimeMs": 1798722000000,
+      "duration": 185,
+      "durationMinutes": 185,
+      "url": "https://ac.nowcoder.com/acm/contest/144751",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "lg-358657",
@@ -971,8 +923,8 @@
       "name": "『ANIME』Round 3",
       "startTime": "2027-01-03T08:00:00+08:00",
       "startTimeMs": 1798934400000,
-      "duration": 300,
-      "durationMinutes": 300,
+      "duration": 240,
+      "durationMinutes": 240,
       "url": "https://www.luogu.com.cn/contest/380213",
       "tiers": [
         "CSP-J",
@@ -1089,6 +1041,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lg-368685",
+      "platform": "luogu",
+      "name": "TBOI Round 4 & SHITPC 2026",
+      "startTime": "2027-01-10T08:00:00+08:00",
+      "startTimeMs": 1799539200000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/368685",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "atc-arc235",
