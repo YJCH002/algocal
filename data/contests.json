@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:03:13+08:00",
+  "updatedAt": "2026-12-23T06:34:06+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -590,6 +590,22 @@
       "isOfficial": true
     },
     {
+      "id": "lg-378886",
+      "platform": "luogu",
+      "name": "2026 年中山大学程序设计竞赛（SYSUPC 2026）同步赛",
+      "startTime": "2026-12-26T10:00:00+08:00",
+      "startTimeMs": 1798250400000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/378886",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
       "id": "gesp-2026-12-l58",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（5-8级）",
@@ -916,22 +932,6 @@
         "S组高分"
       ],
       "source": "力扣官网"
-    },
-    {
-      "id": "lg-380213",
-      "platform": "luogu",
-      "name": "『ANIME』Round 3",
-      "startTime": "2027-01-03T08:00:00+08:00",
-      "startTimeMs": 1798934400000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/380213",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "lg-379130",
