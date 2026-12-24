@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:51:08+08:00",
+  "updatedAt": "2026-12-24T20:53:05+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 15,
+      "count": 16,
       "error": ""
     },
     "leetcode": {
@@ -369,22 +369,6 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
-    },
-    {
-      "id": "lg-294730",
-      "platform": "luogu",
-      "name": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
-      "startTime": "2026-12-20T14:00:00+08:00",
-      "startTimeMs": 1797746400000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://www.luogu.com.cn/contest/294730",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "cf-2299",
@@ -980,6 +964,21 @@
       "source": "Codeforces API"
     },
     {
+      "id": "nc-146299",
+      "platform": "nowcoder",
+      "name": "牛客小白月赛143",
+      "startTime": "2027-01-08T19:00:00+08:00",
+      "startTimeMs": 1799406000000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/146299",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "source": "牛客官网"
+    },
+    {
       "id": "lg-380132",
       "platform": "luogu",
       "name": "【LGR-325-Div.2】洛谷 1 月月赛 II &「LAOI」Round 7",
@@ -1072,6 +1071,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "lg-380324",
+      "platform": "luogu",
+      "name": "World Link Episode I: \"Solivault\"",
+      "startTime": "2027-01-16T08:00:00+08:00",
+      "startTimeMs": 1800057600000,
+      "duration": 2160,
+      "durationMinutes": 2160,
+      "url": "https://www.luogu.com.cn/contest/380324",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "lg-336953",
