@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:53:05+08:00",
+  "updatedAt": "2026-12-25T06:16:16+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -498,8 +498,8 @@
       "id": "cf-2305",
       "platform": "codeforces",
       "name": "Codeforces Round 1143 (Div. 3)",
-      "startTime": "2026-12-24T22:35:00+08:00",
-      "startTimeMs": 1798122900000,
+      "startTime": "2026-12-24T22:45:00+08:00",
+      "startTimeMs": 1798123500000,
       "duration": 150,
       "durationMinutes": 150,
       "url": "https://codeforces.com/contest/2305",
