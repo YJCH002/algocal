@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:21:15+08:00",
+  "updatedAt": "2026-12-24T11:51:08+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -1029,7 +1029,7 @@
     {
       "id": "lg-368685",
       "platform": "luogu",
-      "name": "TBOI Round 4 & SHITPC 2026",
+      "name": "TBOI Round 4 & STPC 2026",
       "startTime": "2027-01-10T08:00:00+08:00",
       "startTimeMs": 1799539200000,
       "duration": 300,
