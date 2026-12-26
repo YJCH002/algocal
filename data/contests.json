@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:00:18+08:00",
+  "updatedAt": "2026-12-27T01:27:51+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -21,15 +21,15 @@
     },
     "nowcoder": {
       "label": "牛客",
-      "ok": true,
-      "count": 16,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPSConnectionPool(host='ac.nowcoder.com', port=443): Max retries exceeded with url: /acm/contest/vip-index (Caused by ConnectTimeoutError(<HTTPSConnection(host='ac.nowcoder.com',"
     },
     "leetcode": {
       "label": "力扣",
-      "ok": true,
-      "count": 2,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "HTTPSConnectionPool(host='leetcode.cn', port=443): Max retries exceeded with url: /graphql (Caused by ConnectTimeoutError(<HTTPSConnection(host='leetcode.cn', port=443) at 0x7fc651"
     },
     "official": {
       "label": "GESP / CSP",
@@ -59,22 +59,6 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "nc-143482",
-      "platform": "nowcoder",
-      "name": "牛客练习赛160",
-      "startTime": "2026-11-27T19:00:00+08:00",
-      "startTimeMs": 1795777200000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/143482",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "cf-2292",
@@ -109,21 +93,6 @@
       "source": "AtCoder 官网"
     },
     {
-      "id": "nc-142934",
-      "platform": "nowcoder",
-      "name": "2026年CCPC新疆维吾尔自治区大学生程序设计竞赛",
-      "startTime": "2026-11-29T12:00:00+08:00",
-      "startTimeMs": 1795924800000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://ac.nowcoder.com/acm/contest/142934",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "atc-ahc075",
       "platform": "atcoder",
       "name": "AtCoder Heuristic Contest 075",
@@ -137,36 +106,6 @@
         "NOIP"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "nc-144191",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 172",
-      "startTime": "2026-11-29T19:00:00+08:00",
-      "startTimeMs": 1795950000000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144191",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
-      "id": "nc-144700",
-      "platform": "nowcoder",
-      "name": "牛客小白月赛141",
-      "startTime": "2026-12-04T19:00:00+08:00",
-      "startTimeMs": 1796382000000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144700",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "atc-abc487",
@@ -199,37 +138,6 @@
         "NOIP"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "nc-145137",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 173",
-      "startTime": "2026-12-06T19:00:00+08:00",
-      "startTimeMs": 1796554800000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/145137",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
-      "id": "nc-145169",
-      "platform": "nowcoder",
-      "name": "牛客练习赛161",
-      "startTime": "2026-12-11T19:00:00+08:00",
-      "startTimeMs": 1796986800000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/145169",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "cf-2295",
@@ -294,21 +202,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "nc-145255",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 174",
-      "startTime": "2026-12-13T19:00:00+08:00",
-      "startTimeMs": 1797159600000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/145255",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "atc-agc080",
       "platform": "atcoder",
       "name": "AtCoder Grand Contest 080",
@@ -356,21 +249,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "nc-145170",
-      "platform": "nowcoder",
-      "name": "牛客小白月赛142",
-      "startTime": "2026-12-18T19:00:00+08:00",
-      "startTimeMs": 1797591600000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/145170",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "cf-2299",
       "platform": "codeforces",
       "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
@@ -384,21 +262,6 @@
         "NOI"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "nc-145627",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 175",
-      "startTime": "2026-12-20T19:00:00+08:00",
-      "startTimeMs": 1797764400000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/145627",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "atc-abc489",
@@ -512,22 +375,6 @@
       "source": "洛谷官网"
     },
     {
-      "id": "nc-146161",
-      "platform": "nowcoder",
-      "name": "牛客挑战赛95",
-      "startTime": "2026-12-25T19:00:00+08:00",
-      "startTimeMs": 1798196400000,
-      "duration": 180,
-      "durationMinutes": 180,
-      "url": "https://ac.nowcoder.com/acm/contest/146161",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "gesp-2026-12-l14",
       "platform": "gesp",
       "name": "CCF GESP 第16次认证（1-4级）",
@@ -625,8 +472,8 @@
       "id": "cf-2300",
       "platform": "codeforces",
       "name": "Codeforces Round 1144 (Div. 2)",
-      "startTime": "2026-12-26T22:35:00+08:00",
-      "startTimeMs": 1798295700000,
+      "startTime": "2026-12-26T22:45:00+08:00",
+      "startTimeMs": 1798296300000,
       "duration": 120,
       "durationMinutes": 120,
       "url": "https://codeforces.com/contest/2300",
@@ -636,22 +483,6 @@
         "NOIP"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "lc-weekly-contest-534",
-      "platform": "leetcode",
-      "name": "第 534 场周赛",
-      "startTime": "2026-12-27T10:30:00+08:00",
-      "startTimeMs": 1798338600000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/weekly-contest-534/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
     },
     {
       "id": "lg-380424",
@@ -683,21 +514,6 @@
         "NOI"
       ],
       "source": "洛谷官网"
-    },
-    {
-      "id": "nc-146164",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 176",
-      "startTime": "2026-12-27T19:00:00+08:00",
-      "startTimeMs": 1798369200000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/146164",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "atc-agc081",
@@ -761,21 +577,6 @@
       "source": "洛谷官网"
     },
     {
-      "id": "nc-144751",
-      "platform": "nowcoder",
-      "name": "牛客2026跨年场",
-      "startTime": "2026-12-31T21:00:00+08:00",
-      "startTimeMs": 1798722000000,
-      "duration": 185,
-      "durationMinutes": 185,
-      "url": "https://ac.nowcoder.com/acm/contest/144751",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "lg-358657",
       "platform": "luogu",
       "name": "ケロシ生誕祭 2027",
@@ -806,22 +607,6 @@
         "S组高分"
       ],
       "source": "洛谷官网"
-    },
-    {
-      "id": "nc-146190",
-      "platform": "nowcoder",
-      "name": "牛客练习赛162",
-      "startTime": "2027-01-01T19:00:00+08:00",
-      "startTimeMs": 1798801200000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/146190",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "lg-381039",
@@ -871,22 +656,6 @@
       "source": "AtCoder 官网"
     },
     {
-      "id": "lc-biweekly-contest-199",
-      "platform": "leetcode",
-      "name": "第 199 场双周赛",
-      "startTime": "2027-01-02T22:30:00+08:00",
-      "startTimeMs": 1798900200000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/biweekly-contest-199/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "lg-381529",
       "platform": "luogu",
       "name": "lkrqwq's Birthday Round",
@@ -919,21 +688,6 @@
       "source": "洛谷官网"
     },
     {
-      "id": "nc-146194",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 177",
-      "startTime": "2027-01-03T19:00:00+08:00",
-      "startTimeMs": 1798974000000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/146194",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
-    {
       "id": "cf-2306",
       "platform": "codeforces",
       "name": "Hello 2027",
@@ -963,21 +717,6 @@
         "NOIP"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "nc-146299",
-      "platform": "nowcoder",
-      "name": "牛客小白月赛143",
-      "startTime": "2027-01-08T19:00:00+08:00",
-      "startTimeMs": 1799406000000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/146299",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "lg-380132",
@@ -1134,21 +873,6 @@
         "NOI"
       ],
       "source": "AtCoder 官网"
-    },
-    {
-      "id": "nc-143814",
-      "platform": "nowcoder",
-      "name": "2027牛客寒假算法基础集训营1",
-      "startTime": "2027-01-27T14:00:00+08:00",
-      "startTimeMs": 1801029600000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://ac.nowcoder.com/acm/contest/143814",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
     },
     {
       "id": "lg-354312",
