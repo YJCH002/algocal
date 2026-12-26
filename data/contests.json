@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:33:30+08:00",
+  "updatedAt": "2026-12-26T20:00:18+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -384,21 +384,6 @@
         "NOI"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "lg-379520",
-      "platform": "luogu",
-      "name": "【LGR-327-Div.4】洛谷入门赛 #55",
-      "startTime": "2026-12-20T19:00:00+08:00",
-      "startTimeMs": 1797764400000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://www.luogu.com.cn/contest/379520",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "nc-145627",
@@ -900,6 +885,22 @@
         "S组高分"
       ],
       "source": "力扣官网"
+    },
+    {
+      "id": "lg-381529",
+      "platform": "luogu",
+      "name": "lkrqwq's Birthday Round",
+      "startTime": "2027-01-03T08:00:00+08:00",
+      "startTimeMs": 1798934400000,
+      "duration": 480,
+      "durationMinutes": 480,
+      "url": "https://www.luogu.com.cn/contest/381529",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
     },
     {
       "id": "lg-379130",
