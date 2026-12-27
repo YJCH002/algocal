@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T11:00:40+08:00",
+  "updatedAt": "2026-12-27T20:13:49+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 16,
+      "count": 15,
       "error": ""
     },
     "leetcode": {
@@ -45,37 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "atc-ycpc2026",
-      "platform": "atcoder",
-      "name": "YCPC 2026",
-      "startTime": "2026-11-27T16:30:00+08:00",
-      "startTimeMs": 1795768200000,
-      "duration": 180,
-      "durationMinutes": 180,
-      "url": "https://atcoder.jp/contests/ycpc2026",
-      "tiers": [
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
-      "id": "nc-143482",
-      "platform": "nowcoder",
-      "name": "牛客练习赛160",
-      "startTime": "2026-11-27T19:00:00+08:00",
-      "startTimeMs": 1795777200000,
-      "duration": 150,
-      "durationMinutes": 150,
-      "url": "https://ac.nowcoder.com/acm/contest/143482",
-      "tiers": [
-        "J高分/S组",
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "牛客官网"
-    },
     {
       "id": "cf-2292",
       "platform": "codeforces",
@@ -638,22 +607,6 @@
       "source": "Codeforces API"
     },
     {
-      "id": "lc-weekly-contest-534",
-      "platform": "leetcode",
-      "name": "第 534 场周赛",
-      "startTime": "2026-12-27T10:30:00+08:00",
-      "startTimeMs": 1798338600000,
-      "duration": 90,
-      "durationMinutes": 90,
-      "url": "https://leetcode.cn/contest/weekly-contest-534/",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "力扣官网"
-    },
-    {
       "id": "lg-380424",
       "platform": "luogu",
       "name": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
@@ -903,6 +856,22 @@
       "source": "洛谷官网"
     },
     {
+      "id": "lc-weekly-contest-535",
+      "platform": "leetcode",
+      "name": "第 535 场周赛",
+      "startTime": "2027-01-03T10:30:00+08:00",
+      "startTimeMs": 1798943400000,
+      "duration": 90,
+      "durationMinutes": 90,
+      "url": "https://leetcode.cn/contest/weekly-contest-535/",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "力扣官网"
+    },
+    {
       "id": "lg-379130",
       "platform": "luogu",
       "name": "中国矿业大学(北京)第十一届程序设计公开赛重现赛",
@@ -978,6 +947,21 @@
         "J高分/S组"
       ],
       "source": "牛客官网"
+    },
+    {
+      "id": "atc-ahc077",
+      "platform": "atcoder",
+      "name": "AtCoder Heuristic Contest 077",
+      "startTime": "2027-01-09T14:00:00+08:00",
+      "startTimeMs": 1799474400000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://atcoder.jp/contests/ahc077",
+      "tiers": [
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "AtCoder 官网"
     },
     {
       "id": "lg-380132",
