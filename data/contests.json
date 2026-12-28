@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:35:56+08:00",
+  "updatedAt": "2026-12-28T22:57:00+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 18,
+      "count": 17,
       "error": ""
     },
     "luogu": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 15,
+      "count": 16,
       "error": ""
     },
     "leetcode": {
@@ -45,22 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "atc-abc486",
-      "platform": "atcoder",
-      "name": "AtCoder Beginner Contest 486",
-      "startTime": "2026-11-28T20:00:00+08:00",
-      "startTimeMs": 1795867200000,
-      "duration": 100,
-      "durationMinutes": 100,
-      "url": "https://atcoder.jp/contests/abc486",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "AtCoder 官网"
-    },
     {
       "id": "nc-142934",
       "platform": "nowcoder",
@@ -715,7 +699,7 @@
     {
       "id": "lg-358657",
       "platform": "luogu",
-      "name": "ケロシ生誕祭 2027",
+      "name": "ケロシ生誕祭 2027（KBPC2027）",
       "startTime": "2027-01-01T08:00:00+08:00",
       "startTimeMs": 1798761600000,
       "duration": 5040,
@@ -1009,6 +993,21 @@
         "S组高分"
       ],
       "source": "洛谷官网"
+    },
+    {
+      "id": "nc-146425",
+      "platform": "nowcoder",
+      "name": "牛客周赛 Round 178",
+      "startTime": "2027-01-10T19:00:00+08:00",
+      "startTimeMs": 1799578800000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://ac.nowcoder.com/acm/contest/146425",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组"
+      ],
+      "source": "牛客官网"
     },
     {
       "id": "atc-arc235",
