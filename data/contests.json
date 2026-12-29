@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:19:19+08:00",
+  "updatedAt": "2026-12-29T22:04:53+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -10,7 +10,7 @@
     "atcoder": {
       "label": "AtCoder",
       "ok": true,
-      "count": 17,
+      "count": 16,
       "error": ""
     },
     "luogu": {
@@ -22,7 +22,7 @@
     "nowcoder": {
       "label": "牛客",
       "ok": true,
-      "count": 16,
+      "count": 14,
       "error": ""
     },
     "leetcode": {
@@ -45,51 +45,6 @@
     }
   },
   "contests": [
-    {
-      "id": "nc-142934",
-      "platform": "nowcoder",
-      "name": "2026年CCPC新疆维吾尔自治区大学生程序设计竞赛",
-      "startTime": "2026-11-29T12:00:00+08:00",
-      "startTimeMs": 1795924800000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://ac.nowcoder.com/acm/contest/142934",
-      "tiers": [
-        "NOIP",
-        "NOI"
-      ],
-      "source": "牛客官网"
-    },
-    {
-      "id": "atc-ahc075",
-      "platform": "atcoder",
-      "name": "AtCoder Heuristic Contest 075",
-      "startTime": "2026-11-29T18:00:00+08:00",
-      "startTimeMs": 1795946400000,
-      "duration": 240,
-      "durationMinutes": 240,
-      "url": "https://atcoder.jp/contests/ahc075",
-      "tiers": [
-        "S组高分",
-        "NOIP"
-      ],
-      "source": "AtCoder 官网"
-    },
-    {
-      "id": "nc-144191",
-      "platform": "nowcoder",
-      "name": "牛客周赛 Round 172",
-      "startTime": "2026-11-29T19:00:00+08:00",
-      "startTimeMs": 1795950000000,
-      "duration": 120,
-      "durationMinutes": 120,
-      "url": "https://ac.nowcoder.com/acm/contest/144191",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组"
-      ],
-      "source": "牛客官网"
-    },
     {
       "id": "nc-144700",
       "platform": "nowcoder",
