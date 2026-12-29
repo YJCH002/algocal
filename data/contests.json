@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-29T22:04:53+08:00",
+  "updatedAt": "2026-12-30T06:54:07+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
       "ok": true,
-      "count": 14,
+      "count": 15,
       "error": ""
     },
     "atcoder": {
@@ -843,7 +843,7 @@
     {
       "id": "cf-2307",
       "platform": "codeforces",
-      "name": "Codeforces Round (Div. 2)",
+      "name": "Codeforces Round 1145 (Div. 2)",
       "startTime": "2027-01-07T22:35:00+08:00",
       "startTimeMs": 1799332500000,
       "duration": 120,
@@ -994,6 +994,22 @@
         "S组高分"
       ],
       "source": "AtCoder 官网"
+    },
+    {
+      "id": "cf-2308",
+      "platform": "codeforces",
+      "name": "Educational Codeforces Round 198 (Rated for Div. 2)",
+      "startTime": "2027-01-12T22:35:00+08:00",
+      "startTimeMs": 1799764500000,
+      "duration": 120,
+      "durationMinutes": 120,
+      "url": "https://codeforces.com/contest/2308",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
+      ],
+      "source": "Codeforces API"
     },
     {
       "id": "lg-380324",
