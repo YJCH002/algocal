@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:34:31+08:00",
+  "updatedAt": "2027-01-01T06:54:17+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -370,22 +370,6 @@
         "S组高分"
       ],
       "source": "Codeforces API"
-    },
-    {
-      "id": "lg-377095",
-      "platform": "luogu",
-      "name": "Aboi Round 4 / 1225 欢乐赛！",
-      "startTime": "2026-12-25T17:00:00+08:00",
-      "startTimeMs": 1798189200000,
-      "duration": 2700,
-      "durationMinutes": 2700,
-      "url": "https://www.luogu.com.cn/contest/377095",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "nc-146161",
@@ -781,7 +765,7 @@
     {
       "id": "lg-379130",
       "platform": "luogu",
-      "name": "中国矿业大学(北京)第十一届程序设计公开赛重现赛",
+      "name": "中国矿业大学（北京）第十一届程序设计公开赛重现赛",
       "startTime": "2027-01-03T13:00:00+08:00",
       "startTimeMs": 1798952400000,
       "duration": 240,
@@ -1020,6 +1004,22 @@
       "duration": 2160,
       "durationMinutes": 2160,
       "url": "https://www.luogu.com.cn/contest/380324",
+      "tiers": [
+        "CSP-J",
+        "J高分/S组",
+        "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-380213",
+      "platform": "luogu",
+      "name": "『ANIME』Round 3",
+      "startTime": "2027-01-17T08:30:00+08:00",
+      "startTimeMs": 1800145800000,
+      "duration": 300,
+      "durationMinutes": 300,
+      "url": "https://www.luogu.com.cn/contest/380213",
       "tiers": [
         "CSP-J",
         "J高分/S组",
