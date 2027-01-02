@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T11:50:25+08:00",
+  "updatedAt": "2027-01-02T20:42:58+08:00",
   "sources": {
     "codeforces": {
       "label": "Codeforces",
@@ -401,22 +401,6 @@
       ],
       "source": "自定义赛程",
       "isOfficial": true
-    },
-    {
-      "id": "lg-378886",
-      "platform": "luogu",
-      "name": "2026 年中山大学程序设计竞赛（SYSUPC 2026）同步赛",
-      "startTime": "2026-12-26T10:00:00+08:00",
-      "startTimeMs": 1798250400000,
-      "duration": 300,
-      "durationMinutes": 300,
-      "url": "https://www.luogu.com.cn/contest/378886",
-      "tiers": [
-        "CSP-J",
-        "J高分/S组",
-        "S组高分"
-      ],
-      "source": "洛谷官网"
     },
     {
       "id": "gesp-2026-12-l58",
@@ -1008,6 +992,22 @@
         "CSP-J",
         "J高分/S组",
         "S组高分"
+      ],
+      "source": "洛谷官网"
+    },
+    {
+      "id": "lg-338513",
+      "platform": "luogu",
+      "name": "【LGR-326-Div.2】洛谷 1 月月赛 III & MYCOI R2 & LAOI R22",
+      "startTime": "2027-01-16T14:00:00+08:00",
+      "startTimeMs": 1800079200000,
+      "duration": 240,
+      "durationMinutes": 240,
+      "url": "https://www.luogu.com.cn/contest/338513",
+      "tiers": [
+        "J高分/S组",
+        "S组高分",
+        "NOIP"
       ],
       "source": "洛谷官网"
     },
